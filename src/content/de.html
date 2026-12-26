@@ -28,7 +28,7 @@
       <span class="tag tag-deep">Vertiefung</span>
       <h4>Das Produkt verstehen</h4>
       <p>Wie Blöcke entstehen, wer wofür belohnt wird, wie Platform funktioniert.</p>
-      <div class="parts">Teile 3–6</div>
+      <div class="parts">Teile 3 bis 6</div>
     </div>
     <div class="route">
       <span class="tag tag-nodes">Für Nodes</span>
@@ -120,13 +120,13 @@
   </div>
 
   <h3>Was eine Blockchain ist</h3>
-  <p>Bei einer normalen Bank liegen die Informationen über Ihr Geld auf dem Server der Bank, und Sie vertrauen darauf, dass die Bank die Einträge korrekt führt. In einer Blockchain führt nicht ein einzelnes Unternehmen die Einträge, sondern ein Netzwerk unabhängiger Computer, die gemeinsamen Regeln folgen. Jeder Computer speichert eine Kopie eines gemeinsamen Kassenbuchs. Die Seiten dieses Buchs heißen <dfn>Blöcke</dfn>, und das Buch selbst ist die <dfn>Blockchain</dfn>: eine Kette von Blöcken. Jeder neue Block ist mit dem vorherigen durch Kryptografie verknüpft – mathematische Verfahren zum Schutz von Daten –, sodass ein alter Eintrag nicht unbemerkt geändert werden kann.</p>
+  <p>Bei einer normalen Bank liegen die Informationen über Ihr Geld auf dem Server der Bank, und Sie vertrauen darauf, dass die Bank die Einträge korrekt führt. In einer Blockchain führt ein Netzwerk unabhängiger Computer die Einträge nach gemeinsamen Regeln. Jeder Computer speichert eine Kopie eines gemeinsamen Kassenbuchs. Die Seiten dieses Buchs heißen <dfn>Blöcke</dfn>, und das Buch selbst ist die <dfn>Blockchain</dfn>, eine Kette von Blöcken. Jeder neue Block ist mit dem vorherigen durch Kryptografie verknüpft (mathematische Verfahren zum Schutz von Daten), sodass ein alter Eintrag nicht unbemerkt geändert werden kann.</p>
 
   <h3>Was eine Kryptowährung und DASH sind</h3>
   <p>Eine <dfn>Kryptowährung</dfn> ist digitales Geld, das in einem solchen Netzwerk existiert. <dfn>DASH</dfn> ist der Name des Coins im Dash-Netzwerk. Der Coin ist teilbar: Die kleinste Einheit ist der <dfn>Duff</dfn>, ein Hundertmillionstel DASH (1&nbsp;DASH = 100.000.000&nbsp;Duffs). Das funktioniert wie Euro und Cent, nur viel feiner.</p>
 
   <h3>Was eine Wallet ist</h3>
-  <p>Das Wichtigste vorweg: <strong>Eine Wallet speichert kein Geld</strong>. Ihre Coins sind in der Blockchain verzeichnet. Die Wallet speichert <dfn>Schlüssel</dfn> – geheime Daten, mit denen Sie die Coins kontrollieren (siehe unten). Deshalb ist das Anlegen einer Wallet kostenlos: Sie erhalten einfach einen Satz Schlüssel. Bezahlen müssen Sie nur Netzwerkgebühren für Transaktionen.</p>
+  <p><strong>Eine Wallet speichert kein Geld.</strong> Ihre Coins sind in der Blockchain verzeichnet. Die Wallet speichert <dfn>Schlüssel</dfn>, also geheime Daten, mit denen Sie die Coins kontrollieren (siehe unten). Das Anlegen einer Wallet ist kostenlos, weil Sie einfach einen Satz Schlüssel erhalten. Bezahlen müssen Sie nur Netzwerkgebühren für Transaktionen.</p>
 
   <div class="table-wrap"><table>
     <thead><tr><th>Wallet-Typ</th><th>Was es ist</th><th>Geeignet für</th></tr></thead>
@@ -166,7 +166,7 @@
     <div class="specimen">
       <div class="specimen-head"><span class="specimen-name">Öffentlicher Schlüssel</span><span class="badge ok">darf geteilt werden</span></div>
       <code class="specimen-value"><span class="hl">03</span>16359bf7ce179cc6af1cbd28239ebe1cc67e0be4aa120cc4e3f22cdcf8ebd769</code>
-      <div class="specimen-note">66 Zeichen: Ziffern und die Buchstaben a–f, beginnt mit 02 oder 03.</div>
+      <div class="specimen-note">66 Zeichen (Ziffern und die Buchstaben a bis f), beginnt mit 02 oder 03.</div>
     </div>
     <div class="specimen">
       <div class="specimen-head"><span class="specimen-name">Adresse</span><span class="badge ok">darf geteilt werden</span></div>
@@ -176,7 +176,7 @@
     <p class="specimens-foot">Alle Zeichenfolgen hier sind Beispiele. Die Adressen sind absichtlich beschädigt: Eine Wallet lehnt sie ab, sodass kein Geld versehentlich dorthin geschickt werden kann. Geheime Zeichenfolgen sind verborgen.</p>
   </div>
 
-  <p><strong>Was, wenn das Smartphone verloren geht?</strong> Wenn Sie Ihre Seed-Phrase noch haben, installieren Sie eine kompatible Wallet auf einem neuen Gerät und stellen sie mit der Seed-Phrase wieder her. Wenn Sie beim Anlegen der Wallet eine <dfn>Passphrase</dfn> festgelegt haben – ein optionales zusätzliches Wort oder eine Phrase zur Seed-Phrase –, brauchen Sie auch diese: Mit einer anderen Passphrase öffnen dieselben Wörter eine völlig andere, leere Wallet. Ihre Schlüssel und Adressen werden wiederhergestellt, und Sie haben wieder Zugriff auf das Guthaben. Wenn Sie die zur Wiederherstellung nötigen Daten verlieren und keine anderen Sicherungen oder privaten Schlüssel haben, ist der Zugriff auf das Guthaben verloren. Ein Support kann ihn nicht wiederherstellen.</p>
+  <p><strong>Wenn Sie Ihr Smartphone verlieren,</strong> installieren Sie eine kompatible Wallet auf einem neuen Gerät und stellen sie mit der Seed-Phrase wieder her. Wenn Sie beim Anlegen der Wallet eine <dfn>Passphrase</dfn> festgelegt haben (ein optionales zusätzliches Wort oder eine Phrase zur Seed-Phrase), brauchen Sie auch diese. Mit einer anderen Passphrase öffnen dieselben Wörter eine völlig andere, leere Wallet. Ihre Schlüssel und Adressen werden wiederhergestellt, und Sie haben wieder Zugriff auf das Guthaben. Wenn Sie die zur Wiederherstellung nötigen Daten verlieren und keine anderen Sicherungen oder privaten Schlüssel haben, ist der Zugriff auf das Guthaben verloren. Ein Support kann ihn nicht wiederherstellen.</p>
   <p>Dieses Schema heißt <dfn>HD-Wallet</dfn> (hierarchisch-deterministisch): Aus einer einzigen Seed-Phrase wird nach festen Regeln ein ganzer Baum von Schlüsseln erzeugt.</p>
 
   <aside class="callout faq">
@@ -186,7 +186,7 @@
 
   <aside class="callout danger">
     <p class="callout-title">Die goldene Regel</p>
-    <p>Niemand – kein Support, kein „Admin“, kein Chatbot, keine Website – sollte jemals nach Ihrer Seed-Phrase oder Ihrem privaten Schlüssel fragen. Wer sie bekommt, hat die volle Kontrolle über das Geld. Bewahren Sie die Phrase auf Papier an einem sicheren Ort auf, nicht in Fotos, Notizen oder der Cloud.</p>
+    <p>Niemand sollte jemals nach Ihrer Seed-Phrase oder Ihrem privaten Schlüssel fragen. Das gilt für den Support, einen „Admin“, einen Chatbot und jede Website. Wer sie bekommt, hat die volle Kontrolle über das Geld. Bewahren Sie die Phrase auf Papier an einem sicheren Ort auf, nicht in Fotos, Notizen oder der Cloud.</p>
   </aside>
 
   <details class="deep">
@@ -235,8 +235,8 @@
   </ul>
 
   <h3>Transaktionen, Bestätigungen und Gebühren</h3>
-  <p>Eine <dfn>Transaktion</dfn> ist eine Nachricht an das Netzwerk – „diese Coins gehen an diese Adresse“ –, signiert mit Ihrem privaten Schlüssel. Das Netzwerk prüft die Signatur und dass die Coins noch nicht ausgegeben wurden. Eine <dfn>Bestätigung</dfn> ist die Aufnahme der Transaktion in einen Block; jeder weitere Block fügt eine Bestätigung hinzu und macht eine Umkehr praktisch unmöglich. Die Verarbeitung kostet eine kleine <dfn>Gebühr</dfn>, die die Wallet vor der Bestätigung anzeigt. Bei einer normalen Überweisung ist sie winzig: meist weniger als 0,00001&nbsp;DASH, ein Bruchteil eines Cents.</p>
-  <p>Jede Transaktion hat eine Kennung, die <dfn>TXID</dfn>: 64 Zeichen aus Ziffern und den Buchstaben a–f. Damit finden Sie die Transaktion in einem <dfn>Block-Explorer</dfn>, einer Website, die den Inhalt der Blockchain zeigt: Bestätigungen, Beträge, Adressen. Viele Wallets öffnen den Explorer direkt aus dem Zahlungsverlauf.</p>
+  <p>Eine <dfn>Transaktion</dfn> ist eine Nachricht an das Netzwerk mit dem Inhalt „diese Coins gehen an diese Adresse“, signiert mit Ihrem privaten Schlüssel. Das Netzwerk prüft die Signatur und dass die Coins noch nicht ausgegeben wurden. Eine <dfn>Bestätigung</dfn> ist die Aufnahme der Transaktion in einen Block. Jeder weitere Block fügt eine Bestätigung hinzu und macht eine Umkehr praktisch unmöglich. Die Verarbeitung kostet eine kleine <dfn>Gebühr</dfn>, die die Wallet vor der Bestätigung anzeigt. Eine normale Überweisung kostet meist weniger als 0,00001&nbsp;DASH, einen Bruchteil eines Cents.</p>
+  <p>Jede Transaktion hat eine Kennung, die <dfn>TXID</dfn>, aus 64 Zeichen (Ziffern und die Buchstaben a bis f). Damit finden Sie die Transaktion in einem <dfn>Block-Explorer</dfn>, einer Website, die Bestätigungen, Beträge und Adressen aus der Blockchain zeigt. Viele Wallets öffnen den Explorer direkt aus dem Zahlungsverlauf.</p>
   <div class="specimens">
     <p class="specimens-title">So sieht es aus</p>
     <div class="specimen">
@@ -283,7 +283,7 @@
   <ol class="timeline">
     <li><span class="t">0 s</span><div class="d"><strong>Signieren</strong>Sie geben Adresse und Betrag ein. Die Wallet wählt UTXOs aus, berechnet die Gebühr und signiert die Transaktion mit Ihrem privaten Schlüssel.</div></li>
     <li><span class="t">&lt; 1 s</span><div class="d"><strong>Verbreiten</strong>Die Transaktion geht ins Netzwerk und verbreitet sich über die Nodes.</div></li>
-    <li><span class="t hot">≈ 2 s</span><div class="d"><strong>InstantSend</strong>Ein <dfn>Quorum</dfn> – eine Gruppe von Masternodes, die das Netzwerk per Algorithmus für gemeinsame Prüfungen auswählt (siehe Teil 4) – prüft, dass die Eingänge nicht ausgegeben sind, und setzt eine InstantSend-Sperre. Ab diesem Moment ist die Zahlung verlässlich.</div></li>
+    <li><span class="t hot">≈ 2 s</span><div class="d"><strong>InstantSend</strong>Ein <dfn>Quorum</dfn> (eine Gruppe von Masternodes, die das Netzwerk per Algorithmus für gemeinsame Prüfungen auswählt, siehe Teil 4) prüft, dass die Eingänge nicht ausgegeben sind, und setzt eine InstantSend-Sperre. Ab diesem Moment ist die Zahlung verlässlich.</div></li>
     <li><span class="t">≈ 2,5 min</span><div class="d"><strong>Block</strong>Ein Miner nimmt die Transaktion in einen Block auf. Etwa alle 2,5 Minuten entsteht ein Block.</div></li>
     <li><span class="t lock">nach dem Block</span><div class="d"><strong>ChainLock</strong>Das Quorum signiert den Block. Das ist ein ChainLock: Die Historie ist festgeschrieben.</div></li>
   </ol>
@@ -395,7 +395,7 @@
   <p>Die offizielle Dokumentation nennt AntPool, F2Pool, Mining Pool Hub, NiceHash, ViaBTC und zpool.ca. Nach Daten vom 12. Dezember 2026 sind die größten nach gefundenen Blöcken ViaBTC (etwa 35&nbsp;% pro Tag) und AntPool (etwa 13&nbsp;%). Es gibt auch das dezentrale P2Pool, dessen offizielle Software aber nicht mehr gepflegt wird. Prüfen Sie Bedingungen und Gebühren auf der Website des jeweiligen Pools.</p>
 
   <h3>Lohnt sich Mining?</h3>
-  <p>Das Einkommen hängt von der Hashrate Ihres Geräts, der Netzwerkschwierigkeit, dem DASH-Kurs und den Stromkosten ab. Eine einfache Formel für die Kosten: Leistung (kW) × 24 Stunden × Tarif. Ein Gerät mit 2,85&nbsp;kW verbraucht 68,4&nbsp;kWh pro Tag; bei 0,10 USD pro kWh sind das 6,84 USD pro Tag. Verschiedenen Rechnern zufolge ist ein Gewinn bei Tarifen unter etwa 0,06–0,09 USD pro kWh möglich, und eine Untersuchung kam zu dem Ergebnis, dass Dash-Mining zu europäischen Haushaltstarifen mit keinem gängigen Modell rentabel ist.</p>
+  <p>Das Einkommen hängt von der Hashrate Ihres Geräts, der Netzwerkschwierigkeit, dem DASH-Kurs und den Stromkosten ab. Die täglichen Stromkosten sind Leistung (kW) × 24 Stunden × Tarif. Ein Gerät mit 2,85&nbsp;kW verbraucht 68,4&nbsp;kWh pro Tag; bei 0,10 USD pro kWh sind das 6,84 USD pro Tag. Verschiedenen Rechnern zufolge ist ein Gewinn bei Tarifen unter etwa 0,06 bis 0,09 USD pro kWh möglich. Eine Untersuchung kam zu dem Ergebnis, dass Dash-Mining zu europäischen Haushaltstarifen mit keinem gängigen Modell rentabel ist.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Risiko</th><th>So verringern Sie es</th></tr></thead>
     <tbody>
@@ -419,7 +419,7 @@
     <li>Finden Sie die IP-Adresse des Miners in Ihrem Heimnetz (mit dem kostenlosen Angry IP Scanner oder in der Geräteliste des Routers) und öffnen Sie sie im Browser.</li>
     <li>Ändern Sie das Standardpasswort und tragen Sie dann die Serveradresse des Pools (Stratum URL), den Worker-Namen und das Passwort ein.</li>
     <li>Geben Sie in den Pool-Einstellungen Ihre Dash-Adresse und die Auszahlungsschwelle an.</li>
-    <li>Nach 10–15 Minuten erscheint der Miner im Dashboard des Pools. Behalten Sie Hashrate und Temperatur im Blick.</li>
+    <li>Nach 10 bis 15 Minuten erscheint der Miner im Dashboard des Pools. Behalten Sie Hashrate und Temperatur im Blick.</li>
   </ol>
 </section>
 
@@ -483,7 +483,7 @@
     <div class="specimen">
       <div class="specimen-head"><span class="specimen-name">Öffentlicher BLS-Schlüssel des Operators</span><span class="badge ok">darf geteilt werden</span></div>
       <code class="specimen-value">b59d51f6be30b924be60f46577ad4177047a56b1405f205b3c49f3811a3d4182343b0db0071ba1b862689a533cdb705c</code>
-      <div class="specimen-note">96 Zeichen: Ziffern und die Buchstaben a–f. Er ist Teil der Node-Registrierung und für alle sichtbar.</div>
+      <div class="specimen-note">96 Zeichen (Ziffern und die Buchstaben a bis f). Er ist Teil der Node-Registrierung und für alle sichtbar.</div>
     </div>
     <div class="specimen">
       <div class="specimen-head"><span class="specimen-name">Privater BLS-Schlüssel des Operators</span><span class="badge never">niemals teilen</span></div>
@@ -584,7 +584,7 @@
     <div class="specimen">
       <div class="specimen-head"><span class="specimen-name">Identity ID</span><span class="badge ok">darf geteilt werden</span></div>
       <code class="specimen-value">6j3bU79jC17AhwibkL9pRnH5VBmpH6uSYnR83j41pv1f</code>
-      <div class="specimen-note">43–44 Buchstaben und Ziffern, ohne festes erstes Zeichen. Wie bei Adressen gibt es kein 0, O, I oder l.</div>
+      <div class="specimen-note">43 oder 44 Buchstaben und Ziffern, ohne festes erstes Zeichen. Wie bei Adressen gibt es kein 0, O, I oder l.</div>
     </div>
   </div>
   <aside class="callout faq">
@@ -617,7 +617,7 @@
   <ul>
     <li>Ein Vertrag gehört der Identity, die ihn erstellt hat, und nur diese Identity kann ihn aktualisieren.</li>
     <li>Aktualisierungen müssen abwärtskompatibel sein (neue Dokumenttypen oder optionale Felder hinzufügen).</li>
-    <li>Die Regeln lassen sich nicht stillschweigend ändern – das ist der Unterschied zu einer gewöhnlichen Datenbank auf dem Server eines Unternehmens.</li>
+    <li>Die Regeln lassen sich nicht unbemerkt ändern. Ein Unternehmen kann seine eigene Datenbank ändern, ohne es jemandem zu sagen.</li>
     <li>Platform 5.0 hat Anwendungsgebühren eingeführt: Ein Teil der für eine Aktion an einem Dokument gezahlten Credits geht an den Vertragseigentümer und ein Teil an Moderatoren (Teilnehmer, denen der Vertrag die Verwaltung von Einträgen erlaubt). Die Beträge sind im Vertrag festgelegt.</li>
   </ul>
 
@@ -820,12 +820,12 @@
       <tr><td><code>X…</code> oder <code>7…</code>, 34 Zeichen</td><td>Dash-Adresse</td><td class="yes">Ja</td></tr>
       <tr><td><code>y…</code>, 34 Zeichen</td><td>Testnetz-Adresse</td><td class="yes">Ja</td></tr>
       <tr><td><code>X…</code>, 52 Zeichen, oder <code>7…</code>, 51 Zeichen</td><td>Privater Schlüssel (beginnt wie eine Adresse, ist aber länger). Im Testnet beginnt er mit <code>c</code> oder <code>9</code></td><td class="no">Niemals</td></tr>
-      <tr><td><code>02…</code> oder <code>03…</code>, 66 Zeichen 0–9, a–f</td><td>Öffentlicher Schlüssel</td><td class="yes">Ja</td></tr>
+      <tr><td><code>02…</code> oder <code>03…</code>, 66 Zeichen 0-9, a-f</td><td>Öffentlicher Schlüssel</td><td class="yes">Ja</td></tr>
       <tr><td><code>xpub…</code>, 111 Zeichen</td><td>Erweiterter öffentlicher Schlüssel</td><td>Mit Vorsicht: verrät alle Adressen</td></tr>
       <tr><td><code>xprv…</code>, 111 Zeichen</td><td>Erweiterter privater Schlüssel</td><td class="no">Niemals</td></tr>
-      <tr><td>64 Zeichen 0–9, a–f</td><td>TXID, Block-Hash, proTxHash. Ein privater Schlüssel in Hexadezimalform sieht genauso aus</td><td>Ja bei TXID oder Hash. Niemals, wenn das Programm es privaten Schlüssel oder Geheimnis nennt</td></tr>
-      <tr><td>96 Zeichen 0–9, a–f</td><td>Öffentlicher BLS-Schlüssel des Operators</td><td class="yes">Ja</td></tr>
-      <tr><td>43–44 Buchstaben und Ziffern</td><td>Identity ID, Vertrags- oder Dokument-ID</td><td class="yes">Ja</td></tr>
+      <tr><td>64 Zeichen 0-9, a-f</td><td>TXID, Block-Hash, proTxHash. Ein privater Schlüssel in Hexadezimalform sieht genauso aus</td><td>Ja bei TXID oder Hash. Niemals, wenn das Programm es privaten Schlüssel oder Geheimnis nennt</td></tr>
+      <tr><td>96 Zeichen 0-9, a-f</td><td>Öffentlicher BLS-Schlüssel des Operators</td><td class="yes">Ja</td></tr>
+      <tr><td>43 oder 44 Buchstaben und Ziffern</td><td>Identity ID, Vertrags- oder Dokument-ID</td><td class="yes">Ja</td></tr>
       <tr><td><code>dash1…</code> oder <code>tdash1…</code></td><td>Platform-Adresse</td><td class="yes">Ja</td></tr>
       <tr><td><code>name.dash</code></td><td>DPNS-Name</td><td class="yes">Ja</td></tr>
     </tbody>
@@ -901,7 +901,7 @@
     <dl class="glossary-entry"><dt>Passphrase</dt><dd>Eine optionale Ergänzung zur Seed-Phrase. Ohne sie ist eine wiederhergestellte Wallet eine andere, leere Wallet.</dd></dl>
     <dl class="glossary-entry"><dt>Platform address<span>Platform-Adresse</span></dt><dd>Eine Adresse, um Credits ohne Identity zu halten und zu übertragen. Beginnt mit dash (Hauptnetz) oder tdash (Testnetze).</dd></dl>
     <dl class="glossary-entry"><dt>PoSe ban</dt><dd>Das Aussetzen der Auszahlungen an einen Masternode, der seine Aufgaben schlecht erfüllt.</dd></dl>
-    <dl class="glossary-entry"><dt>Premium name<span>Premium-Name</span></dt><dd>Ein DPNS-Name mit 3–19 Zeichen nur aus lateinischen Buchstaben, den Ziffern 0 und 1 und Bindestrichen. Über ihn stimmen die Nodes zwei Wochen lang ab.</dd></dl>
+    <dl class="glossary-entry"><dt>Premium name<span>Premium-Name</span></dt><dd>Ein DPNS-Name mit 3 bis 19 Zeichen nur aus lateinischen Buchstaben, den Ziffern 0 und 1 und Bindestrichen. Über ihn stimmen die Nodes zwei Wochen lang ab.</dd></dl>
     <dl class="glossary-entry"><dt>Private key<span>privater Schlüssel</span></dt><dd>Ein geheimer Schlüssel zum Signieren von Transaktionen.</dd></dl>
     <dl class="glossary-entry"><dt>Proof of Service<span>PoSe</span></dt><dd>Das Prinzip, Masternodes für ihre Dienste zu bezahlen und sie dafür in die Pflicht zu nehmen.</dd></dl>
     <dl class="glossary-entry"><dt>Proof of Work<span>Arbeitsnachweis</span></dt><dd>Der Schutz des Netzwerks durch Rechenarbeit.</dd></dl>
@@ -921,7 +921,7 @@
     <dl class="glossary-entry"><dt>Token</dt><dd>Eine digitale Recheneinheit auf Platform mit Regeln, die in einem Vertrag festgelegt sind.</dd></dl>
     <dl class="glossary-entry"><dt>Tombstone</dt><dd>Die dauerhafte Stilllegung eines Premium-Namens.</dd></dl>
     <dl class="glossary-entry"><dt>Transaction<span>Transaktion</span></dt><dd>Eine signierte Nachricht, die Mittel überträgt.</dd></dl>
-    <dl class="glossary-entry"><dt>TXID</dt><dd>Transaktionskennung: 64 Zeichen aus Ziffern und den Buchstaben a–f.</dd></dl>
+    <dl class="glossary-entry"><dt>TXID</dt><dd>Transaktionskennung aus 64 Zeichen (Ziffern und die Buchstaben a bis f).</dd></dl>
     <div class="glossary-letter">U</div>
     <dl class="glossary-entry"><dt>UTXO</dt><dd>Nicht ausgegebener Transaktionsausgang: ein „Geldschein“ in der Core-Blockchain.</dd></dl>
     <div class="glossary-letter">V</div>

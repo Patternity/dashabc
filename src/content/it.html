@@ -28,7 +28,7 @@
       <span class="tag tag-deep">Approfondimento</span>
       <h4>Capire il prodotto</h4>
       <p>Come nascono i blocchi, chi viene ricompensato e per cosa, come funziona Platform.</p>
-      <div class="parts">Parti 3–6</div>
+      <div class="parts">Parti da 3 a 6</div>
     </div>
     <div class="route">
       <span class="tag tag-nodes">Per i nodi</span>
@@ -120,7 +120,7 @@
   </div>
 
   <h3>Che cos’è una blockchain</h3>
-  <p>In una banca tradizionale, le informazioni sul tuo denaro si trovano sul server della banca, e tu ti fidi che la banca tenga i registri correttamente. In una blockchain, i registri non li tiene una sola azienda, ma una rete di computer indipendenti che seguono regole comuni. Ogni computer conserva una copia di un registro condiviso. Le pagine di questo registro si chiamano <dfn>blocchi</dfn>, e il registro stesso è la <dfn>blockchain</dfn>: una catena di blocchi. Ogni nuovo blocco è collegato al precedente tramite la crittografia — metodi matematici di protezione dei dati —, quindi una registrazione vecchia non può essere modificata senza che nessuno se ne accorga.</p>
+  <p>In una banca tradizionale, le informazioni sul tuo denaro si trovano sul server della banca, e tu ti fidi che la banca tenga i registri correttamente. In una blockchain, i registri li tiene una rete di computer indipendenti che seguono regole comuni. Ogni computer conserva una copia di un registro condiviso. Le pagine di questo registro si chiamano <dfn>blocchi</dfn>, e il registro stesso è la <dfn>blockchain</dfn>, una catena di blocchi. Ogni nuovo blocco è collegato al precedente tramite la crittografia (metodi matematici di protezione dei dati), quindi una registrazione vecchia non può essere modificata senza che nessuno se ne accorga.</p>
 
   <h3>Che cosa sono una criptovaluta e DASH</h3>
   <p>Una <dfn>criptovaluta</dfn> è denaro digitale che esiste in una rete di questo tipo. <dfn>DASH</dfn> è il nome della moneta della rete Dash. La moneta è divisibile: l’unità più piccola è il <dfn>duff</dfn>, un centomilionesimo di DASH (1&nbsp;DASH = 100.000.000&nbsp;duff). Funziona come euro e centesimi, solo molto più finemente.</p>
@@ -166,7 +166,7 @@
     <div class="specimen">
       <div class="specimen-head"><span class="specimen-name">Chiave pubblica</span><span class="badge ok">si può condividere</span></div>
       <code class="specimen-value"><span class="hl">03</span>16359bf7ce179cc6af1cbd28239ebe1cc67e0be4aa120cc4e3f22cdcf8ebd769</code>
-      <div class="specimen-note">66 caratteri: cifre e lettere a–f; inizia con 02 o 03.</div>
+      <div class="specimen-note">66 caratteri (cifre e lettere da a a f); inizia con 02 o 03.</div>
     </div>
     <div class="specimen">
       <div class="specimen-head"><span class="specimen-name">Indirizzo</span><span class="badge ok">si può condividere</span></div>
@@ -176,7 +176,7 @@
     <p class="specimens-foot">Tutte le stringhe qui sono esempi. Gli indirizzi sono volutamente danneggiati: un wallet li rifiuterà, quindi non si può inviare loro denaro per errore. Le stringhe segrete sono nascoste.</p>
   </div>
 
-  <p><strong>E se perdi il telefono?</strong> Se hai ancora la frase di recupero, installa un wallet compatibile su un nuovo dispositivo e ripristinalo con la frase. Se al momento della creazione hai impostato una <dfn>passphrase</dfn> — una parola o frase aggiuntiva facoltativa che si somma alla frase di recupero —, ti servirà anche quella: con una passphrase diversa, le stesse parole aprono un wallet completamente diverso e vuoto. Le tue chiavi e i tuoi indirizzi verranno ripristinati e tornerai ad avere accesso ai fondi. Se perdi i dati necessari al ripristino e non hai altri backup né chiavi private, l’accesso ai fondi è perso. Nessun supporto può recuperarlo.</p>
+  <p><strong>Se perdi il telefono,</strong> installa un wallet compatibile su un nuovo dispositivo e ripristinalo con la frase di recupero. Se al momento della creazione hai impostato una <dfn>passphrase</dfn> (una parola o frase aggiuntiva facoltativa che si somma alla frase di recupero), ti servirà anche quella. Con una passphrase diversa, le stesse parole aprono un wallet completamente diverso e vuoto. Le tue chiavi e i tuoi indirizzi verranno ripristinati e tornerai ad avere accesso ai fondi. Se perdi i dati necessari al ripristino e non hai altri backup né chiavi private, l’accesso ai fondi è perso. Nessun supporto può recuperarlo.</p>
   <p>Questo schema si chiama <dfn>wallet HD</dfn> (gerarchico deterministico): da una sola frase di recupero si crea, secondo regole precise, un intero albero di chiavi.</p>
 
   <aside class="callout faq">
@@ -186,7 +186,7 @@
 
   <aside class="callout danger">
     <p class="callout-title">La regola d’oro</p>
-    <p>Nessuno — un addetto al supporto, un “admin”, un chatbot, un sito web — dovrebbe mai chiederti la frase di recupero o la chiave privata. Chi le ottiene ha il controllo totale del denaro. Conserva la frase su carta in un luogo sicuro, non in foto, note o nel cloud.</p>
+    <p>Nessuno dovrebbe mai chiederti la frase di recupero o la chiave privata. Questo vale per un addetto al supporto, un “admin”, un chatbot e qualsiasi sito web. Chi le ottiene ha il controllo totale del denaro. Conserva la frase su carta in un luogo sicuro, non in foto, note o nel cloud.</p>
   </aside>
 
   <details class="deep">
@@ -235,8 +235,8 @@
   </ul>
 
   <h3>Transazioni, conferme e commissioni</h3>
-  <p>Una <dfn>transazione</dfn> è un messaggio alla rete — “queste monete vanno a questo indirizzo” — firmato con la tua chiave privata. La rete verifica la firma e che le monete non siano già state spese. Una <dfn>conferma</dfn> è l’inclusione della transazione in un blocco; ogni blocco successivo aggiunge un’altra conferma e rende l’annullamento praticamente impossibile. L’elaborazione costa una piccola <dfn>commissione</dfn>, che il wallet mostra prima che tu confermi. Per un normale trasferimento è minima: di solito meno di 0,00001&nbsp;DASH, una frazione di centesimo.</p>
-  <p>Ogni transazione ha un identificativo, il <dfn>TXID</dfn>: 64 caratteri composti da cifre e lettere a–f. Con esso trovi la transazione in un <dfn>block explorer</dfn>, un sito web che mostra il contenuto della blockchain: conferme, importi, indirizzi. Molti wallet aprono l’explorer direttamente dalla cronologia dei pagamenti.</p>
+  <p>Una <dfn>transazione</dfn> è un messaggio alla rete che dice “queste monete vanno a questo indirizzo” ed è firmato con la tua chiave privata. La rete verifica la firma e che le monete non siano già state spese. Una <dfn>conferma</dfn> è l’inclusione della transazione in un blocco. Ogni blocco successivo aggiunge un’altra conferma e rende l’annullamento praticamente impossibile. L’elaborazione costa una piccola <dfn>commissione</dfn>, che il wallet mostra prima che tu confermi. Un normale trasferimento costa di solito meno di 0,00001&nbsp;DASH, una frazione di centesimo.</p>
+  <p>Ogni transazione ha un identificativo, il <dfn>TXID</dfn>, composto da 64 caratteri (cifre e lettere da a a f). Con esso trovi la transazione in un <dfn>block explorer</dfn>, un sito web che mostra le conferme, gli importi e gli indirizzi della blockchain. Molti wallet aprono l’explorer direttamente dalla cronologia dei pagamenti.</p>
   <div class="specimens">
     <p class="specimens-title">Come si presenta</p>
     <div class="specimen">
@@ -283,7 +283,7 @@
   <ol class="timeline">
     <li><span class="t">0 s</span><div class="d"><strong>Firma</strong>Inserisci indirizzo e importo. Il wallet sceglie gli UTXO, calcola la commissione e firma la transazione con la tua chiave privata.</div></li>
     <li><span class="t">&lt; 1 s</span><div class="d"><strong>Diffusione</strong>La transazione parte verso la rete e si propaga tra i nodi.</div></li>
-    <li><span class="t hot">≈ 2 s</span><div class="d"><strong>InstantSend</strong>Un <dfn>quorum</dfn> — un gruppo di masternode che la rete sceglie tramite algoritmo per verificare insieme (vedi parte 4) — controlla che gli input non siano spesi e applica un blocco InstantSend. Da questo momento il pagamento è affidabile.</div></li>
+    <li><span class="t hot">≈ 2 s</span><div class="d"><strong>InstantSend</strong>Un <dfn>quorum</dfn> (un gruppo di masternode che la rete sceglie tramite algoritmo per verificare insieme, vedi parte 4) controlla che gli input non siano spesi e applica un blocco InstantSend. Da questo momento il pagamento è affidabile.</div></li>
     <li><span class="t">≈ 2,5 min</span><div class="d"><strong>Blocco</strong>Un miner include la transazione in un blocco. Un blocco viene creato circa ogni 2,5 minuti.</div></li>
     <li><span class="t lock">dopo il blocco</span><div class="d"><strong>ChainLock</strong>Il quorum firma il blocco. Questo è un ChainLock: la cronologia è fissata.</div></li>
   </ol>
@@ -395,7 +395,7 @@
   <p>La documentazione ufficiale cita AntPool, F2Pool, Mining Pool Hub, NiceHash, ViaBTC e zpool.ca. Secondo i dati del 12 dicembre 2026, i più grandi per blocchi trovati sono ViaBTC (circa il 35% al giorno) e AntPool (circa il 13%). Esiste anche P2Pool, decentralizzato, ma il suo software ufficiale non è più mantenuto. Verifica condizioni e commissioni sul sito di ciascun pool.</p>
 
   <h3>Il mining conviene?</h3>
-  <p>Il reddito dipende dall’hashrate del tuo dispositivo, dalla difficoltà della rete, dal prezzo di DASH e dal costo dell’elettricità. Una formula semplice per il costo: potenza (kW) × 24 ore × tariffa. Un dispositivo da 2,85&nbsp;kW consuma 68,4&nbsp;kWh al giorno; a 0,10 USD per kWh sono 6,84 USD al giorno. Secondo vari calcolatori, un guadagno è possibile con tariffe inferiori a circa 0,06–0,09 USD per kWh, e un’analisi ha concluso che con le tariffe domestiche europee il mining di Dash non conviene con nessun modello diffuso.</p>
+  <p>Il reddito dipende dall’hashrate del tuo dispositivo, dalla difficoltà della rete, dal prezzo di DASH e dal costo dell’elettricità. Il costo giornaliero dell’elettricità è potenza (kW) × 24 ore × tariffa. Un dispositivo da 2,85&nbsp;kW consuma 68,4&nbsp;kWh al giorno; a 0,10 USD per kWh sono 6,84 USD al giorno. Secondo vari calcolatori, un guadagno è possibile con tariffe inferiori a una soglia tra circa 0,06 e 0,09 USD per kWh. Un’analisi ha concluso che con le tariffe domestiche europee il mining di Dash non conviene con nessun modello diffuso.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Rischio</th><th>Come ridurlo</th></tr></thead>
     <tbody>
@@ -419,7 +419,7 @@
     <li>Trova l’indirizzo IP del miner sulla tua rete domestica (con il programma gratuito Angry IP Scanner o nell’elenco dei dispositivi del router) e aprilo nel browser.</li>
     <li>Cambia la password predefinita, poi inserisci l’indirizzo del server del pool (Stratum URL), il nome del worker e la password.</li>
     <li>Nelle impostazioni del pool, inserisci il tuo indirizzo Dash e la soglia di pagamento.</li>
-    <li>Dopo 10–15 minuti il miner comparirà nella dashboard del pool. Tieni d’occhio hashrate e temperatura.</li>
+    <li>Dopo 10 o 15 minuti il miner comparirà nella dashboard del pool. Tieni d’occhio hashrate e temperatura.</li>
   </ol>
 </section>
 
@@ -483,7 +483,7 @@
     <div class="specimen">
       <div class="specimen-head"><span class="specimen-name">Chiave pubblica BLS dell’operatore</span><span class="badge ok">si può condividere</span></div>
       <code class="specimen-value">b59d51f6be30b924be60f46577ad4177047a56b1405f205b3c49f3811a3d4182343b0db0071ba1b862689a533cdb705c</code>
-      <div class="specimen-note">96 caratteri: cifre e lettere a–f. Fa parte della registrazione del nodo ed è visibile a tutti.</div>
+      <div class="specimen-note">96 caratteri (cifre e lettere da a a f). Fa parte della registrazione del nodo ed è visibile a tutti.</div>
     </div>
     <div class="specimen">
       <div class="specimen-head"><span class="specimen-name">Chiave privata BLS dell’operatore</span><span class="badge never">non condividere mai</span></div>
@@ -584,7 +584,7 @@
     <div class="specimen">
       <div class="specimen-head"><span class="specimen-name">Identity ID</span><span class="badge ok">si può condividere</span></div>
       <code class="specimen-value">6j3bU79jC17AhwibkL9pRnH5VBmpH6uSYnR83j41pv1f</code>
-      <div class="specimen-note">43–44 lettere e cifre, senza un primo carattere fisso. Come negli indirizzi, non ci sono 0, O, I né l.</div>
+      <div class="specimen-note">43 o 44 lettere e cifre, senza un primo carattere fisso. Come negli indirizzi, non ci sono 0, O, I né l.</div>
     </div>
   </div>
   <aside class="callout faq">
@@ -820,12 +820,12 @@
       <tr><td><code>X…</code> o <code>7…</code>, 34 caratteri</td><td>Indirizzo Dash</td><td class="yes">Sì</td></tr>
       <tr><td><code>y…</code>, 34 caratteri</td><td>Indirizzo della rete di test</td><td class="yes">Sì</td></tr>
       <tr><td><code>X…</code>, 52 caratteri, o <code>7…</code>, 51 caratteri</td><td>Chiave privata (inizia come un indirizzo, ma è più lunga). Su Testnet inizia con <code>c</code> o <code>9</code></td><td class="no">Mai</td></tr>
-      <tr><td><code>02…</code> o <code>03…</code>, 66 caratteri 0–9, a–f</td><td>Chiave pubblica</td><td class="yes">Sì</td></tr>
+      <tr><td><code>02…</code> o <code>03…</code>, 66 caratteri 0-9, a-f</td><td>Chiave pubblica</td><td class="yes">Sì</td></tr>
       <tr><td><code>xpub…</code>, 111 caratteri</td><td>Chiave pubblica estesa</td><td>Con cautela: rivela tutti gli indirizzi</td></tr>
       <tr><td><code>xprv…</code>, 111 caratteri</td><td>Chiave privata estesa</td><td class="no">Mai</td></tr>
-      <tr><td>64 caratteri 0–9, a–f</td><td>TXID, hash di blocco, proTxHash. Una chiave privata in formato esadecimale ha lo stesso aspetto</td><td>Sì per un TXID o un hash. Mai se il programma la chiama chiave privata o segreto</td></tr>
-      <tr><td>96 caratteri 0–9, a–f</td><td>Chiave pubblica BLS dell’operatore</td><td class="yes">Sì</td></tr>
-      <tr><td>43–44 lettere e cifre</td><td>Identity ID, ID di contratto o di documento</td><td class="yes">Sì</td></tr>
+      <tr><td>64 caratteri 0-9, a-f</td><td>TXID, hash di blocco, proTxHash. Una chiave privata in formato esadecimale ha lo stesso aspetto</td><td>Sì per un TXID o un hash. Mai se il programma la chiama chiave privata o segreto</td></tr>
+      <tr><td>96 caratteri 0-9, a-f</td><td>Chiave pubblica BLS dell’operatore</td><td class="yes">Sì</td></tr>
+      <tr><td>43 o 44 lettere e cifre</td><td>Identity ID, ID di contratto o di documento</td><td class="yes">Sì</td></tr>
       <tr><td><code>dash1…</code> o <code>tdash1…</code></td><td>Indirizzo di Platform</td><td class="yes">Sì</td></tr>
       <tr><td><code>nome.dash</code></td><td>Nome DPNS</td><td class="yes">Sì</td></tr>
     </tbody>
@@ -901,7 +901,7 @@
     <dl class="glossary-entry"><dt>Passphrase</dt><dd>Un’aggiunta facoltativa alla frase di recupero. Senza di essa, un wallet ripristinato è un altro wallet, vuoto.</dd></dl>
     <dl class="glossary-entry"><dt>Platform address<span>indirizzo di Platform</span></dt><dd>Un indirizzo per detenere e trasferire crediti senza una Identity. Inizia con dash (rete principale) o tdash (reti di test).</dd></dl>
     <dl class="glossary-entry"><dt>PoSe ban</dt><dd>La sospensione dei pagamenti a un masternode che svolge male le sue funzioni.</dd></dl>
-    <dl class="glossary-entry"><dt>Premium name<span>nome premium</span></dt><dd>Un nome DPNS di 3–19 caratteri composto solo da lettere latine, dalle cifre 0 e 1 e da trattini. Passa per una votazione di due settimane dei nodi.</dd></dl>
+    <dl class="glossary-entry"><dt>Premium name<span>nome premium</span></dt><dd>Un nome DPNS da 3 a 19 caratteri composto solo da lettere latine, dalle cifre 0 e 1 e da trattini. Passa per una votazione di due settimane dei nodi.</dd></dl>
     <dl class="glossary-entry"><dt>Private key<span>chiave privata</span></dt><dd>Una chiave segreta per firmare le transazioni.</dd></dl>
     <dl class="glossary-entry"><dt>Proof of Service<span>PoSe</span></dt><dd>Il principio di pagare i masternode per i loro servizi e di renderli responsabili.</dd></dl>
     <dl class="glossary-entry"><dt>Proof of Work<span>prova di lavoro</span></dt><dd>La protezione della rete tramite il calcolo.</dd></dl>
@@ -921,7 +921,7 @@
     <dl class="glossary-entry"><dt>Token</dt><dd>Un’unità di conto digitale su Platform con regole definite in un contratto.</dd></dl>
     <dl class="glossary-entry"><dt>Tombstone</dt><dd>Il ritiro permanente di un nome premium.</dd></dl>
     <dl class="glossary-entry"><dt>Transaction<span>transazione</span></dt><dd>Un messaggio firmato che trasferisce fondi.</dd></dl>
-    <dl class="glossary-entry"><dt>TXID</dt><dd>Identificativo della transazione: 64 caratteri composti da cifre e lettere a–f.</dd></dl>
+    <dl class="glossary-entry"><dt>TXID</dt><dd>Identificativo della transazione composto da 64 caratteri (cifre e lettere da a a f).</dd></dl>
     <div class="glossary-letter">U</div>
     <dl class="glossary-entry"><dt>UTXO</dt><dd>Output di transazione non speso: una “banconota” sulla blockchain di Core.</dd></dl>
     <div class="glossary-letter">V</div>

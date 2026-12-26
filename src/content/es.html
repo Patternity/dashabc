@@ -28,7 +28,7 @@
       <span class="tag tag-deep">A fondo</span>
       <h4>Entender el producto</h4>
       <p>Cómo se crean los bloques, quién recibe recompensas y por qué, cómo funciona Platform.</p>
-      <div class="parts">Partes 3–6</div>
+      <div class="parts">Partes 3 a 6</div>
     </div>
     <div class="route">
       <span class="tag tag-nodes">Para nodos</span>
@@ -120,7 +120,7 @@
   </div>
 
   <h3>Qué es una blockchain</h3>
-  <p>En un banco común, la información sobre tu dinero se guarda en el servidor del banco, y confías en que el banco lleve bien los registros. En una blockchain, los registros no los lleva una sola empresa, sino una red de computadoras independientes que siguen reglas comunes. Cada computadora guarda una copia de un libro contable compartido. Las páginas del libro se llaman <dfn>bloques</dfn>, y el libro en sí es la <dfn>blockchain</dfn>: una cadena de bloques. Cada bloque nuevo se enlaza con el anterior mediante criptografía —métodos matemáticos de protección de datos—, así que un registro antiguo no puede cambiarse sin que se note.</p>
+  <p>En un banco común, la información sobre tu dinero se guarda en el servidor del banco, y confías en que el banco lleve bien los registros. En una blockchain, los registros los lleva una red de computadoras independientes que siguen reglas comunes. Cada computadora guarda una copia de un libro contable compartido. Las páginas del libro se llaman <dfn>bloques</dfn>, y el libro en sí es la <dfn>blockchain</dfn>, una cadena de bloques. Cada bloque nuevo se enlaza con el anterior mediante criptografía (métodos matemáticos de protección de datos), así que un registro antiguo no puede cambiarse sin que se note.</p>
 
   <h3>Qué son una criptomoneda y DASH</h3>
   <p>Una <dfn>criptomoneda</dfn> es dinero digital que existe en una red así. <dfn>DASH</dfn> es el nombre de la moneda de la red Dash. La moneda es divisible: la unidad más pequeña es el <dfn>duff</dfn>, una cienmillonésima de DASH (1&nbsp;DASH = 100&nbsp;000&nbsp;000&nbsp;duffs). Funciona como dólares y centavos, solo que con mucha más precisión.</p>
@@ -176,7 +176,7 @@
     <p class="specimens-foot">Todas las cadenas son ejemplos. Las direcciones están dañadas a propósito: una billetera las rechazará, así que no se puede enviar dinero a ellas por error. Las cadenas secretas están ocultas.</p>
   </div>
 
-  <p><strong>¿Y si pierdes el teléfono?</strong> Si conservas tu frase semilla, instala una billetera compatible en un dispositivo nuevo y restáurala con la frase semilla. Si al crear la billetera configuraste una <dfn>passphrase</dfn> —una palabra o frase adicional opcional que se suma a la frase semilla—, también la necesitarás: con otra passphrase, las mismas palabras abren una billetera completamente distinta y vacía. Se restaurarán tus claves y direcciones, y recuperarás el acceso a los fondos. Si pierdes los datos necesarios para restaurar la billetera y no tienes otras copias ni claves privadas, el acceso a los fondos se pierde. El soporte no puede recuperarlo.</p>
+  <p><strong>Si pierdes el teléfono,</strong> instala una billetera compatible en un dispositivo nuevo y restáurala con la frase semilla. Si al crear la billetera configuraste una <dfn>passphrase</dfn> (una palabra o frase adicional opcional que se suma a la frase semilla), también la necesitarás. Con otra passphrase, las mismas palabras abren una billetera completamente distinta y vacía. Se restaurarán tus claves y direcciones, y recuperarás el acceso a los fondos. Si pierdes los datos necesarios para restaurar la billetera y no tienes otras copias ni claves privadas, el acceso a los fondos se pierde. El soporte no puede recuperarlo.</p>
   <p>Este esquema se llama <dfn>billetera HD</dfn> (jerárquica determinista): a partir de una sola frase semilla se crea todo un árbol de claves según reglas estrictas.</p>
 
   <aside class="callout faq">
@@ -186,7 +186,7 @@
 
   <aside class="callout danger">
     <p class="callout-title">La regla de oro</p>
-    <p>Nadie —personal de soporte, un “admin”, un bot de chat, un sitio web— debería pedirte nunca tu frase semilla o tu clave privada. Quien las obtiene obtiene el control total del dinero. Guarda la frase en papel en un lugar seguro, no en fotos, notas ni en la nube.</p>
+    <p>Nadie debería pedirte nunca tu frase semilla o tu clave privada. Eso incluye al personal de soporte, a un “admin”, a un bot de chat y a cualquier sitio web. Quien las obtiene obtiene el control total del dinero. Guarda la frase en papel en un lugar seguro, no en fotos, notas ni en la nube.</p>
   </aside>
 
   <details class="deep">
@@ -235,7 +235,7 @@
   </ul>
 
   <h3>Transacciones, confirmaciones y comisiones</h3>
-  <p>Una <dfn>transacción</dfn> es un mensaje a la red —“estas monedas van a esta dirección”— firmado con tu clave privada. La red verifica la firma y que las monedas no se hayan gastado todavía. Una <dfn>confirmación</dfn> es la inclusión de la transacción en un bloque; cada bloque siguiente suma una confirmación más y hace que revertirla sea prácticamente imposible. El procesamiento cuesta una pequeña <dfn>comisión</dfn>, que la billetera muestra antes de que confirmes. En una transferencia normal es minúscula: por lo general menos de 0,00001&nbsp;DASH, una fracción de centavo.</p>
+  <p>Una <dfn>transacción</dfn> es un mensaje a la red que dice “estas monedas van a esta dirección” y está firmado con tu clave privada. La red verifica la firma y que las monedas no se hayan gastado todavía. Una <dfn>confirmación</dfn> es la inclusión de la transacción en un bloque. Cada bloque siguiente suma una confirmación más y hace que revertirla sea prácticamente imposible. El procesamiento cuesta una pequeña <dfn>comisión</dfn>, que la billetera muestra antes de que confirmes. Una transferencia normal suele costar menos de 0,00001&nbsp;DASH, una fracción de centavo.</p>
   <p>Cada transacción tiene un identificador, el <dfn>TXID</dfn>: 64 caracteres formados por dígitos y las letras de la a a la f. Con él encuentras la transacción en un <dfn>explorador de bloques</dfn>, un sitio web que muestra el contenido de la blockchain: confirmaciones, montos, direcciones. Muchas billeteras abren el explorador directamente desde el historial de pagos.</p>
   <div class="specimens">
     <p class="specimens-title">Cómo se ve</p>
@@ -283,7 +283,7 @@
   <ol class="timeline">
     <li><span class="t">0 s</span><div class="d"><strong>Firma</strong>Introduces la dirección y el monto. La billetera elige los UTXO, calcula la comisión y firma la transacción con tu clave privada.</div></li>
     <li><span class="t">&lt; 1 s</span><div class="d"><strong>Difusión</strong>La transacción sale a la red y se propaga entre los nodos.</div></li>
-    <li><span class="t hot">≈ 2 s</span><div class="d"><strong>InstantSend</strong>Un <dfn>quórum</dfn> —un grupo de masternodes que la red elige mediante un algoritmo para verificar en conjunto (ver parte 4)— comprueba que las entradas no estén gastadas y coloca un bloqueo InstantSend. Desde este momento el pago es fiable.</div></li>
+    <li><span class="t hot">≈ 2 s</span><div class="d"><strong>InstantSend</strong>Un <dfn>quórum</dfn> (un grupo de masternodes que la red elige mediante un algoritmo para verificar en conjunto, ver parte 4) comprueba que las entradas no estén gastadas y coloca un bloqueo InstantSend. Desde este momento el pago es fiable.</div></li>
     <li><span class="t">≈ 2,5 min</span><div class="d"><strong>Bloque</strong>Un minero incluye la transacción en un bloque. Se crea un bloque aproximadamente cada 2,5 minutos.</div></li>
     <li><span class="t lock">tras el bloque</span><div class="d"><strong>ChainLock</strong>El quórum firma el bloque. Esto es un ChainLock: el historial queda fijado.</div></li>
   </ol>
@@ -395,7 +395,7 @@
   <p>La documentación oficial menciona AntPool, F2Pool, Mining Pool Hub, NiceHash, ViaBTC y zpool.ca. Según datos del 12 de diciembre de 2026, los más grandes por bloques encontrados son ViaBTC (alrededor del 35&nbsp;% por día) y AntPool (alrededor del 13&nbsp;%). También existe el P2Pool descentralizado, pero su software oficial ya no se mantiene. Consulta las condiciones y comisiones en el sitio web de cada pool.</p>
 
   <h3>¿Es rentable minar?</h3>
-  <p>Los ingresos dependen del hashrate de tu equipo, la dificultad de la red, el precio de DASH y el costo de la electricidad. Una fórmula simple para el costo: potencia (kW) × 24 horas × tarifa. Un equipo de 2,85&nbsp;kW consume 68,4&nbsp;kWh al día; a 0,10 USD por kWh son 6,84 USD al día. Según varias calculadoras, puede haber ganancia con tarifas inferiores a unos 0,06–0,09 USD por kWh, y una reseña concluyó que con tarifas domésticas europeas minar Dash no es rentable con ningún modelo popular.</p>
+  <p>Los ingresos dependen del hashrate de tu equipo, la dificultad de la red, el precio de DASH y el costo de la electricidad. El costo diario de la electricidad es potencia (kW) × 24 horas × tarifa. Un equipo de 2,85&nbsp;kW consume 68,4&nbsp;kWh al día; a 0,10 USD por kWh son 6,84 USD al día. Según varias calculadoras, puede haber ganancia con tarifas inferiores a entre 0,06 y 0,09 USD por kWh aproximadamente. Una reseña concluyó que con tarifas domésticas europeas minar Dash no es rentable con ningún modelo popular.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Riesgo</th><th>Cómo reducirlo</th></tr></thead>
     <tbody>
@@ -419,7 +419,7 @@
     <li>Busca la dirección IP del minero en tu red doméstica (con el programa gratuito Angry IP Scanner o en la lista de dispositivos del router) y ábrela en un navegador.</li>
     <li>Cambia la contraseña por defecto y luego introduce la dirección del servidor del pool (Stratum URL), el nombre del worker y la contraseña.</li>
     <li>En la configuración del pool, introduce tu dirección Dash y el umbral de pago.</li>
-    <li>Después de 10–15 minutos el minero aparecerá en el panel del pool. Vigila el hashrate y la temperatura.</li>
+    <li>Después de 10 a 15 minutos el minero aparecerá en el panel del pool. Vigila el hashrate y la temperatura.</li>
   </ol>
 </section>
 
@@ -584,7 +584,7 @@
     <div class="specimen">
       <div class="specimen-head"><span class="specimen-name">Identity ID</span><span class="badge ok">se puede compartir</span></div>
       <code class="specimen-value">6j3bU79jC17AhwibkL9pRnH5VBmpH6uSYnR83j41pv1f</code>
-      <div class="specimen-note">43–44 letras y dígitos, sin un primer carácter fijo. Como en las direcciones, no hay 0, O, I ni l.</div>
+      <div class="specimen-note">43 o 44 letras y dígitos, sin un primer carácter fijo. Como en las direcciones, no hay 0, O, I ni l.</div>
     </div>
   </div>
   <aside class="callout faq">
@@ -820,12 +820,12 @@
       <tr><td><code>X…</code> o <code>7…</code>, 34 caracteres</td><td>Dirección Dash</td><td class="yes">Sí</td></tr>
       <tr><td><code>y…</code>, 34 caracteres</td><td>Dirección de la red de pruebas</td><td class="yes">Sí</td></tr>
       <tr><td><code>X…</code>, 52 caracteres, o <code>7…</code>, 51 caracteres</td><td>Clave privada (empieza como una dirección, pero es más larga). En Testnet empieza con <code>c</code> o <code>9</code></td><td class="no">Nunca</td></tr>
-      <tr><td><code>02…</code> o <code>03…</code>, 66 caracteres 0–9, a–f</td><td>Clave pública</td><td class="yes">Sí</td></tr>
+      <tr><td><code>02…</code> o <code>03…</code>, 66 caracteres 0-9, a-f</td><td>Clave pública</td><td class="yes">Sí</td></tr>
       <tr><td><code>xpub…</code>, 111 caracteres</td><td>Clave pública extendida</td><td>Con cuidado: revela todas las direcciones</td></tr>
       <tr><td><code>xprv…</code>, 111 caracteres</td><td>Clave privada extendida</td><td class="no">Nunca</td></tr>
-      <tr><td>64 caracteres 0–9, a–f</td><td>TXID, hash de bloque, proTxHash. Una clave privada en forma hexadecimal se ve igual</td><td>Sí si es un TXID o un hash. Nunca si el programa la llama clave privada o secreto</td></tr>
-      <tr><td>96 caracteres 0–9, a–f</td><td>Clave pública BLS del operador</td><td class="yes">Sí</td></tr>
-      <tr><td>43–44 letras y dígitos</td><td>Identity ID, ID de contrato o de documento</td><td class="yes">Sí</td></tr>
+      <tr><td>64 caracteres 0-9, a-f</td><td>TXID, hash de bloque, proTxHash. Una clave privada en forma hexadecimal se ve igual</td><td>Sí si es un TXID o un hash. Nunca si el programa la llama clave privada o secreto</td></tr>
+      <tr><td>96 caracteres 0-9, a-f</td><td>Clave pública BLS del operador</td><td class="yes">Sí</td></tr>
+      <tr><td>43 o 44 letras y dígitos</td><td>Identity ID, ID de contrato o de documento</td><td class="yes">Sí</td></tr>
       <tr><td><code>dash1…</code> o <code>tdash1…</code></td><td>Dirección de Platform</td><td class="yes">Sí</td></tr>
       <tr><td><code>nombre.dash</code></td><td>Nombre DPNS</td><td class="yes">Sí</td></tr>
     </tbody>
@@ -901,7 +901,7 @@
     <dl class="glossary-entry"><dt>Passphrase</dt><dd>Un complemento opcional de la frase semilla. Sin él, una billetera restaurada es otra billetera, vacía.</dd></dl>
     <dl class="glossary-entry"><dt>Platform address<span>dirección de Platform</span></dt><dd>Una dirección para guardar y transferir créditos sin una Identity. Empieza con dash (red principal) o tdash (redes de prueba).</dd></dl>
     <dl class="glossary-entry"><dt>PoSe ban</dt><dd>La suspensión de pagos a un masternode que cumple mal sus funciones.</dd></dl>
-    <dl class="glossary-entry"><dt>Premium name<span>nombre premium</span></dt><dd>Un nombre DPNS de 3–19 caracteres formado solo por letras latinas, los dígitos 0 y 1 y guiones. Pasa por una votación de dos semanas de los nodos.</dd></dl>
+    <dl class="glossary-entry"><dt>Premium name<span>nombre premium</span></dt><dd>Un nombre DPNS de 3 a 19 caracteres formado solo por letras latinas, los dígitos 0 y 1 y guiones. Pasa por una votación de dos semanas de los nodos.</dd></dl>
     <dl class="glossary-entry"><dt>Private key<span>clave privada</span></dt><dd>Una clave secreta para firmar transacciones.</dd></dl>
     <dl class="glossary-entry"><dt>Proof of Service<span>PoSe</span></dt><dd>El principio de pagar a los masternodes por sus servicios y pedirles cuentas.</dd></dl>
     <dl class="glossary-entry"><dt>Proof of Work<span>prueba de trabajo</span></dt><dd>La protección de la red mediante cálculo.</dd></dl>

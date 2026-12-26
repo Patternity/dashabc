@@ -28,7 +28,7 @@
       <span class="tag tag-deep">Pour approfondir</span>
       <h4>Comprendre le produit</h4>
       <p>Comment les blocs sont créés, qui est récompensé et pour quoi, comment fonctionne Platform.</p>
-      <div class="parts">Parties 3–6</div>
+      <div class="parts">Parties 3 à 6</div>
     </div>
     <div class="route">
       <span class="tag tag-nodes">Pour les nœuds</span>
@@ -120,7 +120,7 @@
   </div>
 
   <h3>Ce qu’est une blockchain</h3>
-  <p>Dans une banque classique, les informations sur votre argent sont stockées sur le serveur de la banque, et vous faites confiance à la banque pour tenir les comptes. Dans une blockchain, les comptes ne sont pas tenus par une seule entreprise, mais par un réseau d’ordinateurs indépendants qui suivent des règles communes. Chaque ordinateur conserve une copie d’un registre partagé. Les pages de ce registre s’appellent des <dfn>blocs</dfn>, et le registre lui-même est la <dfn>blockchain</dfn>&nbsp;: une chaîne de blocs. Chaque nouveau bloc est relié au précédent grâce à la cryptographie — des méthodes mathématiques de protection des données —, si bien qu’une ancienne écriture ne peut pas être modifiée sans que cela se voie.</p>
+  <p>Dans une banque classique, les informations sur votre argent sont stockées sur le serveur de la banque, et vous faites confiance à la banque pour tenir les comptes. Dans une blockchain, les comptes sont tenus par un réseau d’ordinateurs indépendants qui suivent des règles communes. Chaque ordinateur conserve une copie d’un registre partagé. Les pages de ce registre s’appellent des <dfn>blocs</dfn>, et le registre lui-même est la <dfn>blockchain</dfn>, une chaîne de blocs. Chaque nouveau bloc est relié au précédent grâce à la cryptographie (des méthodes mathématiques de protection des données), si bien qu’une ancienne écriture ne peut pas être modifiée sans que cela se voie.</p>
 
   <h3>Ce que sont une cryptomonnaie et le DASH</h3>
   <p>Une <dfn>cryptomonnaie</dfn> est une monnaie numérique qui existe dans un tel réseau. <dfn>DASH</dfn> est le nom de la pièce du réseau Dash. Elle est divisible&nbsp;: la plus petite unité est le <dfn>duff</dfn>, un cent-millionième de DASH (1&nbsp;DASH = 100&nbsp;000&nbsp;000&nbsp;duffs). Cela fonctionne comme les euros et les centimes, en beaucoup plus fin.</p>
@@ -166,7 +166,7 @@
     <div class="specimen">
       <div class="specimen-head"><span class="specimen-name">Clé publique</span><span class="badge ok">peut être partagée</span></div>
       <code class="specimen-value"><span class="hl">03</span>16359bf7ce179cc6af1cbd28239ebe1cc67e0be4aa120cc4e3f22cdcf8ebd769</code>
-      <div class="specimen-note">66 caractères&nbsp;: des chiffres et les lettres a–f&nbsp;; elle commence par 02 ou 03.</div>
+      <div class="specimen-note">66 caractères (des chiffres et les lettres de a à f)&nbsp;; elle commence par 02 ou 03.</div>
     </div>
     <div class="specimen">
       <div class="specimen-head"><span class="specimen-name">Adresse</span><span class="badge ok">peut être partagée</span></div>
@@ -176,7 +176,7 @@
     <p class="specimens-foot">Toutes les chaînes ici sont des exemples. Les adresses sont volontairement abîmées&nbsp;: un portefeuille les refusera, on ne peut donc pas y envoyer d’argent par erreur. Les chaînes secrètes sont masquées.</p>
   </div>
 
-  <p><strong>Et si vous perdez votre téléphone&nbsp;?</strong> Si vous avez toujours votre phrase de récupération, installez un portefeuille compatible sur un nouvel appareil et restaurez-le avec cette phrase. Si vous avez défini une <dfn>passphrase</dfn> lors de la création du portefeuille — un mot ou une phrase supplémentaire facultatif ajouté à la phrase de récupération —, il vous la faudra aussi&nbsp;: avec une autre passphrase, les mêmes mots ouvrent un portefeuille complètement différent et vide. Vos clés et vos adresses seront restaurées, et vous retrouverez l’accès aux fonds. Si vous perdez les données nécessaires à la restauration et n’avez ni autre sauvegarde ni clé privée, l’accès aux fonds est perdu. Aucun support ne peut le rétablir.</p>
+  <p><strong>Si vous perdez votre téléphone,</strong> installez un portefeuille compatible sur un nouvel appareil et restaurez-le avec la phrase de récupération. Si vous avez défini une <dfn>passphrase</dfn> lors de la création du portefeuille (un mot ou une phrase supplémentaire facultatif ajouté à la phrase de récupération), il vous la faudra aussi. Avec une autre passphrase, les mêmes mots ouvrent un portefeuille complètement différent et vide. Vos clés et vos adresses seront restaurées, et vous retrouverez l’accès aux fonds. Si vous perdez les données nécessaires à la restauration et n’avez ni autre sauvegarde ni clé privée, l’accès aux fonds est perdu. Aucun support ne peut le rétablir.</p>
   <p>Ce schéma s’appelle un <dfn>portefeuille HD</dfn> (hiérarchique déterministe)&nbsp;: tout un arbre de clés est créé à partir d’une seule phrase de récupération selon des règles strictes.</p>
 
   <aside class="callout faq">
@@ -186,7 +186,7 @@
 
   <aside class="callout danger">
     <p class="callout-title">La règle d’or</p>
-    <p>Personne — support, «&nbsp;admin&nbsp;», chatbot, site web — ne doit jamais vous demander votre phrase de récupération ou votre clé privée. Celui qui les obtient prend le contrôle total de l’argent. Conservez la phrase sur papier dans un endroit sûr, pas en photo, dans des notes ou dans le cloud.</p>
+    <p>Personne ne doit jamais vous demander votre phrase de récupération ou votre clé privée. Cela vaut pour le support, un «&nbsp;admin&nbsp;», un chatbot et tout site web. Celui qui les obtient prend le contrôle total de l’argent. Conservez la phrase sur papier dans un endroit sûr, pas en photo, dans des notes ou dans le cloud.</p>
   </aside>
 
   <details class="deep">
@@ -235,8 +235,8 @@
   </ul>
 
   <h3>Transactions, confirmations et frais</h3>
-  <p>Une <dfn>transaction</dfn> est un message adressé au réseau — «&nbsp;ces pièces vont à cette adresse&nbsp;» — signé avec votre clé privée. Le réseau vérifie la signature et le fait que les pièces n’ont pas encore été dépensées. Une <dfn>confirmation</dfn> est l’inclusion de la transaction dans un bloc&nbsp;; chaque bloc suivant ajoute une confirmation et rend toute annulation pratiquement impossible. Le traitement coûte de petits <dfn>frais</dfn>, que le portefeuille affiche avant que vous confirmiez. Pour un transfert ordinaire, ils sont minimes&nbsp;: généralement moins de 0,00001&nbsp;DASH, une fraction de centime.</p>
-  <p>Chaque transaction a un identifiant, le <dfn>TXID</dfn>&nbsp;: 64 caractères composés de chiffres et des lettres a–f. Il permet de retrouver la transaction dans un <dfn>explorateur de blocs</dfn>, un site web qui montre le contenu de la blockchain&nbsp;: confirmations, montants, adresses. Beaucoup de portefeuilles ouvrent l’explorateur directement depuis l’historique des paiements.</p>
+  <p>Une <dfn>transaction</dfn> est un message adressé au réseau qui dit «&nbsp;ces pièces vont à cette adresse&nbsp;» et qui est signé avec votre clé privée. Le réseau vérifie la signature et le fait que les pièces n’ont pas encore été dépensées. Une <dfn>confirmation</dfn> est l’inclusion de la transaction dans un bloc. Chaque bloc suivant ajoute une confirmation et rend toute annulation pratiquement impossible. Le traitement coûte de petits <dfn>frais</dfn>, que le portefeuille affiche avant que vous confirmiez. Un transfert ordinaire coûte généralement moins de 0,00001&nbsp;DASH, une fraction de centime.</p>
+  <p>Chaque transaction a un identifiant, le <dfn>TXID</dfn>, composé de 64 caractères (des chiffres et les lettres de a à f). Il permet de retrouver la transaction dans un <dfn>explorateur de blocs</dfn>, un site web qui montre les confirmations, les montants et les adresses de la blockchain. Beaucoup de portefeuilles ouvrent l’explorateur directement depuis l’historique des paiements.</p>
   <div class="specimens">
     <p class="specimens-title">À quoi cela ressemble</p>
     <div class="specimen">
@@ -283,7 +283,7 @@
   <ol class="timeline">
     <li><span class="t">0 s</span><div class="d"><strong>Signature</strong>Vous saisissez l’adresse et le montant. Le portefeuille choisit les UTXO, calcule les frais et signe la transaction avec votre clé privée.</div></li>
     <li><span class="t">&lt; 1 s</span><div class="d"><strong>Diffusion</strong>La transaction part sur le réseau et se propage de nœud en nœud.</div></li>
-    <li><span class="t hot">≈ 2 s</span><div class="d"><strong>InstantSend</strong>Un <dfn>quorum</dfn> — un groupe de masternodes que le réseau sélectionne par algorithme pour vérifier ensemble (voir partie 4) — contrôle que les entrées ne sont pas dépensées et pose un verrou InstantSend. À partir de ce moment, le paiement est fiable.</div></li>
+    <li><span class="t hot">≈ 2 s</span><div class="d"><strong>InstantSend</strong>Un <dfn>quorum</dfn> (un groupe de masternodes que le réseau sélectionne par algorithme pour vérifier ensemble, voir partie 4) contrôle que les entrées ne sont pas dépensées et pose un verrou InstantSend. À partir de ce moment, le paiement est fiable.</div></li>
     <li><span class="t">≈ 2,5 min</span><div class="d"><strong>Bloc</strong>Un mineur inclut la transaction dans un bloc. Un bloc est créé environ toutes les 2,5 minutes.</div></li>
     <li><span class="t lock">après le bloc</span><div class="d"><strong>ChainLock</strong>Le quorum signe le bloc. C’est un ChainLock&nbsp;: l’historique est verrouillé.</div></li>
   </ol>
@@ -395,7 +395,7 @@
   <p>La documentation officielle cite AntPool, F2Pool, Mining Pool Hub, NiceHash, ViaBTC et zpool.ca. D’après les données du 12 décembre 2026, les plus gros en nombre de blocs trouvés sont ViaBTC (environ 35&nbsp;% par jour) et AntPool (environ 13&nbsp;%). Il existe aussi P2Pool, décentralisé, mais son logiciel officiel n’est plus maintenu. Vérifiez les conditions et les commissions sur le site de chaque pool.</p>
 
   <h3>Le minage est-il rentable&nbsp;?</h3>
-  <p>Les revenus dépendent du hashrate de votre appareil, de la difficulté du réseau, du cours du DASH et du coût de l’électricité. Une formule simple pour le coût&nbsp;: puissance (kW) × 24 heures × tarif. Un appareil de 2,85&nbsp;kW consomme 68,4&nbsp;kWh par jour&nbsp;; à 0,10 USD le kWh, cela fait 6,84 USD par jour. Selon divers calculateurs, un bénéfice est possible avec des tarifs inférieurs à environ 0,06–0,09 USD le kWh, et une étude a conclu qu’aux tarifs domestiques européens, le minage de Dash n’est rentable avec aucun modèle courant.</p>
+  <p>Les revenus dépendent du hashrate de votre appareil, de la difficulté du réseau, du cours du DASH et du coût de l’électricité. Le coût quotidien de l’électricité est puissance (kW) × 24 heures × tarif. Un appareil de 2,85&nbsp;kW consomme 68,4&nbsp;kWh par jour&nbsp;; à 0,10 USD le kWh, cela fait 6,84 USD par jour. Selon divers calculateurs, un bénéfice est possible avec des tarifs inférieurs à un seuil compris entre 0,06 et 0,09 USD le kWh environ. Une étude a conclu qu’aux tarifs domestiques européens, le minage de Dash n’est rentable avec aucun modèle courant.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Risque</th><th>Comment le réduire</th></tr></thead>
     <tbody>
@@ -483,7 +483,7 @@
     <div class="specimen">
       <div class="specimen-head"><span class="specimen-name">Clé publique BLS de l’opérateur</span><span class="badge ok">peut être partagée</span></div>
       <code class="specimen-value">b59d51f6be30b924be60f46577ad4177047a56b1405f205b3c49f3811a3d4182343b0db0071ba1b862689a533cdb705c</code>
-      <div class="specimen-note">96 caractères&nbsp;: des chiffres et les lettres a–f. Elle fait partie de l’enregistrement du nœud et est visible par tous.</div>
+      <div class="specimen-note">96 caractères (des chiffres et les lettres de a à f). Elle fait partie de l’enregistrement du nœud et est visible par tous.</div>
     </div>
     <div class="specimen">
       <div class="specimen-head"><span class="specimen-name">Clé privée BLS de l’opérateur</span><span class="badge never">ne jamais partager</span></div>
@@ -584,7 +584,7 @@
     <div class="specimen">
       <div class="specimen-head"><span class="specimen-name">Identity ID</span><span class="badge ok">peut être partagé</span></div>
       <code class="specimen-value">6j3bU79jC17AhwibkL9pRnH5VBmpH6uSYnR83j41pv1f</code>
-      <div class="specimen-note">43–44 lettres et chiffres, sans premier caractère fixe. Comme dans les adresses, il n’y a ni 0, ni O, ni I, ni l.</div>
+      <div class="specimen-note">43 ou 44 lettres et chiffres, sans premier caractère fixe. Comme dans les adresses, il n’y a ni 0, ni O, ni I, ni l.</div>
     </div>
   </div>
   <aside class="callout faq">
@@ -820,12 +820,12 @@
       <tr><td><code>X…</code> ou <code>7…</code>, 34 caractères</td><td>Adresse Dash</td><td class="yes">Oui</td></tr>
       <tr><td><code>y…</code>, 34 caractères</td><td>Adresse du réseau de test</td><td class="yes">Oui</td></tr>
       <tr><td><code>X…</code>, 52 caractères, ou <code>7…</code>, 51 caractères</td><td>Clé privée (commence comme une adresse, mais elle est plus longue). Sur Testnet, elle commence par <code>c</code> ou <code>9</code></td><td class="no">Jamais</td></tr>
-      <tr><td><code>02…</code> ou <code>03…</code>, 66 caractères 0–9, a–f</td><td>Clé publique</td><td class="yes">Oui</td></tr>
+      <tr><td><code>02…</code> ou <code>03…</code>, 66 caractères 0-9, a-f</td><td>Clé publique</td><td class="yes">Oui</td></tr>
       <tr><td><code>xpub…</code>, 111 caractères</td><td>Clé publique étendue</td><td>Avec prudence&nbsp;: révèle toutes les adresses</td></tr>
       <tr><td><code>xprv…</code>, 111 caractères</td><td>Clé privée étendue</td><td class="no">Jamais</td></tr>
-      <tr><td>64 caractères 0–9, a–f</td><td>TXID, hash de bloc, proTxHash. Une clé privée au format hexadécimal a le même aspect</td><td>Oui pour un TXID ou un hash. Jamais si le logiciel l’appelle clé privée ou secret</td></tr>
-      <tr><td>96 caractères 0–9, a–f</td><td>Clé publique BLS de l’opérateur</td><td class="yes">Oui</td></tr>
-      <tr><td>43–44 lettres et chiffres</td><td>Identity ID, ID de contrat ou de document</td><td class="yes">Oui</td></tr>
+      <tr><td>64 caractères 0-9, a-f</td><td>TXID, hash de bloc, proTxHash. Une clé privée au format hexadécimal a le même aspect</td><td>Oui pour un TXID ou un hash. Jamais si le logiciel l’appelle clé privée ou secret</td></tr>
+      <tr><td>96 caractères 0-9, a-f</td><td>Clé publique BLS de l’opérateur</td><td class="yes">Oui</td></tr>
+      <tr><td>43 ou 44 lettres et chiffres</td><td>Identity ID, ID de contrat ou de document</td><td class="yes">Oui</td></tr>
       <tr><td><code>dash1…</code> ou <code>tdash1…</code></td><td>Adresse Platform</td><td class="yes">Oui</td></tr>
       <tr><td><code>nom.dash</code></td><td>Nom DPNS</td><td class="yes">Oui</td></tr>
     </tbody>
@@ -921,7 +921,7 @@
     <dl class="glossary-entry"><dt>Token</dt><dd>Une unité de compte numérique sur Platform dont les règles sont définies dans un contrat.</dd></dl>
     <dl class="glossary-entry"><dt>Tombstone</dt><dd>Le retrait définitif d’un nom premium.</dd></dl>
     <dl class="glossary-entry"><dt>Transaction</dt><dd>Un message signé qui transfère des fonds.</dd></dl>
-    <dl class="glossary-entry"><dt>TXID</dt><dd>Identifiant de transaction&nbsp;: 64 caractères composés de chiffres et des lettres a–f.</dd></dl>
+    <dl class="glossary-entry"><dt>TXID</dt><dd>Identifiant de transaction composé de 64 caractères (des chiffres et les lettres de a à f).</dd></dl>
     <div class="glossary-letter">U</div>
     <dl class="glossary-entry"><dt>UTXO</dt><dd>Sortie de transaction non dépensée&nbsp;: un «&nbsp;billet&nbsp;» dans la blockchain de Core.</dd></dl>
     <div class="glossary-letter">V</div>
