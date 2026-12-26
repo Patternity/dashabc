@@ -20,14 +20,15 @@ export class FaucetError extends Error {
 
 export interface ClaimView {
   id: string
-  status: 'pending' | 'sent' | 'confirmed' | 'failed'
+  /** 'unknown': no explorer record after an hour, so nobody can say whether the payout happened */
+  status: 'pending' | 'sent' | 'confirmed' | 'failed' | 'unknown'
   amount: number
   txid: string | null
   explorerUrl: string | null
   error: string | null
 }
 
-export type Availability = 'available' | 'paused' | 'degraded' | 'not_configured' | 'low_balance' | 'budget_exhausted'
+export type Availability = 'available' | 'paused' | 'degraded' | 'not_configured' | 'low_balance' | 'budget_exhausted' | 'hourly_limit'
 
 export interface Deps {
   config: Config
@@ -127,7 +128,7 @@ export class Faucet {
     ledger.markSigned(claim.id, tx, now())
     ledger.set('operational_balance', Math.max(0, utxos.reduce((sum, utxo) => sum + utxo.amount, 0) - claim.amount - tx.fee))
 
-    await this.send(claim.id, tx.hex, tx.txid)
+    await this.send(claim.id, tx.hex, tx.txid, true)
     this.deps.onPayout?.()
     return this.view(ledger.claim(claim.id)!)
   }
@@ -135,9 +136,11 @@ export class Faucet {
   /**
    * Broadcasts stored bytes. An unclear outcome is resolved by asking the
    * network for the transaction and sending the same bytes again, never by
-   * creating a new payout.
+   * creating a new payout. Only a refusal of the very first broadcast, right after
+   * signing (`initial`), proves that nothing was paid. Later, "missing inputs"
+   * can also mean that this payout was mined.
    */
-  private async send (id: string, rawHex: string, txid: string): Promise<void> {
+  private async send (id: string, rawHex: string, txid: string, initial = false): Promise<void> {
     const { ledger, chain, now } = this.deps
 
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -151,7 +154,7 @@ export class Faucet {
         ledger.markAttempt(id, now(), error.message)
 
         if (error.kind === 'rejected') {
-          // The node refused these bytes, so the coins were not spent
+          if (!initial || attempt > 0) break
           ledger.release(id, 'broadcast_rejected', now())
           throw new FaucetError('broadcast_rejected', 'The network rejected the payout, try again later')
         }
@@ -202,8 +205,8 @@ export class Faucet {
               ledger.markAttempt(claim.id, now(), null)
             }
           } else if (now() - claim.createdAt > config.abandonAfterMs) {
-            // The network never accepted the bytes; nothing was paid
-            ledger.release(claim.id, 'abandoned', now())
+            // Neither a missing transaction nor a list of unspent coins proves that nobody was paid
+            ledger.markUnknown(claim.id, now())
           } else {
             await this.send(claim.id, claim.raw, claim.txid).catch(() => undefined)
           }
@@ -213,7 +216,13 @@ export class Faucet {
           const utxos = await this.spendable(key)
           ledger.set('operational_balance', utxos.reduce((sum, utxo) => sum + utxo.amount, 0))
           ledger.set('balance_checked_at', now())
-          contributions = await this.detectContributions(key)
+          try {
+            contributions = await this.detectContributions(key)
+          } catch (error) {
+            // Payouts do not depend on counting contributions, so its data source must not pause them
+            if (!(error instanceof ChainError)) throw error
+            ledger.set('last_error', error.message)
+          }
         }
 
         this.success()
@@ -244,6 +253,8 @@ export class Faucet {
     for (const tx of await chain.addressTransactions(key.address)) {
       if (counted >= 10) break
       if (!tx.chainLocked && tx.confirmations < config.finalConfirmations) continue
+      // With a sender missing, a refill from the reserve could count as a contribution
+      if (!tx.sendersListed) continue
       if (tx.inputAddresses.some(address => internal.has(address))) continue
 
       for (const output of tx.outputs) {
@@ -341,9 +352,10 @@ export class Faucet {
     if (config.pausedByEnv || ledger.num('paused') === 1) return 'paused'
     if (ledger.num('breaker_open_until') > now()) return 'degraded'
     if (balance < config.payout + FEE_RESERVE) return 'low_balance'
-    if (budgetLeft < config.payout || usage.total + config.payout > config.absoluteDaily || usage.hour + config.payout > config.hourlyLimit) {
+    if (budgetLeft < config.payout || usage.total + config.payout > config.absoluteDaily) {
       return 'budget_exhausted'
     }
+    if (usage.hour + config.payout > config.hourlyLimit) return 'hourly_limit'
     return 'available'
   }
 
@@ -384,7 +396,7 @@ export class Faucet {
   }
 
   private view (claim: Claim): ClaimView {
-    const status = claim.status === 'confirmed' ? 'confirmed' : claim.status === 'failed' ? 'failed' : claim.status === 'broadcast' ? 'sent' : 'pending'
+    const status = claim.status === 'broadcast' ? 'sent' : claim.status === 'reserved' || claim.status === 'signed' ? 'pending' : claim.status
     return {
       id: claim.id,
       status,

@@ -77,7 +77,7 @@ export interface Config {
   breakerCooldownMs: number
   /** Unconfirmed broadcasts are sent again after this long */
   rebroadcastAfterMs: number
-  /** A payout the network never saw is abandoned after this long and its coins released */
+  /** A payout the explorer still does not show after this long ends as unknown */
   abandonAfterMs: number
   /** The status warns when the hot wallet lasts fewer days than this */
   runwayWarnDays: number

@@ -7,6 +7,16 @@
     <p class="part-lead">Three reading routes, the contents and a map of the ecosystem on one page.</p>
   </div>
 
+  <h3 id="quick-start" data-toc="Quick start">Your first payment in five steps</h3>
+  <ol>
+    <li><strong>Install a wallet.</strong> On a phone, use DashPay from Dash Core Group. Follow the link at <a href="https://www.dash.org/download/">dash.org/download</a>, because fake wallet apps are a common scam.</li>
+    <li><strong>Save the seed phrase.</strong> Write the words on paper in the correct order and show them to nobody. If you set a passphrase, write it down too and keep it separate from the words.</li>
+    <li><strong>Get some DASH.</strong> Buy a small amount on an exchange, or ask someone you know to send you some. Your address is under “Receive”.</li>
+    <li><strong>Send a small amount.</strong> Choose “Send” and scan the QR code or paste the address. Check the whole address, the amount and the fee, then confirm.</li>
+    <li><strong>Wait about 2 seconds.</strong> InstantSend locks the payment, and the recipient can rely on it.</li>
+  </ol>
+  <p><a href="#part-8">Part 8</a> explains each step in detail. The parts before it explain how Dash works, and you can read them later.</p>
+
   <div class="routes">
     <div class="route">
       <span class="tag tag-all">For everyone</span>
@@ -44,7 +54,7 @@
   </ul>
 
   <h3 data-toc="Ecosystem map">The ecosystem in one paragraph</h3>
-  <p>Dash is digital money that runs on a network of thousands of independent computers. <dfn>Dash Core</dfn> (the first layer, Layer 1) handles money: payments, instant confirmation and protection of the transaction history. <dfn>Dash Platform</dfn> (the second layer, Layer 2) handles accounts, names, application data and tokens. The network is run by <dfn>miners</dfn>, who create blocks, and <dfn>masternodes</dfn>: servers whose owners have locked a collateral. Masternodes provide network services, such as InstantSend (payment confirmation within a couple of seconds), and vote on the budget. A special kind of masternode, the <dfn>evonode</dfn>, also runs Platform.</p>
+  <p>Dash is digital money that runs on a network of thousands of independent computers. <dfn>Dash Core</dfn> (the first layer, Layer 1) handles money: payments, instant confirmation and protection of the transaction history. <dfn>Dash Platform</dfn> (the second layer, Layer 2, also called Evolution) handles accounts, names, application data and tokens. The network is run by <dfn>miners</dfn>, who create blocks, and <dfn>masternodes</dfn>: servers whose owners have locked a collateral. Masternodes provide network services, such as InstantSend (payment confirmation within a couple of seconds), and vote on the budget. A special kind of masternode, the <dfn>evonode</dfn>, also runs Platform.</p>
 
   <figure>
     <div class="layers">
@@ -121,8 +131,8 @@
   <div class="table-wrap"><table>
     <thead><tr><th>Wallet type</th><th>What it is</th><th>Best for</th></tr></thead>
     <tbody>
-      <tr><th>Mobile (Dash Wallet)</th><td>An app on your phone; the keys stay on the device</td><td>Everyday payments</td></tr>
-      <tr><th>Desktop</th><td>A program on your computer. Dash Core is a full node: it stores the whole blockchain and verifies everything itself. Lightweight wallets (Dash Electrum, Dash Desktop Wallet) do not download the whole blockchain</td><td>Working from a computer; the full node is for advanced users</td></tr>
+      <tr><th>Mobile (DashPay)</th><td>An app on your phone; the keys stay on the device</td><td>Everyday payments</td></tr>
+      <tr><th>Desktop</th><td>A program on your computer. Dash Core is a full node: it stores the whole blockchain and verifies everything itself. Lightweight wallets (DashPay Desktop, Dash Electrum, Dash Desktop Wallet) do not download the whole blockchain</td><td>Working from a computer; the full node is for advanced users</td></tr>
       <tr><th>Browser extension</th><td>A wallet inside the browser for websites and decentralized applications (dApps, see part 6), such as Dash Extension</td><td>Working with web applications</td></tr>
       <tr><th>Hardware</th><td>A separate device; the keys never leave it</td><td>Large amounts and long-term storage</td></tr>
       <tr><th>Exchange account</th><td>The exchange holds the money, not you</td><td>Buying and selling, not storage</td></tr>
@@ -171,7 +181,7 @@
 
   <aside class="callout faq">
     <p class="callout-title">what happens if I delete the wallet app?</p>
-    <p>If the seed phrase is saved, nothing is lost: the money and your <dfn>Identity</dfn> (your account on Dash Platform, see part 6) live on the blockchain, and the app is only a tool for accessing them. Without the seed phrase, access to them is lost.</p>
+    <p>If the seed phrase is saved (with the passphrase, if you set one), nothing is lost: the money and your <dfn>Identity</dfn> (your account on Dash Platform, see part 6) live on the blockchain, and the app is only a tool for accessing them. Without the seed phrase, access to them is lost.</p>
   </aside>
 
   <aside class="callout danger">
@@ -182,7 +192,7 @@
   <details class="deep">
     <summary>Derivation: how one phrase produces many keys <small>For the curious</small></summary>
     <div class="deep-body">
-      <p><dfn>Derivation</dfn> means producing many different keys from one seed phrase. Think of the seed phrase as the root of a tree, with each key on its own branch. A <dfn>derivation path</dfn>, similar to a file path in computer folders, points to a specific key. The same phrase and the same path always produce the same key, so the phrase alone is enough for recovery.</p>
+      <p><dfn>Derivation</dfn> means producing many different keys from one seed phrase. Think of the seed phrase as the root of a tree, with each key on its own branch. A <dfn>derivation path</dfn>, similar to a file path in computer folders, points to a specific key. The same phrase and the same path always produce the same key, so the phrase is enough for recovery (with the passphrase, if you set one). Private keys you imported separately are not covered.</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Derivation path</th><th>Purpose</th></tr></thead>
         <tbody>
@@ -238,7 +248,7 @@
 
   <aside class="callout faq">
     <p class="callout-title">what if I send money to the wrong address?</p>
-    <p>A transaction cannot be reversed: there is no support desk in the blockchain that could return the money. Check the address before sending, and send a small amount the first time. A Dash address starts with <code>X</code> or <code>7</code>: if it starts with something else, make sure it is a Dash address and not one for another cryptocurrency.</p>
+    <p>A transaction cannot be reversed: there is no support desk in the blockchain that could return the money. Check the whole address before sending, and send a small amount the first time. A Dash address starts with <code>X</code> or <code>7</code>: if it starts with something else, make sure it is a Dash address and not one for another cryptocurrency.</p>
   </aside>
 </section>
 
@@ -289,7 +299,7 @@
   </aside>
 
   <h3>ChainLocks</h3>
-  <p>A <dfn>ChainLock</dfn> protects the whole chain of blocks. A quorum of masternodes signs the first block it sees at the current height, and nodes stop accepting competing blocks. This makes a <dfn>51% attack</dfn> impossible: an attack in which miners with a lot of computing power try to rewrite recent history. A signature from at least 240 of the quorum's 400 members is required.</p>
+  <p>A <dfn>ChainLock</dfn> protects the whole chain of blocks. A quorum of masternodes signs the first block it sees at the current height, and nodes stop accepting competing blocks. This protects against a <dfn>51% attack</dfn>: an attack in which miners with a lot of computing power try to rewrite recent history. A signature from at least 240 of the quorum's 400 members is required.</p>
   <div class="table-wrap"><table>
     <thead><tr><th></th><th>InstantSend</th><th>ChainLock</th></tr></thead>
     <tbody>
@@ -370,7 +380,7 @@
   <p>Dash uses the <dfn>X11</dfn> algorithm, a chain of eleven hash functions. Today it is mined on <dfn>ASIC</dfn> devices: specialized machines that can do only one task but do it hundreds of times faster and more efficiently than an ordinary computer. An X11 ASIC cannot be used for Bitcoin, and vice versa. Mining Dash with CPUs or graphics cards has long been unprofitable.</p>
 
   <h3>The miner's reward</h3>
-  <p>In December 2026 the full block reward is about 2.05 DASH. The miner receives about 0.41 DASH (20%), masternodes about 1.23 DASH (60%) and the treasury about 0.41 DASH (20%); see <a href="#fig-reward">fig. 3</a>. In addition, the miner receives 25% of the transaction fees in the block. The reward decreases by about 7.14% every year.</p>
+  <p>In December 2026 the full block reward is about 2.05 DASH. The miner receives about 0.41 DASH (20%), masternodes about 1.23 DASH (60%) and the treasury about 0.41 DASH (20%); see <a href="#fig-reward">fig. 3</a>. In addition, the miner receives 25% of the transaction fees in the block. The reward decreases by about 7.14% every 210,240 blocks, a little over a year.</p>
 
   <h3>Solo or pool</h3>
   <p>A single ASIC is a tiny fraction of the network hashrate, so finding a block alone would be a matter of luck and could take years. That is why miners join <dfn>pools</dfn>: they search for blocks together and split the reward in proportion to their contribution. The contribution is measured in <dfn>shares</dfn>: small portions of work that a miner submits to the pool as proof of effort. Pools charge a fee, usually from a fraction of a percent to a few percent.</p>
@@ -405,7 +415,7 @@
   <ol>
     <li>Install a Dash wallet, write down the seed phrase and create a payout address.</li>
     <li>Buy an X11 ASIC (for example, a model of the Bitmain Antminer D9 class: about 1.77&nbsp;TH/s at roughly 2850&nbsp;W).</li>
-    <li>Plug the miner into a power outlet and connect it to the router with a network cable. Make sure the wiring can handle the load.</li>
+    <li>Have an electrician confirm the circuit first. A miner of this class draws about 2850&nbsp;W without a break, more than a standard 120&nbsp;V outlet can supply. Then connect it to power and to the router with a network cable.</li>
     <li>Find the miner's IP address on your home network (with the free Angry IP Scanner or in the router's device list) and open it in a browser.</li>
     <li>Change the default password, then enter the pool's server address (Stratum URL), the worker name and the password.</li>
     <li>In the pool settings, enter your Dash address and the payout threshold.</li>
@@ -517,7 +527,7 @@
     <li>The set changes regularly (rotation), so that no group controls the network for long.</li>
     <li>Every validator has the same voting weight (100 in Tenderdash).</li>
     <li>A block is accepted with the agreement of more than two thirds of the votes, and the result is a single shared threshold signature.</li>
-    <li>Tenderdash keeps working even if up to a third of the validators fail or act dishonestly.</li>
+    <li>Tenderdash keeps working as long as fewer than a third of the validators fail or act dishonestly.</li>
   </ul>
 
   <aside class="callout">
@@ -526,7 +536,7 @@
   </aside>
 
   <h3 data-toc="Platform fees">Platform fees and why evonodes receive 100%</h3>
-  <p>For every action on Platform (creating an Identity, storing a document, transferring a token), the user pays a fee in credits, Platform's units of payment (1&nbsp;DASH = 100 billion credits; see part 6). The fee consists of a processing fee and a storage fee. On Core, transaction fees are split: 25% goes to the miner and 75% to masternodes. On Platform, the work is done by evonodes: they verify operations, store data and confirm blocks. So the entire Platform fee (100%) goes to them as payment for that work. The network funds development from separate shares of the Core block reward.</p>
+  <p>For every action on Platform (creating an Identity, storing a document, transferring a token), the user pays a fee in credits, Platform's units of payment (1&nbsp;DASH = 100 billion credits; see part 6). The fee consists of a processing fee and a storage fee. On Core, transaction fees are split: 25% goes to the miner and 75% to masternodes. On Platform, the work is done by evonodes: they verify operations, store data and confirm blocks. So the entire processing and storage fee (100%) goes to them as payment for that work. An app can also set its own fee, and that one goes to the app's owner and moderators (see part 6). The network funds development from separate shares of the Core block reward.</p>
   <p>Payouts happen by <dfn>epoch</dfn>: an epoch lasts 9.125 days (about 40 per year). At the end of an epoch, the fees due for payout are split among evonodes in proportion to the number of blocks they proposed. The fee for permanent data storage is not paid out at once but gradually, over 50 years. If a user deletes data earlier, part of the fee is refunded. The reward arrives as credits on the node's Identity (its ID equals the <dfn>proTxHash</dfn>, the identifier of the node's registration transaction) and can then be withdrawn to DASH.</p>
   <p>In addition, part of the Core block reward (37.5% of the masternode share) goes to the Platform pool. An evonode's income depends on Platform usage: the more fees users pay, the larger the pool.</p>
 </section>
@@ -641,7 +651,7 @@
   <p>Version 5.0 added private token pools, non-transferable tokens (for example, for reputation) and distributions limited to one per Identity.</p>
 
   <h3>Platform addresses and privacy</h3>
-  <p>Since protocol version 11, Platform has <dfn>Platform addresses</dfn>: they let you hold and transfer credits without creating an Identity. An address is written in the bech32m format (which has built-in protection against typos) with the prefix <code>dash</code> on the main network or <code>tdash</code> on test networks. Platform also gained a shielded pool based on <dfn>Orchard</dfn>, a technology developed for the Zcash cryptocurrency: it hides amounts, senders and recipients. Using it is optional.</p>
+  <p>Since protocol version 11, Platform has <dfn>Platform addresses</dfn>: they let you hold and transfer credits without creating an Identity. An address is written in the bech32m format (which has built-in protection against typos) with the prefix <code>dash</code> on the main network or <code>tdash</code> on test networks. Platform also gained a shielded pool based on <dfn>Orchard</dfn>, a technology developed for the Zcash cryptocurrency: it hides amounts, senders and recipients. Using it is optional. <a href="#more-features">Step 6 in part 8</a> shows how to use it.</p>
   <div class="specimens">
     <p class="specimens-title">What it looks like</p>
     <div class="specimen">
@@ -668,12 +678,12 @@
   </aside>
 
   <h3>DashPay: paying people, not addresses</h3>
-  <p><dfn>DashPay</dfn> is a data contract on Platform that creates two-way payment channels between Identities. Instead of addresses, you find a person by name, and the wallet derives the payment addresses itself. The contract contains three document types: <code>profile</code> (a display name up to 25 characters, a message up to 140, an avatar), <code>contactRequest</code> (a contact request with an encrypted key) and <code>contactInfo</code> (your private, encrypted notes about a contact).</p>
+  <p><dfn>DashPay</dfn> is a data contract on Platform that creates two-way payment channels between Identities. Instead of addresses, you find a person by name, and the wallet derives the payment addresses itself. The contract contains three document types: <code>profile</code> (a display name up to 25 characters, a message up to 140, an avatar), <code>contactRequest</code> (a contact request with an encrypted key) and <code>contactInfo</code> (your private, encrypted notes about a contact). The Dash Core Group wallet app is also called DashPay now (formerly Dash Wallet).</p>
   <ol>
     <li>Bob creates an Identity and a name.</li>
     <li>Bob finds Carol by name and sends a contact request with an encrypted <dfn>extended public key</dfn>: a key from which Carol's wallet can derive new addresses for payments to Bob.</li>
     <li>Carol accepts by sending Bob her own request with a key.</li>
-    <li>Now they are contacts and pay each other without exchanging addresses. Outsiders cannot see who pays whom, but a regular contact request is public: anyone can see who sent it to whom. Platform 5.1 introduced private requests that hide this as well.</li>
+    <li>Now they are contacts and pay each other without exchanging addresses. A payment does not show either username, but the transaction and its amount are public. A regular contact request is public too: anyone can see who sent it to whom. Platform 5.1 introduced private contact requests that hide this as well.</li>
   </ol>
   <div class="specimens">
     <p class="specimens-title">What it looks like</p>
@@ -698,7 +708,7 @@
       <tr><th>Payout priority</th><td>By yes minus no, while the budget lasts</td></tr>
     </tbody>
   </table></div>
-  <p>A <dfn>superblock</dfn> is a block that pays out the budget to approved proposals roughly once a month. The path of a proposal: discussion with the community, preparation with the Dash Core command <code>gobject prepare</code> and payment of 1 DASH, waiting for 6 confirmations, submission with <code>gobject submit</code>, voting, and payout in the superblock. The same mechanism is used for votes on contested DPNS names: each node votes with its voting key and can change its vote at most four times.</p>
+  <p>A <dfn>superblock</dfn> is a block that pays out the budget to approved proposals roughly once a month. The path of a proposal: discussion with the community, preparation with the Dash Core command <code>gobject prepare</code> and payment of 1 DASH, waiting for 6 confirmations, submission with <code>gobject submit</code>, voting, and payout in the superblock. Votes on contested DPNS names are separate and run on Platform, without these Dash Core commands: each node votes with its voting key and can change its vote at most four times.</p>
 
   <h3 data-toc="Dash Evo Tool">Dash Evo Tool: practice on the test network</h3>
   <p><dfn>Dash Evo Tool</dfn> is a desktop application for working with Platform. It supports Mainnet (the main network with real money), Testnet (the test network), Devnet (developer networks) and a local network. With it you can create an Identity, top up credits, register a name, vote on a contested name, work with tokens, use DashPay (profile, contacts, payments), browse contracts and documents and, for evonode owners, withdraw credits.</p>
@@ -724,21 +734,22 @@
   <div class="table-wrap"><table class="wallets">
     <thead><tr><th>Wallet</th><th>Best for</th><th>Beyond payments</th><th>Where to get it</th></tr></thead>
     <tbody>
-      <tr><th>Dash Wallet<br><small>iOS, Android · Dash Core Group</small></th><td>Everyday payments from your phone, QR code payments</td><td>CoinJoin, usernames</td><td><a href="https://www.dash.org/wallets/">dash.org/wallets</a></td></tr>
-      <tr><th>Dash Core<br><small>Windows, macOS, Linux · Dash Core Group</small></th><td>A full node that verifies the whole network itself. For advanced users and masternode owners</td><td>CoinJoin, budget voting, masternode management</td><td><a href="https://www.dash.org/wallets/">dash.org/wallets</a></td></tr>
+      <tr><th>DashPay (formerly Dash Wallet)<br><small>iOS, Android · Dash Core Group</small></th><td>Everyday payments from your phone, QR code payments</td><td>Usernames and contacts, gift cards (DashSpend), swaps, Shielded balance, CoinJoin</td><td><a href="https://www.dash.org/download/">dash.org/download</a></td></tr>
+      <tr><th>DashPay Desktop<br><small>Windows, macOS, Linux · Dash Core Group</small></th><td>The DashPay wallet on a computer. Version 1.0 came out in December 2026 and has not had an outside security audit, so use small amounts</td><td>Usernames and contacts, swaps, Shielded balance, Platform addresses, governance voting. Gift cards are experimental: on the main network they stay off until you first open Spend &amp; buy, while on Testnet they are on from the start</td><td><a href="https://github.com/dashpay/dashpay-desktop/releases/latest">GitHub releases</a></td></tr>
+      <tr><th>Dash Core<br><small>Windows, macOS, Linux · Dash Core Group</small></th><td>A full node that verifies the whole network itself. For advanced users and masternode owners</td><td>CoinJoin, budget voting, masternode management</td><td><a href="https://www.dash.org/download/">dash.org/download</a></td></tr>
       <tr><th>Dash Electrum<br><small>Windows, macOS, Linux · pshenmic</small></th><td>A lightweight desktop wallet that does not download the whole blockchain</td><td>CoinJoin</td><td><a href="https://dash-electrum.org/">dash-electrum.org</a></td></tr>
       <tr><th>Dash Desktop Wallet<br><small>Windows, macOS, Linux · pshenmic</small></th><td>Payments and Platform in one desktop app</td><td>Identity, usernames, DashPay, Platform addresses, shielded transfers</td><td><a href="https://dash-desktop.org/">dash-desktop.org</a></td></tr>
       <tr><th>Dash Extension<br><small>Chrome · pshenmic</small></th><td>A browser wallet for websites and dApps on Platform</td><td>Identity and usernames, credits and tokens, Platform addresses, shielded transfers. Shows exactly what a website asks for before you sign</td><td><a href="https://chromewebstore.google.com/detail/dash-extension/odmphbcnlldggfhcpdjgnlhbehoicdnf">Chrome Web Store</a></td></tr>
-      <tr><th>Hardware wallets<br><small>Ledger, KeepKey, Tangem and others</small></th><td>Large amounts and long-term storage</td><td>The keys never leave the device</td><td>Manufacturers' websites; list at <a href="https://www.dash.org/wallets/">dash.org/wallets</a></td></tr>
+      <tr><th>Hardware wallets<br><small>Ledger, KeepKey, Tangem and others</small></th><td>Large amounts and long-term storage</td><td>The keys never leave the device</td><td>Manufacturers' websites; list at <a href="https://www.dash.org/download/">dash.org/download</a></td></tr>
       <tr><th>Multi-currency wallets<br><small>Exodus, Trust Wallet, Edge and others</small></th><td>If you already hold other cryptocurrencies</td><td>Dash features (CoinJoin, Identity, usernames) are usually limited or missing</td><td>Developers' websites</td></tr>
     </tbody>
   </table></div>
   <p class="disclosure"><strong>Disclosure.</strong> <a href="https://github.com/LexxXell">LexxXell</a> (review, consultation and website of this guide) contributed to the development of Dash Extension and Dash Desktop Wallet, and in Dash Electrum fixed bugs, developed new features and updated protocol support.</p>
   <aside class="callout good">
     <p class="callout-title">Where a newcomer should start</p>
-    <p>For payments from your phone, Dash Wallet. To try Platform on a computer (Identity, usernames, DashPay), Dash Desktop Wallet or Dash Extension. For large amounts, a hardware wallet.</p>
+    <p>For payments from your phone, DashPay. To try Platform on a computer (Identity, usernames, contacts), DashPay Desktop, Dash Desktop Wallet or Dash Extension. For large amounts, a hardware wallet.</p>
   </aside>
-  <p>Download wallets only through links on official websites: fake apps and look-alike websites are a common scam. The full, up-to-date list of wallets is at <a href="https://www.dash.org/wallets/">dash.org/wallets</a>.</p>
+  <p>Download wallets only through links on official websites: fake apps and look-alike websites are a common scam. The full, up-to-date list of wallets is at <a href="https://www.dash.org/download/">dash.org/download</a>.</p>
 
   <h3>Step 2. Back up your seed phrase</h3>
   <ul>
@@ -749,13 +760,13 @@
   </ul>
 
   <h3>Step 3. Buy DASH</h3>
-  <p>A wallet is not a shop. It holds keys; it does not sell coins. You can buy DASH on an exchange or from a service and then transfer it to your address. Many mobile wallets integrate third-party purchase services (the Dash Wallet app has mentioned Coinbase, Uphold and Topper; availability depends on your region and may change). Even then, it is the service that sells the coins, not the wallet. If your wallet or extension does not have this feature, that is normal: buy on an exchange and send the coins to your wallet address. This is the general logic of Dash: the network and the wallet are infrastructure, and exchange for regular money always happens through an intermediary.</p>
+  <p>A wallet is not a shop. It holds keys; it does not sell coins. You can buy DASH on an exchange or from a service and then transfer it to your address. Many mobile wallets integrate third-party purchase services (the DashPay app has mentioned Coinbase, Uphold and Topper; availability depends on your region and may change). Even then, it is the service that sells the coins, not the wallet. If your wallet or extension does not have this feature, that is normal: buy on an exchange and send the coins to your wallet address. This is the general logic of Dash: the network and the wallet are infrastructure, and exchange for regular money always happens through an intermediary.</p>
   <ol>
     <li>Choose a service, register and pass identity verification (<dfn>KYC</dfn>, know your customer) if required: this is the exchange's legal obligation, not a requirement of Dash or the wallet.</li>
     <li>Buy DASH with your usual currency or another cryptocurrency.</li>
     <li>In your wallet, open “Receive” and copy the address.</li>
     <li>On the exchange, choose “Withdraw DASH”, paste the address, and check the network (Dash) and the amount. You can send DASH back to the exchange the same way: it has a deposit address.</li>
-    <li>The first time, send a small amount and make sure it arrives. Thanks to InstantSend, this takes seconds.</li>
+    <li>The first time, send a small amount and make sure it arrives. The exchange may take a while to process the withdrawal. Once it sends the coins, InstantSend locks the payment in seconds.</li>
   </ol>
   <aside class="callout faq">
     <p class="callout-title">why does the price of DASH go up and down?</p>
@@ -766,25 +777,33 @@
   <ol>
     <li>The recipient shows an address or a QR code.</li>
     <li>You choose “Send”, scan the code and enter the amount.</li>
-    <li>Check the address (at least its first and last characters), the amount and the fee, and confirm. Signing happens inside the wallet.</li>
+    <li>Check the whole address, the amount and the fee, and confirm. The first and last characters are not enough, because scammers create look-alike addresses that match at both ends. Signing happens inside the wallet.</li>
     <li>The recipient sees the payment almost immediately: this is the InstantSend lock.</li>
   </ol>
 
   <h3>Step 5. Try Platform</h3>
   <ol>
-    <li>Install Dash Evo Tool, Dash Desktop Wallet or Dash Extension and switch to Testnet.</li>
+    <li>Install DashPay Desktop, Dash Evo Tool, Dash Desktop Wallet or Dash Extension and switch to Testnet.</li>
     <li>Get test coins from a <dfn>faucet</dfn>, a website that gives out test network coins for free. The guide has its own: the <a href="https://dashabc.page/faucet/">DashABC Community Faucet</a>. Other faucets are listed in the documentation.</li>
     <li>Create an Identity and register a name.</li>
-    <li>Try DashPay: create a profile and send a contact request. Dash Desktop Wallet already has DashPay; in Dash Evo Tool you will need the 1.0 pre-release build.</li>
+    <li>Try DashPay: create a profile and send a contact request. DashPay Desktop and Dash Desktop Wallet already have it; in Dash Evo Tool you will need the 1.0 pre-release build.</li>
     <li>In Dash Evo Tool, create a simple token with the strictest settings. If you are curious, open its contract and see how the rules are written.</li>
   </ol>
+
+  <h3 id="more-features" data-toc="Step 6. Gift cards, swaps, Shielded">Step 6. Gift cards, swaps and a private balance</h3>
+  <ul>
+    <li><strong>Gift cards (DashSpend).</strong> The DashPay app sells store gift cards for Dash, some of them at a discount. Choose a store, enter the amount, pay, and show the barcode to the cashier. The stores on offer depend on your country.</li>
+    <li><strong>Swaps.</strong> DashPay can swap Dash for other cryptocurrencies without an exchange account. Check the quote, the fee and the whole receiving address before you confirm. A swap cannot be reversed.</li>
+    <li><strong>Shielded balance.</strong> This is your share of the shielded pool from part 6. Move Dash to Shielded in the app, then send it to a shielded address. That payment does not show the amount or the recipient on the blockchain.</li>
+    <li><strong>Moving in and out of Shielded is public.</strong> Anyone can see those two transfers and their amounts. If you move 5 DASH in and the same 5 DASH straight back out, the two are easy to link.</li>
+  </ul>
 
   <h3>Security checklist</h3>
   <div class="table-wrap"><table>
     <thead><tr><th>What</th><th>Why</th></tr></thead>
     <tbody>
       <tr><th>Never reveal your seed phrase or private keys</th><td>They give full access to the money</td></tr>
-      <tr><th>Check the address before sending</th><td>A transfer cannot be reversed</td></tr>
+      <tr><th>Check the whole address before sending</th><td>A transfer cannot be reversed, and look-alike addresses match at both ends</td></tr>
       <tr><th>Download apps only from official pages</th><td>Crypto attracts many fakes</td></tr>
       <tr><th>Use a hardware wallet for large amounts</th><td>The keys never leave the device</td></tr>
       <tr><th>Ignore “support” in direct messages</th><td>Real support never asks for a seed phrase</td></tr>
@@ -800,7 +819,7 @@
       <tr><td>12 or 24 English words</td><td>Seed phrase</td><td class="no">Never</td></tr>
       <tr><td><code>X…</code> or <code>7…</code>, 34 characters</td><td>Dash address</td><td class="yes">Yes</td></tr>
       <tr><td><code>y…</code>, 34 characters</td><td>Test network address</td><td class="yes">Yes</td></tr>
-      <tr><td><code>X…</code>, 52 characters</td><td>Private key (also starts with X, but is longer than an address)</td><td class="no">Never</td></tr>
+      <tr><td><code>X…</code>, 52 characters, or <code>7…</code>, 51 characters</td><td>Private key (starts like an address, but is longer). On Testnet it starts with <code>c</code> or <code>9</code></td><td class="no">Never</td></tr>
       <tr><td><code>02…</code> or <code>03…</code>, 66 characters 0–9, a–f</td><td>Public key</td><td class="yes">Yes</td></tr>
       <tr><td><code>xpub…</code>, 111 characters</td><td>Extended public key</td><td>With care: reveals all addresses</td></tr>
       <tr><td><code>xprv…</code>, 111 characters</td><td>Extended private key</td><td class="no">Never</td></tr>
@@ -841,7 +860,8 @@
     <dl class="glossary-entry"><dt>DAPI</dt><dd>Decentralized API for accessing Core and Platform.</dd></dl>
     <dl class="glossary-entry"><dt>dApp</dt><dd>A decentralized application that stores its data on the network.</dd></dl>
     <dl class="glossary-entry"><dt>Dashmate</dt><dd>A Docker-based tool that installs and configures Dash Core and the Platform services on an evonode server.</dd></dl>
-    <dl class="glossary-entry"><dt>DashPay</dt><dd>A contract and wallet feature for paying people by name, without exchanging addresses.</dd></dl>
+    <dl class="glossary-entry"><dt>DashPay</dt><dd>A contract and wallet feature for paying people by name, without exchanging addresses. Also the name of the Dash Core Group wallet app, formerly Dash Wallet.</dd></dl>
+    <dl class="glossary-entry"><dt>DashSpend</dt><dd>The DashPay feature for buying store gift cards with Dash.</dd></dl>
     <dl class="glossary-entry"><dt>Data contract</dt><dd>An application's data schema on Platform.</dd></dl>
     <dl class="glossary-entry"><dt>Derivation path</dt><dd>The location of a key in the tree of keys derived from a seed phrase.</dd></dl>
     <dl class="glossary-entry"><dt>DKG</dt><dd>Distributed key generation: the process of creating a quorum's shared key.</dd></dl>
@@ -893,7 +913,7 @@
     <dl class="glossary-entry"><dt>Quorum</dt><dd>A group of participants that signs a decision when enough of them agree.</dd></dl>
     <div class="glossary-letter">S</div>
     <dl class="glossary-entry"><dt>Seed phrase</dt><dd>12 or 24 words that restore a wallet.</dd></dl>
-    <dl class="glossary-entry"><dt>Shielded pool</dt><dd>A private pool of credits on Platform, based on Orchard.</dd></dl>
+    <dl class="glossary-entry"><dt>Shielded pool</dt><dd>A private pool of credits on Platform, based on Orchard. DashPay shows your part of it as the Shielded balance.</dd></dl>
     <dl class="glossary-entry"><dt>State transition</dt><dd>A signed operation that changes the state of Platform.</dd></dl>
     <dl class="glossary-entry"><dt>Superblock</dt><dd>A block in which the budget for approved proposals is paid out.</dd></dl>
     <div class="glossary-letter">T</div>

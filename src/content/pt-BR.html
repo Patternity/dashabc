@@ -7,6 +7,16 @@
     <p class="part-lead">Três roteiros de leitura, o sumário e um mapa do ecossistema em uma só página.</p>
   </div>
 
+  <h3 id="quick-start" data-toc="Início rápido">Seu primeiro pagamento em cinco passos</h3>
+  <ol>
+    <li><strong>Instale uma carteira.</strong> No celular, use o DashPay da Dash Core Group. Siga o link em <a href="https://www.dash.org/download/">dash.org/download</a>, porque aplicativos de carteira falsos são um golpe comum.</li>
+    <li><strong>Guarde a frase-semente.</strong> Escreva as palavras em papel na ordem correta e não as mostre a ninguém. Se você definir uma passphrase, anote-a também e guarde-a separada das palavras.</li>
+    <li><strong>Consiga um pouco de DASH.</strong> Compre um valor pequeno em uma corretora ou peça a alguém que você conhece que envie um pouco. Seu endereço está em “Receber”.</li>
+    <li><strong>Envie um valor pequeno.</strong> Escolha “Enviar” e escaneie o QR code ou cole o endereço. Confira o endereço inteiro, o valor e a taxa, e confirme.</li>
+    <li><strong>Espere cerca de 2 segundos.</strong> O InstantSend garante o pagamento, e o destinatário pode confiar nele.</li>
+  </ol>
+  <p>A <a href="#part-8">parte 8</a> explica cada passo em detalhe. As partes anteriores explicam como a Dash funciona, e você pode lê-las depois.</p>
+
   <div class="routes">
     <div class="route">
       <span class="tag tag-all">Para todos</span>
@@ -44,7 +54,7 @@
   </ul>
 
   <h3 data-toc="Mapa do ecossistema">O ecossistema em um parágrafo</h3>
-  <p>A Dash é dinheiro digital que funciona em uma rede de milhares de computadores independentes. A <dfn>Dash Core</dfn> (a primeira camada, Layer 1) cuida do dinheiro: pagamentos, confirmação instantânea e proteção do histórico de transações. A <dfn>Dash Platform</dfn> (a segunda camada, Layer 2) cuida de contas, nomes, dados de aplicativos e tokens. A rede é mantida pelos <dfn>mineradores</dfn>, que criam blocos, e pelos <dfn>masternodes</dfn>: servidores cujos donos bloquearam um colateral. Os masternodes prestam serviços à rede, como o InstantSend (confirmação de pagamentos em poucos segundos), e votam o orçamento. Um tipo especial de masternode, o <dfn>evonode</dfn>, também opera a Platform.</p>
+  <p>A Dash é dinheiro digital que funciona em uma rede de milhares de computadores independentes. A <dfn>Dash Core</dfn> (a primeira camada, Layer 1) cuida do dinheiro: pagamentos, confirmação instantânea e proteção do histórico de transações. A <dfn>Dash Platform</dfn> (a segunda camada, Layer 2, também chamada Evolution) cuida de contas, nomes, dados de aplicativos e tokens. A rede é mantida pelos <dfn>mineradores</dfn>, que criam blocos, e pelos <dfn>masternodes</dfn>: servidores cujos donos bloquearam um colateral. Os masternodes prestam serviços à rede, como o InstantSend (confirmação de pagamentos em poucos segundos), e votam o orçamento. Um tipo especial de masternode, o <dfn>evonode</dfn>, também opera a Platform.</p>
 
   <figure>
     <div class="layers">
@@ -121,8 +131,8 @@
   <div class="table-wrap"><table>
     <thead><tr><th>Tipo de carteira</th><th>O que é</th><th>Ideal para</th></tr></thead>
     <tbody>
-      <tr><th>Móvel (Dash Wallet)</th><td>Um aplicativo no celular; as chaves ficam no aparelho</td><td>Pagamentos do dia a dia</td></tr>
-      <tr><th>Desktop</th><td>Um programa no computador. A Dash Core é um nó completo: guarda a blockchain inteira e verifica tudo sozinha. Carteiras leves (Dash Electrum, Dash Desktop Wallet) não baixam a blockchain inteira</td><td>Trabalhar no computador; o nó completo é para usuários avançados</td></tr>
+      <tr><th>Móvel (DashPay)</th><td>Um aplicativo no celular; as chaves ficam no aparelho</td><td>Pagamentos do dia a dia</td></tr>
+      <tr><th>Desktop</th><td>Um programa no computador. A Dash Core é um nó completo: guarda a blockchain inteira e verifica tudo sozinha. Carteiras leves (DashPay Desktop, Dash Electrum, Dash Desktop Wallet) não baixam a blockchain inteira</td><td>Trabalhar no computador; o nó completo é para usuários avançados</td></tr>
       <tr><th>Extensão de navegador</th><td>Uma carteira dentro do navegador para sites e aplicativos descentralizados (dApps, veja a parte 6), como a Dash Extension</td><td>Usar aplicativos web</td></tr>
       <tr><th>Hardware</th><td>Um dispositivo separado; as chaves nunca saem dele</td><td>Valores altos e guarda de longo prazo</td></tr>
       <tr><th>Conta em corretora</th><td>Quem guarda o dinheiro é a corretora (exchange), não você</td><td>Comprar e vender, não guardar</td></tr>
@@ -151,7 +161,7 @@
     <div class="specimen">
       <div class="specimen-head"><span class="specimen-name">Chave privada</span><span class="badge never">nunca compartilhe</span></div>
       <code class="specimen-value"><span class="hl">X</span>GRi<span class="mask">••••••••••••••••••••••••••••••••••••••••••••••••</span></code>
-      <div class="specimen-note">52 caracteres; começa com X como um endereço, mas é uma vez e meia mais longa. As carteiras normalmente nunca a mostram.</div>
+      <div class="specimen-note">52 caracteres; começa com X como um endereço, mas tem uma vez e meia o comprimento de um endereço. As carteiras normalmente nunca a mostram.</div>
     </div>
     <div class="specimen">
       <div class="specimen-head"><span class="specimen-name">Chave pública</span><span class="badge ok">pode compartilhar</span></div>
@@ -171,7 +181,7 @@
 
   <aside class="callout faq">
     <p class="callout-title">o que acontece se eu apagar o aplicativo da carteira?</p>
-    <p>Se a frase-semente estiver guardada, nada se perde: o dinheiro e sua <dfn>Identity</dfn> (sua conta na Dash Platform, veja a parte 6) ficam na blockchain, e o aplicativo é só uma ferramenta para acessá-los. Sem a frase-semente, o acesso se perde.</p>
+    <p>Se a frase-semente estiver guardada (junto com a passphrase, se você definiu uma), nada se perde: o dinheiro e sua <dfn>Identity</dfn> (sua conta na Dash Platform, veja a parte 6) ficam na blockchain, e o aplicativo é só uma ferramenta para acessá-los. Sem a frase-semente, o acesso se perde.</p>
   </aside>
 
   <aside class="callout danger">
@@ -182,7 +192,7 @@
   <details class="deep">
     <summary>Derivação: como uma frase gera muitas chaves <small>Para curiosos</small></summary>
     <div class="deep-body">
-      <p><dfn>Derivação</dfn> é gerar muitas chaves diferentes a partir de uma única frase-semente. Pense na frase-semente como a raiz de uma árvore, com cada chave em seu próprio galho. Um <dfn>caminho de derivação</dfn>, parecido com o caminho de um arquivo nas pastas do computador, aponta para uma chave específica. A mesma frase e o mesmo caminho sempre geram a mesma chave, por isso só a frase já basta para a recuperação.</p>
+      <p><dfn>Derivação</dfn> é gerar muitas chaves diferentes a partir de uma única frase-semente. Pense na frase-semente como a raiz de uma árvore, com cada chave em seu próprio galho. Um <dfn>caminho de derivação</dfn>, parecido com o caminho de um arquivo nas pastas do computador, aponta para uma chave específica. A mesma frase e o mesmo caminho sempre geram a mesma chave, por isso a frase basta para a recuperação (junto com a passphrase, se você definiu uma). Chaves privadas que você importou separadamente não são recuperadas assim.</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Caminho de derivação</th><th>Finalidade</th></tr></thead>
         <tbody>
@@ -238,7 +248,7 @@
 
   <aside class="callout faq">
     <p class="callout-title">e se eu enviar dinheiro para o endereço errado?</p>
-    <p>Uma transação não pode ser revertida: na blockchain não existe um suporte que possa devolver o dinheiro. Confira o endereço antes de enviar e, na primeira vez, envie um valor pequeno. Um endereço Dash começa com <code>X</code> ou <code>7</code>: se começar com outra coisa, verifique se é mesmo um endereço da Dash e não de outra criptomoeda.</p>
+    <p>Uma transação não pode ser revertida: na blockchain não existe um suporte que possa devolver o dinheiro. Confira o endereço inteiro antes de enviar e, na primeira vez, envie um valor pequeno. Um endereço Dash começa com <code>X</code> ou <code>7</code>: se começar com outra coisa, verifique se é mesmo um endereço da Dash e não de outra criptomoeda.</p>
   </aside>
 </section>
 
@@ -289,7 +299,7 @@
   </aside>
 
   <h3>ChainLocks</h3>
-  <p>Um <dfn>ChainLock</dfn> protege toda a cadeia de blocos. Um quórum de masternodes assina o primeiro bloco que vê na altura atual, e os nós param de aceitar blocos concorrentes. Isso torna impossível um <dfn>ataque de 51%</dfn>: um ataque em que mineradores com muito poder de processamento tentam reescrever o histórico recente. É necessária a assinatura de pelo menos 240 dos 400 membros do quórum.</p>
+  <p>Um <dfn>ChainLock</dfn> protege toda a cadeia de blocos. Um quórum de masternodes assina o primeiro bloco que vê na altura atual, e os nós param de aceitar blocos concorrentes. Isso protege contra um <dfn>ataque de 51%</dfn>: um ataque em que mineradores com muito poder de processamento tentam reescrever o histórico recente. É necessária a assinatura de pelo menos 240 dos 400 membros do quórum.</p>
   <div class="table-wrap"><table>
     <thead><tr><th></th><th>InstantSend</th><th>ChainLock</th></tr></thead>
     <tbody>
@@ -370,7 +380,7 @@
   <p>A Dash usa o algoritmo <dfn>X11</dfn>, uma cadeia de onze funções de hash. Hoje ela é minerada com dispositivos <dfn>ASIC</dfn>: máquinas especializadas que só fazem uma tarefa, mas a fazem centenas de vezes mais rápido e com mais eficiência que um computador comum. Um ASIC de X11 não serve para Bitcoin, e vice-versa. Minerar Dash com processadores ou placas de vídeo deixou de compensar há muito tempo.</p>
 
   <h3>A recompensa do minerador</h3>
-  <p>Em dezembro de 2026 a recompensa completa do bloco é de cerca de 2,05 DASH. O minerador recebe cerca de 0,41 DASH (20%), os masternodes cerca de 1,23 DASH (60%) e a tesouraria cerca de 0,41 DASH (20%); veja a <a href="#fig-reward">fig. 3</a>. Além disso, o minerador recebe 25% das taxas das transações do bloco. A recompensa diminui cerca de 7,14% por ano.</p>
+  <p>Em dezembro de 2026 a recompensa completa do bloco é de cerca de 2,05 DASH. O minerador recebe cerca de 0,41 DASH (20%), os masternodes cerca de 1,23 DASH (60%) e a tesouraria cerca de 0,41 DASH (20%); veja a <a href="#fig-reward">fig. 3</a>. Além disso, o minerador recebe 25% das taxas das transações do bloco. A recompensa diminui cerca de 7,14% a cada 210.240 blocos, pouco mais de um ano.</p>
 
   <h3>Sozinho ou em pool</h3>
   <p>Um único ASIC é uma fração minúscula do hashrate da rede, então encontrar um bloco sozinho seria questão de sorte e poderia levar anos. Por isso os mineradores entram em <dfn>pools</dfn>: procuram blocos juntos e dividem a recompensa na proporção da contribuição de cada um. A contribuição é medida em <dfn>shares</dfn>: pequenas porções de trabalho que o minerador envia ao pool como prova de esforço. Os pools cobram uma taxa, geralmente de uma fração de 1% até alguns por cento.</p>
@@ -405,7 +415,7 @@
   <ol>
     <li>Instale uma carteira Dash, anote a frase-semente e crie um endereço para os pagamentos.</li>
     <li>Compre um ASIC de X11 (por exemplo, um modelo da classe Bitmain Antminer D9: cerca de 1,77&nbsp;TH/s com uns 2850&nbsp;W).</li>
-    <li>Ligue o minerador na tomada e conecte-o ao roteador com um cabo de rede. Verifique se a instalação elétrica aguenta a carga.</li>
+    <li>Peça primeiro a um eletricista que verifique a instalação. Um minerador dessa classe consome cerca de 2850&nbsp;W sem parar, mais do que uma tomada comum de 120&nbsp;V pode fornecer. Depois ligue-o na energia e no roteador com um cabo de rede.</li>
     <li>Descubra o endereço IP do minerador na sua rede doméstica (com o programa gratuito Angry IP Scanner ou na lista de dispositivos do roteador) e abra-o no navegador.</li>
     <li>Troque a senha padrão e depois informe o endereço do servidor do pool (Stratum URL), o nome do worker e a senha.</li>
     <li>Nas configurações do pool, informe seu endereço Dash e o valor mínimo para pagamento.</li>
@@ -517,7 +527,7 @@
     <li>O conjunto muda regularmente (rotação), para que nenhum grupo controle a rede por muito tempo.</li>
     <li>Todos os validadores têm o mesmo peso de voto (100 no Tenderdash).</li>
     <li>Um bloco é aceito com a concordância de mais de dois terços dos votos, e o resultado é uma única assinatura de limiar comum.</li>
-    <li>O Tenderdash continua funcionando mesmo que até um terço dos validadores falhe ou aja de forma desonesta.</li>
+    <li>O Tenderdash continua funcionando enquanto menos de um terço dos validadores falhar ou agir de forma desonesta.</li>
   </ul>
 
   <aside class="callout">
@@ -526,7 +536,7 @@
   </aside>
 
   <h3 data-toc="Taxas da Platform">As taxas da Platform e por que os evonodes recebem 100%</h3>
-  <p>Por cada ação na Platform (criar uma Identity, guardar um documento, transferir um token), o usuário paga uma taxa em créditos, as unidades de pagamento da Platform (1&nbsp;DASH = 100 bilhões de créditos; veja a parte 6). A taxa é formada por uma taxa de processamento e uma de armazenamento. Na Core, as taxas de transação são divididas: 25% vão para o minerador e 75% para os masternodes. Na Platform, o trabalho é feito pelos evonodes: eles verificam operações, guardam dados e confirmam blocos. Por isso a taxa inteira da Platform (100%) vai para eles como pagamento por esse trabalho. A rede financia o desenvolvimento com partes separadas da recompensa do bloco da Core.</p>
+  <p>Por cada ação na Platform (criar uma Identity, guardar um documento, transferir um token), o usuário paga uma taxa em créditos, as unidades de pagamento da Platform (1&nbsp;DASH = 100 bilhões de créditos; veja a parte 6). A taxa é formada por uma taxa de processamento e uma de armazenamento. Na Core, as taxas de transação são divididas: 25% vão para o minerador e 75% para os masternodes. Na Platform, o trabalho é feito pelos evonodes: eles verificam operações, guardam dados e confirmam blocos. Por isso toda a taxa de processamento e armazenamento (100%) vai para eles como pagamento por esse trabalho. Um aplicativo também pode definir sua própria taxa, que vai para o dono e os moderadores do aplicativo (veja a parte 6). A rede financia o desenvolvimento com partes separadas da recompensa do bloco da Core.</p>
   <p>Os pagamentos acontecem por <dfn>época</dfn>: uma época dura 9,125 dias (cerca de 40 por ano). Ao fim de uma época, as taxas a pagar são divididas entre os evonodes na proporção do número de blocos que cada um propôs. A taxa de armazenamento permanente de dados não é paga de uma vez, mas aos poucos, ao longo de 50 anos. Se um usuário apagar os dados antes, parte da taxa é devolvida. A recompensa chega como créditos na Identity do nó (seu ID é igual ao <dfn>proTxHash</dfn>, o identificador da transação de registro do nó) e depois pode ser sacada em DASH.</p>
   <p>Além disso, parte da recompensa do bloco da Core (37,5% da parcela dos masternodes) vai para o pool da Platform. A renda de um evonode depende do uso da Platform: quanto mais taxas os usuários pagam, maior o pool.</p>
 </section>
@@ -641,7 +651,7 @@
   <p>A versão 5.0 adicionou pools privados de tokens, tokens intransferíveis (por exemplo, para reputação) e distribuições limitadas a uma por Identity.</p>
 
   <h3>Endereços da Platform e privacidade</h3>
-  <p>Desde a versão 11 do protocolo, a Platform tem <dfn>endereços da Platform</dfn>: eles permitem guardar e transferir créditos sem criar uma Identity. Um endereço é escrito no formato bech32m (que tem proteção embutida contra erros de digitação) com o prefixo <code>dash</code> na rede principal ou <code>tdash</code> nas redes de teste. A Platform também ganhou um pool blindado baseado no <dfn>Orchard</dfn>, uma tecnologia desenvolvida para a criptomoeda Zcash: ele esconde valores, remetentes e destinatários. O uso é opcional.</p>
+  <p>Desde a versão 11 do protocolo, a Platform tem <dfn>endereços da Platform</dfn>: eles permitem guardar e transferir créditos sem criar uma Identity. Um endereço é escrito no formato bech32m (que tem proteção embutida contra erros de digitação) com o prefixo <code>dash</code> na rede principal ou <code>tdash</code> nas redes de teste. A Platform também ganhou um pool blindado baseado no <dfn>Orchard</dfn>, uma tecnologia desenvolvida para a criptomoeda Zcash: ele esconde valores, remetentes e destinatários. O uso é opcional. O <a href="#more-features">passo 6 da parte 8</a> mostra como usá-lo.</p>
   <div class="specimens">
     <p class="specimens-title">Como é</p>
     <div class="specimen">
@@ -668,12 +678,12 @@
   </aside>
 
   <h3>DashPay: pagar pessoas, não endereços</h3>
-  <p>O <dfn>DashPay</dfn> é um contrato de dados na Platform que cria canais de pagamento de mão dupla entre Identities. Em vez de endereços, você encontra a pessoa pelo nome, e a carteira deriva os endereços de pagamento sozinha. O contrato tem três tipos de documento: <code>profile</code> (um nome de exibição de até 25 caracteres, uma mensagem de até 140 e um avatar), <code>contactRequest</code> (um pedido de contato com uma chave criptografada) e <code>contactInfo</code> (suas anotações privadas e criptografadas sobre um contato).</p>
+  <p>O <dfn>DashPay</dfn> é um contrato de dados na Platform que cria canais de pagamento de mão dupla entre Identities. Em vez de endereços, você encontra a pessoa pelo nome, e a carteira deriva os endereços de pagamento sozinha. O contrato tem três tipos de documento: <code>profile</code> (um nome de exibição de até 25 caracteres, uma mensagem de até 140 e um avatar), <code>contactRequest</code> (um pedido de contato com uma chave criptografada) e <code>contactInfo</code> (suas anotações privadas e criptografadas sobre um contato). O aplicativo de carteira da Dash Core Group agora também se chama DashPay (antes Dash Wallet).</p>
   <ol>
     <li>Bob cria uma Identity e um nome.</li>
     <li>Bob encontra Carol pelo nome e envia um pedido de contato com uma <dfn>chave pública estendida</dfn> criptografada: uma chave a partir da qual a carteira de Carol pode derivar novos endereços para pagar Bob.</li>
     <li>Carol aceita enviando a Bob seu próprio pedido com uma chave.</li>
-    <li>Agora eles são contatos e pagam um ao outro sem trocar endereços. Quem está de fora não vê quem paga quem, mas um pedido de contato comum é público: qualquer pessoa vê quem o enviou para quem. A Platform 5.1 introduziu pedidos privados que escondem também isso.</li>
+    <li>Agora eles são contatos e pagam um ao outro sem trocar endereços. O pagamento não mostra nenhum nome de usuário, mas a transação e seu valor são públicos. Um pedido de contato comum também é público: qualquer pessoa vê quem o enviou para quem. A Platform 5.1 introduziu pedidos de contato privados que escondem também isso.</li>
   </ol>
   <div class="specimens">
     <p class="specimens-title">Como é</p>
@@ -698,7 +708,7 @@
       <tr><th>Prioridade de pagamento</th><td>Por sim menos não, enquanto houver orçamento</td></tr>
     </tbody>
   </table></div>
-  <p>Um <dfn>superbloco</dfn> é um bloco que paga o orçamento às propostas aprovadas, aproximadamente uma vez por mês. O caminho de uma proposta: discussão com a comunidade, preparação com o comando da Dash Core <code>gobject prepare</code> e pagamento de 1 DASH, espera de 6 confirmações, envio com <code>gobject submit</code>, votação e pagamento no superbloco. O mesmo mecanismo é usado nas votações sobre nomes DPNS disputados: cada nó vota com sua chave de votação e pode mudar o voto no máximo quatro vezes.</p>
+  <p>Um <dfn>superbloco</dfn> é um bloco que paga o orçamento às propostas aprovadas, aproximadamente uma vez por mês. O caminho de uma proposta: discussão com a comunidade, preparação com o comando da Dash Core <code>gobject prepare</code> e pagamento de 1 DASH, espera de 6 confirmações, envio com <code>gobject submit</code>, votação e pagamento no superbloco. As votações sobre nomes DPNS disputados são separadas e acontecem na Platform, sem esses comandos da Dash Core: cada nó vota com sua chave de votação e pode mudar o voto no máximo quatro vezes.</p>
 
   <h3 data-toc="Dash Evo Tool">Dash Evo Tool: prática na rede de testes</h3>
   <p>O <dfn>Dash Evo Tool</dfn> é um aplicativo de desktop para trabalhar com a Platform. Ele suporta Mainnet (a rede principal com dinheiro real), Testnet (a rede de testes), Devnet (redes de desenvolvedores) e uma rede local. Com ele você pode criar uma Identity, recarregar créditos, registrar um nome, votar em um nome disputado, trabalhar com tokens, usar o DashPay (perfil, contatos, pagamentos), explorar contratos e documentos e, se tiver um evonode, sacar créditos.</p>
@@ -724,21 +734,22 @@
   <div class="table-wrap"><table class="wallets">
     <thead><tr><th>Carteira</th><th>Ideal para</th><th>Além de pagamentos</th><th>Onde baixar</th></tr></thead>
     <tbody>
-      <tr><th>Dash Wallet<br><small>iOS, Android · Dash Core Group</small></th><td>Pagamentos do dia a dia pelo celular, pagamentos com QR code</td><td>CoinJoin, nomes de usuário</td><td><a href="https://www.dash.org/wallets/">dash.org/wallets</a></td></tr>
-      <tr><th>Dash Core<br><small>Windows, macOS, Linux · Dash Core Group</small></th><td>Um nó completo que verifica toda a rede sozinho. Para usuários avançados e donos de masternodes</td><td>CoinJoin, votação do orçamento, gestão de masternodes</td><td><a href="https://www.dash.org/wallets/">dash.org/wallets</a></td></tr>
+      <tr><th>DashPay (antes Dash Wallet)<br><small>iOS, Android · Dash Core Group</small></th><td>Pagamentos do dia a dia pelo celular, pagamentos com QR code</td><td>Nomes de usuário e contatos, cartões-presente (DashSpend), trocas, saldo Shielded, CoinJoin</td><td><a href="https://www.dash.org/download/">dash.org/download</a></td></tr>
+      <tr><th>DashPay Desktop<br><small>Windows, macOS, Linux · Dash Core Group</small></th><td>A carteira DashPay no computador. A versão 1.0 saiu em dezembro de 2026 e não passou por uma auditoria de segurança externa, então use valores pequenos</td><td>Nomes de usuário e contatos, trocas, saldo Shielded, endereços da Platform, votação de governança. Os cartões-presente são experimentais: na rede principal ficam desativados até você abrir Spend &amp; buy pela primeira vez; na Testnet já vêm ativados</td><td><a href="https://github.com/dashpay/dashpay-desktop/releases/latest">Versões no GitHub</a></td></tr>
+      <tr><th>Dash Core<br><small>Windows, macOS, Linux · Dash Core Group</small></th><td>Um nó completo que verifica toda a rede sozinho. Para usuários avançados e donos de masternodes</td><td>CoinJoin, votação do orçamento, gestão de masternodes</td><td><a href="https://www.dash.org/download/">dash.org/download</a></td></tr>
       <tr><th>Dash Electrum<br><small>Windows, macOS, Linux · pshenmic</small></th><td>Uma carteira de desktop leve que não baixa a blockchain inteira</td><td>CoinJoin</td><td><a href="https://dash-electrum.org/">dash-electrum.org</a></td></tr>
       <tr><th>Dash Desktop Wallet<br><small>Windows, macOS, Linux · pshenmic</small></th><td>Pagamentos e Platform em um só aplicativo de desktop</td><td>Identity, nomes de usuário, DashPay, endereços da Platform, transferências blindadas</td><td><a href="https://dash-desktop.org/">dash-desktop.org</a></td></tr>
       <tr><th>Dash Extension<br><small>Chrome · pshenmic</small></th><td>Uma carteira de navegador para sites e dApps na Platform</td><td>Identity e nomes de usuário, créditos e tokens, endereços da Platform, transferências blindadas. Mostra exatamente o que um site pede antes de você assinar</td><td><a href="https://chromewebstore.google.com/detail/dash-extension/odmphbcnlldggfhcpdjgnlhbehoicdnf">Chrome Web Store</a></td></tr>
-      <tr><th>Carteiras de hardware<br><small>Ledger, KeepKey, Tangem e outras</small></th><td>Valores altos e guarda de longo prazo</td><td>As chaves nunca saem do dispositivo</td><td>Sites dos fabricantes; lista em <a href="https://www.dash.org/wallets/">dash.org/wallets</a></td></tr>
+      <tr><th>Carteiras de hardware<br><small>Ledger, KeepKey, Tangem e outras</small></th><td>Valores altos e guarda de longo prazo</td><td>As chaves nunca saem do dispositivo</td><td>Sites dos fabricantes; lista em <a href="https://www.dash.org/download/">dash.org/download</a></td></tr>
       <tr><th>Carteiras multimoeda<br><small>Exodus, Trust Wallet, Edge e outras</small></th><td>Se você já tem outras criptomoedas</td><td>Os recursos da Dash (CoinJoin, Identity, nomes de usuário) costumam ser limitados ou ausentes</td><td>Sites dos desenvolvedores</td></tr>
     </tbody>
   </table></div>
   <p class="disclosure"><strong>Declaração de interesses.</strong> <a href="https://github.com/LexxXell">LexxXell</a> (revisão, consultoria e site deste guia) participou do desenvolvimento da Dash Extension e da Dash Desktop Wallet e, na Dash Electrum, corrigiu bugs, desenvolveu novos recursos e atualizou o suporte ao protocolo.</p>
   <aside class="callout good">
     <p class="callout-title">Por onde um iniciante deve começar</p>
-    <p>Para pagamentos pelo celular, a Dash Wallet. Para experimentar a Platform no computador (Identity, nomes de usuário, DashPay), a Dash Desktop Wallet ou a Dash Extension. Para valores altos, uma carteira de hardware.</p>
+    <p>Para pagamentos pelo celular, o DashPay. Para experimentar a Platform no computador (Identity, nomes de usuário, contatos), o DashPay Desktop, a Dash Desktop Wallet ou a Dash Extension. Para valores altos, uma carteira de hardware.</p>
   </aside>
-  <p>Baixe carteiras apenas por links de sites oficiais: aplicativos falsos e sites que imitam os verdadeiros são um golpe comum. A lista completa e atualizada de carteiras está em <a href="https://www.dash.org/wallets/">dash.org/wallets</a>.</p>
+  <p>Baixe carteiras apenas por links de sites oficiais: aplicativos falsos e sites que imitam os verdadeiros são um golpe comum. A lista completa e atualizada de carteiras está em <a href="https://www.dash.org/download/">dash.org/download</a>.</p>
 
   <h3>Passo 2. Faça backup da sua frase-semente</h3>
   <ul>
@@ -749,13 +760,13 @@
   </ul>
 
   <h3>Passo 3. Compre DASH</h3>
-  <p>Uma carteira não é uma loja. Ela guarda chaves; não vende moedas. Você pode comprar DASH em uma corretora ou em um serviço e depois transferir para o seu endereço. Muitas carteiras de celular integram serviços de compra de terceiros (o aplicativo Dash Wallet já citou Coinbase, Uphold e Topper; a disponibilidade depende da sua região e pode mudar). Mesmo assim, quem vende as moedas é o serviço, não a carteira. Se a sua carteira ou extensão não tiver esse recurso, é normal: compre em uma corretora e envie as moedas para o endereço da sua carteira. Essa é a lógica geral da Dash: a rede e a carteira são infraestrutura, e a troca por dinheiro tradicional sempre passa por um intermediário.</p>
+  <p>Uma carteira não é uma loja. Ela guarda chaves; não vende moedas. Você pode comprar DASH em uma corretora ou em um serviço e depois transferir para o seu endereço. Muitas carteiras de celular integram serviços de compra de terceiros (o aplicativo DashPay já citou Coinbase, Uphold e Topper; a disponibilidade depende da sua região e pode mudar). Mesmo assim, quem vende as moedas é o serviço, não a carteira. Se a sua carteira ou extensão não tiver esse recurso, é normal: compre em uma corretora e envie as moedas para o endereço da sua carteira. Essa é a lógica geral da Dash: a rede e a carteira são infraestrutura, e a troca por dinheiro tradicional sempre passa por um intermediário.</p>
   <ol>
     <li>Escolha um serviço, cadastre-se e faça a verificação de identidade (<dfn>KYC</dfn>, know your customer), se exigida: é uma obrigação legal da corretora, não uma exigência da Dash nem da carteira.</li>
     <li>Compre DASH com a sua moeda habitual ou com outra criptomoeda.</li>
     <li>Na carteira, abra “Receber” e copie o endereço.</li>
     <li>Na corretora, escolha “Sacar DASH”, cole o endereço e confira a rede (Dash) e o valor. Você pode enviar DASH de volta para a corretora do mesmo jeito: ela tem um endereço de depósito.</li>
-    <li>Na primeira vez, envie um valor pequeno e confirme que chegou. Graças ao InstantSend, leva segundos.</li>
+    <li>Na primeira vez, envie um valor pequeno e confirme que chegou. A corretora pode demorar um pouco para processar o saque. Quando ela envia as moedas, o InstantSend garante o pagamento em segundos.</li>
   </ol>
   <aside class="callout faq">
     <p class="callout-title">por que o preço da DASH sobe e desce?</p>
@@ -766,25 +777,33 @@
   <ol>
     <li>O destinatário mostra um endereço ou um QR code.</li>
     <li>Você escolhe “Enviar”, escaneia o código e digita o valor.</li>
-    <li>Confira o endereço (pelo menos os primeiros e os últimos caracteres), o valor e a taxa, e confirme. A assinatura acontece dentro da carteira.</li>
+    <li>Confira o endereço inteiro, o valor e a taxa, e confirme. Os primeiros e os últimos caracteres não bastam, porque golpistas criam endereços parecidos que coincidem no começo e no fim. A assinatura acontece dentro da carteira.</li>
     <li>O destinatário vê o pagamento quase na hora: é o bloqueio InstantSend.</li>
   </ol>
 
   <h3>Passo 5. Experimente a Platform</h3>
   <ol>
-    <li>Instale o Dash Evo Tool, a Dash Desktop Wallet ou a Dash Extension e mude para a Testnet.</li>
+    <li>Instale o DashPay Desktop, o Dash Evo Tool, a Dash Desktop Wallet ou a Dash Extension e mude para a Testnet.</li>
     <li>Pegue moedas de teste em um <dfn>faucet</dfn>, um site que distribui moedas da rede de testes de graça. O guia tem o seu próprio: o <a href="https://dashabc.page/pt-br/faucet/">DashABC Community Faucet</a>. Outros faucets estão na documentação.</li>
     <li>Crie uma Identity e registre um nome.</li>
-    <li>Experimente o DashPay: crie um perfil e envie um pedido de contato. A Dash Desktop Wallet já tem DashPay; no Dash Evo Tool você vai precisar da versão prévia 1.0.</li>
+    <li>Experimente o DashPay: crie um perfil e envie um pedido de contato. O DashPay Desktop e a Dash Desktop Wallet já têm esse recurso; no Dash Evo Tool você vai precisar da versão prévia 1.0.</li>
     <li>No Dash Evo Tool, crie um token simples com as configurações mais restritas. Se tiver curiosidade, abra o contrato dele e veja como as regras estão escritas.</li>
   </ol>
+
+  <h3 id="more-features" data-toc="Passo 6. Cartões, trocas, Shielded">Passo 6. Cartões-presente, trocas e um saldo privado</h3>
+  <ul>
+    <li><strong>Cartões-presente (DashSpend).</strong> O aplicativo DashPay vende cartões-presente de lojas em troca de Dash, alguns com desconto. Escolha uma loja, informe o valor, pague e mostre o código de barras no caixa. As lojas disponíveis dependem do seu país.</li>
+    <li><strong>Trocas.</strong> O DashPay pode trocar Dash por outras criptomoedas sem conta em uma corretora. Confira a cotação, a taxa e o endereço de destino inteiro antes de confirmar. Uma troca não pode ser revertida.</li>
+    <li><strong>Saldo Shielded.</strong> É a sua parte do pool blindado da parte 6. Mova Dash para Shielded no aplicativo e depois envie para um endereço blindado. Esse pagamento não mostra o valor nem o destinatário na blockchain.</li>
+    <li><strong>Entrar e sair do Shielded é público.</strong> Qualquer pessoa pode ver essas duas transferências e seus valores. Se você colocar 5 DASH e logo retirar os mesmos 5 DASH, é fácil relacionar as duas.</li>
+  </ul>
 
   <h3>Lista de segurança</h3>
   <div class="table-wrap"><table>
     <thead><tr><th>O quê</th><th>Por quê</th></tr></thead>
     <tbody>
       <tr><th>Nunca revele sua frase-semente nem suas chaves privadas</th><td>Elas dão acesso total ao dinheiro</td></tr>
-      <tr><th>Confira o endereço antes de enviar</th><td>Uma transferência não pode ser revertida</td></tr>
+      <tr><th>Confira o endereço inteiro antes de enviar</th><td>Uma transferência não pode ser revertida, e endereços falsos parecidos coincidem no começo e no fim</td></tr>
       <tr><th>Baixe aplicativos só de páginas oficiais</th><td>Cripto atrai muitas falsificações</td></tr>
       <tr><th>Use uma carteira de hardware para valores altos</th><td>As chaves nunca saem do dispositivo</td></tr>
       <tr><th>Ignore o “suporte” em mensagens privadas</th><td>O suporte de verdade nunca pede uma frase-semente</td></tr>
@@ -800,7 +819,7 @@
       <tr><td>12 ou 24 palavras em inglês</td><td>Frase-semente</td><td class="no">Nunca</td></tr>
       <tr><td><code>X…</code> ou <code>7…</code>, 34 caracteres</td><td>Endereço Dash</td><td class="yes">Sim</td></tr>
       <tr><td><code>y…</code>, 34 caracteres</td><td>Endereço da rede de testes</td><td class="yes">Sim</td></tr>
-      <tr><td><code>X…</code>, 52 caracteres</td><td>Chave privada (também começa com X, mas é mais longa que um endereço)</td><td class="no">Nunca</td></tr>
+      <tr><td><code>X…</code>, 52 caracteres, ou <code>7…</code>, 51 caracteres</td><td>Chave privada (começa como um endereço, mas é mais longa). Na Testnet começa com <code>c</code> ou <code>9</code></td><td class="no">Nunca</td></tr>
       <tr><td><code>02…</code> ou <code>03…</code>, 66 caracteres 0–9, a–f</td><td>Chave pública</td><td class="yes">Sim</td></tr>
       <tr><td><code>xpub…</code>, 111 caracteres</td><td>Chave pública estendida</td><td>Com cuidado: revela todos os endereços</td></tr>
       <tr><td><code>xprv…</code>, 111 caracteres</td><td>Chave privada estendida</td><td class="no">Nunca</td></tr>
@@ -841,7 +860,8 @@
     <dl class="glossary-entry"><dt>DAPI</dt><dd>API descentralizada para acessar a Core e a Platform.</dd></dl>
     <dl class="glossary-entry"><dt>dApp</dt><dd>Um aplicativo descentralizado que guarda seus dados na rede.</dd></dl>
     <dl class="glossary-entry"><dt>Dashmate</dt><dd>Uma ferramenta baseada em Docker que instala e configura a Dash Core e os serviços da Platform no servidor de um evonode.</dd></dl>
-    <dl class="glossary-entry"><dt>DashPay</dt><dd>Um contrato e um recurso de carteira para pagar pessoas pelo nome, sem trocar endereços.</dd></dl>
+    <dl class="glossary-entry"><dt>DashPay</dt><dd>Um contrato e um recurso de carteira para pagar pessoas pelo nome, sem trocar endereços. Também é o nome do aplicativo de carteira da Dash Core Group, antes Dash Wallet.</dd></dl>
+    <dl class="glossary-entry"><dt>DashSpend</dt><dd>O recurso do DashPay para comprar cartões-presente de lojas com Dash.</dd></dl>
     <dl class="glossary-entry"><dt>Data contract<span>contrato de dados</span></dt><dd>O esquema de dados de um aplicativo na Platform.</dd></dl>
     <dl class="glossary-entry"><dt>Derivation path<span>caminho de derivação</span></dt><dd>A posição de uma chave na árvore de chaves derivadas de uma frase-semente.</dd></dl>
     <dl class="glossary-entry"><dt>DKG</dt><dd>Geração distribuída de chaves: o processo de criar a chave comum de um quórum.</dd></dl>
@@ -893,7 +913,7 @@
     <dl class="glossary-entry"><dt>Quorum<span>quórum</span></dt><dd>Um grupo de participantes que assina uma decisão quando um número suficiente deles concorda.</dd></dl>
     <div class="glossary-letter">S</div>
     <dl class="glossary-entry"><dt>Seed phrase<span>frase-semente</span></dt><dd>12 ou 24 palavras que restauram uma carteira.</dd></dl>
-    <dl class="glossary-entry"><dt>Shielded pool<span>pool blindado</span></dt><dd>Um pool privado de créditos na Platform, baseado no Orchard.</dd></dl>
+    <dl class="glossary-entry"><dt>Shielded pool<span>pool blindado</span></dt><dd>Um pool privado de créditos na Platform, baseado no Orchard. O DashPay mostra a sua parte como saldo Shielded.</dd></dl>
     <dl class="glossary-entry"><dt>State transition<span>transição de estado</span></dt><dd>Uma operação assinada que muda o estado da Platform.</dd></dl>
     <dl class="glossary-entry"><dt>Superblock<span>superbloco</span></dt><dd>Um bloco em que o orçamento das propostas aprovadas é pago.</dd></dl>
     <div class="glossary-letter">T</div>

@@ -46,7 +46,7 @@ export class FakeChain implements ChainSource {
   broadcasts: string[] = []
   history: AddressTx[] = []
   outputsByTx = new Map<string, TxOutputInfo[]>()
-  broadcastBehaviour: Array<'ok' | 'rejected' | 'ambiguous'> = []
+  broadcastBehaviour: Array<'ok' | 'rejected' | 'ambiguous' | 'lost_reply'> = []
   unavailable = false
   /** Script of the hot wallet; accepted payouts turn its change into an unconfirmed UTXO */
   hotScript = ''
@@ -71,6 +71,7 @@ export class FakeChain implements ChainSource {
     if (behaviour === 'rejected') throw new ChainError('Missing inputs', 'rejected')
     if (behaviour === 'ambiguous') throw new ChainError('timeout', 'ambiguous')
     this.accept(rawHex)
+    if (behaviour === 'lost_reply') throw new ChainError('timeout', 'ambiguous')
   }
 
   // Like a node's mempool: spent coins disappear, change appears unconfirmed
@@ -119,6 +120,8 @@ export interface Harness {
   key: HotKey
   config: Config
   clock: { now: number }
+  /** A new faucet on the same database, as after a restart of the Durable Object */
+  restart: () => Faucet
 }
 
 export function harness (env: Partial<Env> = {}, options: { key?: HotKey | null } = {}): Harness {
@@ -130,16 +133,16 @@ export function harness (env: Partial<Env> = {}, options: { key?: HotKey | null 
   if (key != null) chain.hotScript = hex.encode(key.script)
   const clock = { now: Date.UTC(2027, 0, 10, 12, 0, 0) }
   let id = 0
-  const faucet = new Faucet({
+  const start = (): Faucet => new Faucet({
     config,
-    ledger,
+    ledger: new Ledger(sql, transaction, config),
     chain,
     key,
     now: () => clock.now,
     newId: () => `00000000-0000-4000-8000-${String(++id).padStart(12, '0')}`,
     hashKey: async value => `h:${value}`
   })
-  return { faucet, ledger, chain, key: key as HotKey, config, clock }
+  return { faucet: start(), ledger, chain, key: key as HotKey, config, clock, restart: start }
 }
 
 /** A fresh testnet address that is not the faucet's */

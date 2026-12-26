@@ -40,9 +40,16 @@ client's word is never trusted), then the Durable Object:
 
 An unclear broadcast (timeout, 5xx) is resolved by asking Insight for the
 transaction and sending the **same bytes** again; the faucet never creates a
-second payout for a claim. A rejected broadcast releases the coins and the
-budget. A payout the network never accepted is abandoned after an hour and its
-budget returned; nothing was paid, so nothing is paid twice.
+second payout for a claim. If the network rejects the very first broadcast,
+right after signing, nothing was paid, and the coins and the budget are
+released. A rejection of a retry, or one after a restart, does not prove that,
+because the payout may already be mined. The claim then stays pending.
+
+If the explorer still does not know a payout after an hour, nobody can say
+whether the visitor was paid. The claim ends as `unknown`: its budget stays
+spent, the address keeps its cooldown, and the statistics do not count it as
+paid. Its coins are free again 30 minutes later. If they were spent after all,
+the network refuses the next payout that uses them.
 
 **Budgets.** All amounts are integer duffs.
 
@@ -65,19 +72,24 @@ address (the hot wallet address). The cron counts an incoming output once its
 block is ChainLocked (or 6 blocks deep), exactly once per `txid:vout`, after
 cross-checking the amount with a second data source. Transactions with an
 input from the hot wallet (payouts and change) or from a `RESERVE_ADDRESSES`
-entry (refills) are internal and never count.
+entry (refills) are internal and never count. A transaction waits until the
+explorer lists every sender, except withdrawals from Platform and block rewards,
+which have none.
 
 **Matching.** With multiplier 5, a 1 tDASH contribution adds 1 tDASH to the
 community pool and up to 4 tDASH to the matched pool, limited by the separate
-matching budget (default 200 tDASH), a cap per contribution (20 tDASH) and a
-minimum contribution (0.1 tDASH). Coins sent from an address that once received
-a payout are counted but not matched, so recycling faucet coins cannot trigger
-the multiplier repeatedly. The worst case of any abuse is bounded by the
-matching budget. Matching moves no coins: it raises the allowance, the coins
-come from the hot wallet, which Patternity refills from the reserve.
+matching budget (default 200 tDASH), a cap per transaction (20 tDASH) and a
+minimum contribution (0.1 tDASH). Coins sent straight back from an address with
+an earlier claim are counted but not matched. Coins forwarded through a new
+address or withdrawn from Platform are still matched, so the matching budget is
+what limits recycling. Matching moves no coins: it raises the allowance, the
+coins come from the hot wallet, which Patternity refills from the reserve.
 
 **Circuit breaker.** Three data source failures in a row pause claims for
-10 minutes; the next successful poll lifts the pause earlier.
+10 minutes; the next successful poll lifts the pause earlier. Dashscan only
+lists contributions, so an outage there pauses nothing. The poll reads the
+100 newest transactions of the wallet, so a contribution is missed if 100 others
+follow it before Dashscan is back.
 
 **Settling.** A minute after a payout the Durable Object's alarm checks it, and
 keeps checking every minute while payouts settle, so the page shows
@@ -175,7 +187,7 @@ in the repository root and serve `preview/` on port 8080.
 | Worker requests | 100,000/day | status polls every 60 s per open page, claims |
 | Worker CPU | 10 ms per request | the Worker only checks input and Turnstile |
 | Durable Object CPU | 30 s per request | signing runs here |
-| Subrequests | 50 per request | a claim makes 2-4, a poll at most about 35 |
+| Subrequests | 50 per request | a claim makes 2-4, up to 6 with retries; a poll usually stays below 35, but many unclear payouts or a contribution with many outputs can take it past 50 |
 | DO SQLite rows written | 100,000/day | about 10 per claim, a few hundred per day for polls |
 | DO storage | 5 GB | kilobytes |
 | Cron Triggers | 5 per account | 1 |
