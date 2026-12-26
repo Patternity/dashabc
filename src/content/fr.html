@@ -7,6 +7,16 @@
     <p class="part-lead">Trois parcours de lecture, le sommaire et une carte de l’écosystème sur une seule page.</p>
   </div>
 
+  <h3 id="quick-start" data-toc="Démarrage rapide">Votre premier paiement en cinq étapes</h3>
+  <ol>
+    <li><strong>Installez un portefeuille.</strong> Sur téléphone, utilisez DashPay de Dash Core Group. Suivez le lien sur <a href="https://www.dash.org/wallets/">dash.org/wallets</a>, car les fausses applications de portefeuille sont une arnaque courante.</li>
+    <li><strong>Sauvegardez la phrase de récupération.</strong> Écrivez les mots sur papier dans le bon ordre et ne les montrez à personne. Si vous définissez une passphrase, notez-la aussi et gardez-la à part.</li>
+    <li><strong>Procurez-vous un peu de DASH.</strong> Achetez un petit montant sur une plateforme d’échange ou demandez à une connaissance de vous en envoyer. Votre adresse se trouve sous «&nbsp;Recevoir&nbsp;».</li>
+    <li><strong>Envoyez un petit montant.</strong> Choisissez «&nbsp;Envoyer&nbsp;», puis scannez le QR code ou collez l’adresse. Vérifiez l’adresse entière, le montant et les frais, puis confirmez.</li>
+    <li><strong>Attendez environ 2 secondes.</strong> InstantSend verrouille le paiement, et le destinataire peut s’y fier.</li>
+  </ol>
+  <p>La <a href="#part-8">partie 8</a> explique chaque étape en détail. Les parties précédentes expliquent le fonctionnement de Dash, et vous pouvez les lire plus tard.</p>
+
   <div class="routes">
     <div class="route">
       <span class="tag tag-all">Pour tous</span>
@@ -44,7 +54,7 @@
   </ul>
 
   <h3 data-toc="Carte de l’écosystème">L’écosystème en un paragraphe</h3>
-  <p>Dash est une monnaie numérique qui fonctionne sur un réseau de milliers d’ordinateurs indépendants. <dfn>Dash Core</dfn> (la première couche, Layer 1) gère l’argent&nbsp;: les paiements, la confirmation instantanée et la protection de l’historique des transactions. <dfn>Dash Platform</dfn> (la deuxième couche, Layer 2) gère les comptes, les noms, les données d’applications et les tokens. Le réseau est animé par des <dfn>mineurs</dfn>, qui créent les blocs, et par des <dfn>masternodes</dfn>&nbsp;: des serveurs dont les propriétaires ont bloqué un collatéral. Les masternodes fournissent des services au réseau, comme InstantSend (confirmation d’un paiement en quelques secondes), et votent le budget. Un type particulier de masternode, l’<dfn>evonode</dfn>, fait aussi tourner Platform.</p>
+  <p>Dash est une monnaie numérique qui fonctionne sur un réseau de milliers d’ordinateurs indépendants. <dfn>Dash Core</dfn> (la première couche, Layer 1) gère les paiements, la confirmation instantanée et la protection de l’historique des transactions. <dfn>Dash Platform</dfn> (la deuxième couche, Layer 2, aussi appelée Evolution) gère les comptes, les noms, les données d’applications et les tokens. Le réseau est animé par des <dfn>mineurs</dfn>, qui créent les blocs, et par des <dfn>masternodes</dfn>, des serveurs dont les propriétaires ont bloqué un collatéral. Les masternodes fournissent des services au réseau, comme InstantSend (confirmation d’un paiement en quelques secondes), et votent le budget. Un type particulier de masternode, l’<dfn>evonode</dfn>, fait aussi tourner Platform.</p>
 
   <figure>
     <div class="layers">
@@ -121,8 +131,8 @@
   <div class="table-wrap"><table>
     <thead><tr><th>Type de portefeuille</th><th>Ce que c’est</th><th>Idéal pour</th></tr></thead>
     <tbody>
-      <tr><th>Mobile (Dash Wallet)</th><td>Une application sur votre téléphone&nbsp;; les clés restent sur l’appareil</td><td>Les paiements du quotidien</td></tr>
-      <tr><th>Ordinateur</th><td>Un logiciel sur votre ordinateur. Dash Core est un nœud complet&nbsp;: il stocke toute la blockchain et vérifie tout lui-même. Les portefeuilles légers (Dash Electrum, Dash Desktop Wallet) ne téléchargent pas toute la blockchain</td><td>Travailler sur ordinateur&nbsp;; le nœud complet est pour les utilisateurs avancés</td></tr>
+      <tr><th>Mobile (DashPay)</th><td>Une application sur votre téléphone&nbsp;; les clés restent sur l’appareil</td><td>Les paiements du quotidien</td></tr>
+      <tr><th>Ordinateur</th><td>Un logiciel sur votre ordinateur. Dash Core est un nœud complet, il stocke donc toute la blockchain et vérifie tout lui-même. Les portefeuilles légers (DashPay Desktop, Dash Electrum, Dash Desktop Wallet) ne téléchargent pas toute la blockchain</td><td>Travailler sur ordinateur&nbsp;; le nœud complet est pour les utilisateurs avancés</td></tr>
       <tr><th>Extension de navigateur</th><td>Un portefeuille dans le navigateur pour les sites web et les applications décentralisées (dApps, voir partie 6), comme Dash Extension</td><td>Utiliser des applications web</td></tr>
       <tr><th>Matériel</th><td>Un appareil séparé&nbsp;; les clés n’en sortent jamais</td><td>Les grosses sommes et la conservation à long terme</td></tr>
       <tr><th>Compte sur une plateforme d’échange</th><td>C’est la plateforme qui détient l’argent, pas vous</td><td>Acheter et vendre, pas conserver</td></tr>
@@ -641,7 +651,7 @@
   <p>La version 5.0 a ajouté des pools de tokens privés, des tokens non transférables (par exemple pour la réputation) et des distributions limitées à une par Identity.</p>
 
   <h3>Adresses Platform et confidentialité</h3>
-  <p>Depuis la version 11 du protocole, Platform dispose d’<dfn>adresses Platform</dfn>&nbsp;: elles permettent de détenir et de transférer des crédits sans créer d’Identity. Une adresse s’écrit au format bech32m (qui intègre une protection contre les fautes de frappe) avec le préfixe <code>dash</code> sur le réseau principal ou <code>tdash</code> sur les réseaux de test. Platform a aussi obtenu un pool protégé basé sur <dfn>Orchard</dfn>, une technologie développée pour la cryptomonnaie Zcash&nbsp;: il masque les montants, les expéditeurs et les destinataires. Son utilisation est facultative.</p>
+  <p>Depuis la version 11 du protocole, vous pouvez détenir et transférer des crédits sans créer d’Identity grâce aux <dfn>adresses Platform</dfn>. Une adresse s’écrit au format bech32m (qui intègre une protection contre les fautes de frappe) avec le préfixe <code>dash</code> sur le réseau principal ou <code>tdash</code> sur les réseaux de test. Platform a aussi un pool protégé basé sur <dfn>Orchard</dfn>, une technologie développée pour la cryptomonnaie Zcash. Le pool masque les montants, les expéditeurs et les destinataires, et son utilisation est facultative. L’<a href="#more-features">étape 6 de la partie 8</a> montre comment l’utiliser.</p>
   <div class="specimens">
     <p class="specimens-title">À quoi cela ressemble</p>
     <div class="specimen">
@@ -668,7 +678,7 @@
   </aside>
 
   <h3>DashPay&nbsp;: payer des personnes, pas des adresses</h3>
-  <p><dfn>DashPay</dfn> est un contrat de données sur Platform qui crée des canaux de paiement bidirectionnels entre Identities. Au lieu d’une adresse, vous trouvez une personne par son nom, et le portefeuille dérive lui-même les adresses de paiement. Le contrat comprend trois types de documents&nbsp;: <code>profile</code> (un nom affiché de 25 caractères au plus, un message de 140 au plus et un avatar), <code>contactRequest</code> (une demande de contact avec une clé chiffrée) et <code>contactInfo</code> (vos notes privées et chiffrées sur un contact).</p>
+  <p><dfn>DashPay</dfn> est un contrat de données sur Platform qui crée des canaux de paiement bidirectionnels entre Identities. Vous trouvez une personne par son nom, et le portefeuille dérive lui-même les adresses de paiement. Le contrat comprend trois types de documents. Un <code>profile</code> contient un nom affiché de 25 caractères au plus, un message de 140 au plus et un avatar. Un <code>contactRequest</code> est une demande de contact avec une clé chiffrée. Un <code>contactInfo</code> contient vos notes privées et chiffrées sur un contact. L’application de portefeuille de Dash Core Group s’appelle désormais aussi DashPay (auparavant Dash Wallet).</p>
   <ol>
     <li>Bob crée une Identity et un nom.</li>
     <li>Bob trouve Carol par son nom et lui envoie une demande de contact avec une <dfn>clé publique étendue</dfn> chiffrée&nbsp;: une clé à partir de laquelle le portefeuille de Carol peut dériver de nouvelles adresses pour payer Bob.</li>
@@ -724,7 +734,8 @@
   <div class="table-wrap"><table class="wallets">
     <thead><tr><th>Portefeuille</th><th>Idéal pour</th><th>Au-delà des paiements</th><th>Où le trouver</th></tr></thead>
     <tbody>
-      <tr><th>Dash Wallet<br><small>iOS, Android · Dash Core Group</small></th><td>Les paiements du quotidien depuis le téléphone, les paiements par QR code</td><td>CoinJoin, noms d’utilisateur</td><td><a href="https://www.dash.org/wallets/">dash.org/wallets</a></td></tr>
+      <tr><th>DashPay (auparavant Dash Wallet)<br><small>iOS, Android · Dash Core Group</small></th><td>Les paiements du quotidien depuis le téléphone, les paiements par QR code</td><td>Noms d’utilisateur et contacts, cartes cadeaux (DashSpend), échanges, solde Shielded, CoinJoin</td><td><a href="https://www.dash.org/wallets/">dash.org/wallets</a></td></tr>
+      <tr><th>DashPay Desktop<br><small>Windows, macOS, Linux · Dash Core Group</small></th><td>Le portefeuille DashPay sur ordinateur. La version 1.0 est sortie en décembre 2026 et n’a pas fait l’objet d’un audit de sécurité externe, utilisez donc de petits montants</td><td>Noms d’utilisateur et contacts, échanges, solde Shielded, adresses Platform, vote de gouvernance. Les cartes cadeaux sont expérimentales et désactivées par défaut</td><td><a href="https://github.com/dashpay/dashpay-desktop/releases/latest">Versions sur GitHub</a></td></tr>
       <tr><th>Dash Core<br><small>Windows, macOS, Linux · Dash Core Group</small></th><td>Un nœud complet qui vérifie lui-même tout le réseau. Pour les utilisateurs avancés et les propriétaires de masternodes</td><td>CoinJoin, vote du budget, gestion des masternodes</td><td><a href="https://www.dash.org/wallets/">dash.org/wallets</a></td></tr>
       <tr><th>Dash Electrum<br><small>Windows, macOS, Linux · pshenmic</small></th><td>Un portefeuille de bureau léger qui ne télécharge pas toute la blockchain</td><td>CoinJoin</td><td><a href="https://dash-electrum.org/">dash-electrum.org</a></td></tr>
       <tr><th>Dash Desktop Wallet<br><small>Windows, macOS, Linux · pshenmic</small></th><td>Les paiements et Platform dans une seule application de bureau</td><td>Identity, noms d’utilisateur, DashPay, adresses Platform, transferts protégés</td><td><a href="https://dash-desktop.org/">dash-desktop.org</a></td></tr>
@@ -736,7 +747,7 @@
   <p class="disclosure"><strong>Déclaration d’intérêts.</strong> <a href="https://github.com/LexxXell">LexxXell</a> (relecture, conseil et site web de ce guide) a contribué au développement de Dash Extension et de Dash Desktop Wallet et, dans Dash Electrum, a corrigé des bugs, développé de nouvelles fonctions et mis à jour la prise en charge du protocole.</p>
   <aside class="callout good">
     <p class="callout-title">Par où un débutant devrait commencer</p>
-    <p>Pour payer depuis le téléphone&nbsp;: Dash Wallet. Pour essayer Platform sur ordinateur (Identity, noms d’utilisateur, DashPay)&nbsp;: Dash Desktop Wallet ou Dash Extension. Pour les grosses sommes&nbsp;: un portefeuille matériel.</p>
+    <p>Pour payer depuis le téléphone, utilisez DashPay. Pour essayer Platform sur ordinateur (Identity, noms d’utilisateur, contacts), utilisez DashPay Desktop, Dash Desktop Wallet ou Dash Extension. Pour les grosses sommes, utilisez un portefeuille matériel.</p>
   </aside>
   <p>Téléchargez les portefeuilles uniquement via les liens des sites officiels&nbsp;: les fausses applications et les sites imitant les vrais sont une arnaque courante. La liste complète et à jour des portefeuilles se trouve sur <a href="https://www.dash.org/wallets/">dash.org/wallets</a>.</p>
 
@@ -749,7 +760,7 @@
   </ul>
 
   <h3>Étape 3. Acheter des DASH</h3>
-  <p>Un portefeuille n’est pas une boutique. Il conserve des clés&nbsp;; il ne vend pas de pièces. Vous pouvez acheter des DASH sur une plateforme d’échange ou auprès d’un service, puis les transférer à votre adresse. Beaucoup de portefeuilles mobiles intègrent des services d’achat tiers (l’application Dash Wallet a mentionné Coinbase, Uphold et Topper&nbsp;; la disponibilité dépend de votre région et peut changer). Même dans ce cas, c’est le service qui vend les pièces, pas le portefeuille. Si votre portefeuille ou votre extension n’a pas cette fonction, c’est normal&nbsp;: achetez sur une plateforme d’échange et envoyez les pièces à l’adresse de votre portefeuille. C’est la logique générale de Dash&nbsp;: le réseau et le portefeuille sont une infrastructure, et l’échange contre de l’argent ordinaire passe toujours par un intermédiaire.</p>
+  <p>On achète des DASH sur une plateforme d’échange ou auprès d’un service, puis on les transfère à l’adresse de son portefeuille. Le portefeuille conserve des clés et ne vend pas de pièces. Beaucoup de portefeuilles mobiles intègrent des services d’achat d’autres entreprises. L’application DashPay, par exemple, a proposé Coinbase, Uphold et Topper. La disponibilité dépend de votre région et peut changer. Si votre portefeuille ou votre extension n’a pas cette fonction, achetez sur une plateforme d’échange et envoyez les pièces à l’adresse de votre portefeuille.</p>
   <ol>
     <li>Choisissez un service, inscrivez-vous et passez la vérification d’identité (<dfn>KYC</dfn>, know your customer) si elle est demandée&nbsp;: c’est une obligation légale de la plateforme, pas une exigence de Dash ni du portefeuille.</li>
     <li>Achetez des DASH avec votre monnaie habituelle ou une autre cryptomonnaie.</li>
@@ -772,12 +783,20 @@
 
   <h3>Étape 5. Essayer Platform</h3>
   <ol>
-    <li>Installez Dash Evo Tool, Dash Desktop Wallet ou Dash Extension et passez sur Testnet.</li>
+    <li>Installez DashPay Desktop, Dash Evo Tool, Dash Desktop Wallet ou Dash Extension et passez sur Testnet.</li>
     <li>Obtenez des pièces de test sur un <dfn>faucet</dfn>, un site qui distribue gratuitement des pièces du réseau de test. Le guide a le sien&nbsp;: le <a href="https://dashabc.page/fr/faucet/">DashABC Community Faucet</a>. D’autres faucets sont indiqués dans la documentation.</li>
     <li>Créez une Identity et enregistrez un nom.</li>
-    <li>Essayez DashPay&nbsp;: créez un profil et envoyez une demande de contact. Dash Desktop Wallet intègre déjà DashPay&nbsp;; dans Dash Evo Tool, il vous faudra la préversion 1.0.</li>
+    <li>Essayez DashPay. Créez un profil et envoyez une demande de contact. DashPay Desktop et Dash Desktop Wallet intègrent déjà cette fonction. Dans Dash Evo Tool, il vous faudra la préversion 1.0.</li>
     <li>Dans Dash Evo Tool, créez un token simple avec les réglages les plus stricts. Si vous êtes curieux, ouvrez son contrat et regardez comment les règles sont écrites.</li>
   </ol>
+
+  <h3 id="more-features" data-toc="Étape 6. Cartes, échanges, Shielded">Étape 6. Cartes cadeaux, échanges et solde privé</h3>
+  <ul>
+    <li><strong>Cartes cadeaux (DashSpend).</strong> L’application DashPay vend des cartes cadeaux de magasins contre des Dash, certaines avec une remise. Choisissez un magasin, saisissez le montant, payez et montrez le code-barres à la caisse. Les magasins proposés dépendent de votre pays.</li>
+    <li><strong>Échanges.</strong> DashPay peut échanger des Dash contre d’autres cryptomonnaies sans compte sur une plateforme d’échange. Vérifiez le cours, les frais et l’adresse de réception entière avant de confirmer. Un échange ne peut pas être annulé.</li>
+    <li><strong>Solde Shielded.</strong> C’est le pool protégé de la partie 6. Transférez des Dash vers Shielded dans l’application, puis envoyez-les à une adresse protégée. Ce paiement n’affiche ni le montant ni le destinataire sur la blockchain.</li>
+    <li><strong>Les entrées et sorties de Shielded sont publiques.</strong> Tout le monde peut voir ces deux transferts et leurs montants. Si vous versez 5 DASH et retirez aussitôt les mêmes 5 DASH, il est facile de relier les deux.</li>
+  </ul>
 
   <h3>Liste de sécurité</h3>
   <div class="table-wrap"><table>
@@ -841,7 +860,8 @@
     <dl class="glossary-entry"><dt>DAPI</dt><dd>API décentralisée pour accéder à Core et à Platform.</dd></dl>
     <dl class="glossary-entry"><dt>dApp</dt><dd>Une application décentralisée qui stocke ses données sur le réseau.</dd></dl>
     <dl class="glossary-entry"><dt>Dashmate</dt><dd>Un outil basé sur Docker qui installe et configure Dash Core et les services de Platform sur le serveur d’un evonode.</dd></dl>
-    <dl class="glossary-entry"><dt>DashPay</dt><dd>Un contrat et une fonction de portefeuille pour payer des personnes par leur nom, sans échanger d’adresses.</dd></dl>
+    <dl class="glossary-entry"><dt>DashPay</dt><dd>Un contrat et une fonction de portefeuille pour payer des personnes par leur nom, sans échanger d’adresses. C’est aussi le nom de l’application de portefeuille de Dash Core Group, auparavant Dash Wallet.</dd></dl>
+    <dl class="glossary-entry"><dt>DashSpend</dt><dd>La fonction de DashPay pour acheter des cartes cadeaux de magasins avec des Dash.</dd></dl>
     <dl class="glossary-entry"><dt>Data contract<span>contrat de données</span></dt><dd>Le schéma de données d’une application sur Platform.</dd></dl>
     <dl class="glossary-entry"><dt>Derivation path<span>chemin de dérivation</span></dt><dd>L’emplacement d’une clé dans l’arbre de clés dérivées d’une phrase de récupération.</dd></dl>
     <dl class="glossary-entry"><dt>DKG</dt><dd>Génération distribuée de clés&nbsp;: le processus de création de la clé commune d’un quorum.</dd></dl>
@@ -893,7 +913,7 @@
     <dl class="glossary-entry"><dt>Quorum</dt><dd>Un groupe de participants qui signe une décision lorsque suffisamment d’entre eux sont d’accord.</dd></dl>
     <div class="glossary-letter">S</div>
     <dl class="glossary-entry"><dt>Seed phrase<span>phrase de récupération</span></dt><dd>12 ou 24 mots qui permettent de restaurer un portefeuille.</dd></dl>
-    <dl class="glossary-entry"><dt>Shielded pool<span>pool protégé</span></dt><dd>Un pool privé de crédits sur Platform, basé sur Orchard.</dd></dl>
+    <dl class="glossary-entry"><dt>Shielded pool<span>pool protégé</span></dt><dd>Un pool privé de crédits sur Platform, basé sur Orchard. DashPay affiche votre part comme solde Shielded.</dd></dl>
     <dl class="glossary-entry"><dt>State transition<span>transition d’état</span></dt><dd>Une opération signée qui modifie l’état de Platform.</dd></dl>
     <dl class="glossary-entry"><dt>Superblock<span>superbloc</span></dt><dd>Un bloc dans lequel le budget des propositions approuvées est versé.</dd></dl>
     <div class="glossary-letter">T</div>

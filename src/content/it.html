@@ -7,6 +7,16 @@
     <p class="part-lead">Tre percorsi di lettura, l’indice e una mappa dell’ecosistema in una sola pagina.</p>
   </div>
 
+  <h3 id="quick-start" data-toc="Avvio rapido">Il tuo primo pagamento in cinque passi</h3>
+  <ol>
+    <li><strong>Installa un wallet.</strong> Sul telefono usa DashPay di Dash Core Group. Segui il link su <a href="https://www.dash.org/wallets/">dash.org/wallets</a>, perché le app di wallet false sono una truffa comune.</li>
+    <li><strong>Salva la frase di recupero.</strong> Scrivi le parole su carta nell’ordine corretto e non mostrarle a nessuno. Se imposti una passphrase, annota anche quella e tienila separata dalle parole.</li>
+    <li><strong>Procurati un po’ di DASH.</strong> Acquista un importo piccolo su un exchange o chiedi a qualcuno che conosci di inviartene un po’. Il tuo indirizzo si trova in “Ricevi”.</li>
+    <li><strong>Invia un importo piccolo.</strong> Scegli “Invia” e scansiona il codice QR o incolla l’indirizzo. Controlla l’intero indirizzo, l’importo e la commissione, poi conferma.</li>
+    <li><strong>Aspetta circa 2 secondi.</strong> InstantSend garantisce il pagamento, e il destinatario può considerarlo affidabile.</li>
+  </ol>
+  <p>La <a href="#part-8">parte 8</a> spiega ogni passo in dettaglio. Le parti precedenti spiegano come funziona Dash, e puoi leggerle più tardi.</p>
+
   <div class="routes">
     <div class="route">
       <span class="tag tag-all">Per tutti</span>
@@ -44,7 +54,7 @@
   </ul>
 
   <h3 data-toc="Mappa dell’ecosistema">L’ecosistema in un paragrafo</h3>
-  <p>Dash è denaro digitale che funziona su una rete di migliaia di computer indipendenti. <dfn>Dash Core</dfn> (il primo livello, Layer 1) si occupa del denaro: pagamenti, conferma istantanea e protezione della cronologia delle transazioni. <dfn>Dash Platform</dfn> (il secondo livello, Layer 2) si occupa di account, nomi, dati delle applicazioni e token. La rete è gestita dai <dfn>miner</dfn>, che creano i blocchi, e dai <dfn>masternode</dfn>: server i cui proprietari hanno bloccato un collaterale. I masternode forniscono servizi di rete, come InstantSend (conferma del pagamento in un paio di secondi), e votano il budget. Un tipo speciale di masternode, l’<dfn>evonode</dfn>, gestisce anche Platform.</p>
+  <p>Dash è denaro digitale che funziona su una rete di migliaia di computer indipendenti. <dfn>Dash Core</dfn> (il primo livello, Layer 1) si occupa dei pagamenti, della conferma istantanea e della protezione della cronologia delle transazioni. <dfn>Dash Platform</dfn> (il secondo livello, Layer 2, chiamato anche Evolution) si occupa di account, nomi, dati delle applicazioni e token. La rete è gestita dai <dfn>miner</dfn>, che creano i blocchi, e dai <dfn>masternode</dfn>, server i cui proprietari hanno bloccato un collaterale. I masternode forniscono servizi di rete, come InstantSend (conferma del pagamento in un paio di secondi), e votano il budget. Un tipo speciale di masternode, l’<dfn>evonode</dfn>, gestisce anche Platform.</p>
 
   <figure>
     <div class="layers">
@@ -121,8 +131,8 @@
   <div class="table-wrap"><table>
     <thead><tr><th>Tipo di wallet</th><th>Che cos’è</th><th>Ideale per</th></tr></thead>
     <tbody>
-      <tr><th>Mobile (Dash Wallet)</th><td>Un’app sul telefono; le chiavi restano sul dispositivo</td><td>Pagamenti di tutti i giorni</td></tr>
-      <tr><th>Desktop</th><td>Un programma sul computer. Dash Core è un nodo completo: conserva l’intera blockchain e verifica tutto da solo. I wallet leggeri (Dash Electrum, Dash Desktop Wallet) non scaricano l’intera blockchain</td><td>Lavorare dal computer; il nodo completo è per utenti esperti</td></tr>
+      <tr><th>Mobile (DashPay)</th><td>Un’app sul telefono; le chiavi restano sul dispositivo</td><td>Pagamenti di tutti i giorni</td></tr>
+      <tr><th>Desktop</th><td>Un programma sul computer. Dash Core è un nodo completo, quindi conserva l’intera blockchain e verifica tutto da solo. I wallet leggeri (DashPay Desktop, Dash Electrum, Dash Desktop Wallet) non scaricano l’intera blockchain</td><td>Lavorare dal computer; il nodo completo è per utenti esperti</td></tr>
       <tr><th>Estensione del browser</th><td>Un wallet nel browser per siti web e applicazioni decentralizzate (dApp, vedi parte 6), come Dash Extension</td><td>Usare applicazioni web</td></tr>
       <tr><th>Hardware</th><td>Un dispositivo separato; le chiavi non lo lasciano mai</td><td>Importi elevati e conservazione a lungo termine</td></tr>
       <tr><th>Account su un exchange</th><td>Il denaro lo custodisce l’exchange, non tu</td><td>Comprare e vendere, non conservare</td></tr>
@@ -641,7 +651,7 @@
   <p>La versione 5.0 ha aggiunto pool di token privati, token non trasferibili (ad esempio per la reputazione) e distribuzioni limitate a una per Identity.</p>
 
   <h3>Indirizzi di Platform e privacy</h3>
-  <p>Dalla versione 11 del protocollo, Platform ha gli <dfn>indirizzi di Platform</dfn>: permettono di detenere e trasferire crediti senza creare una Identity. Un indirizzo si scrive nel formato bech32m (con protezione integrata contro gli errori di battitura) con il prefisso <code>dash</code> sulla rete principale o <code>tdash</code> sulle reti di test. Platform ha anche ottenuto un pool schermato basato su <dfn>Orchard</dfn>, una tecnologia sviluppata per la criptovaluta Zcash: nasconde importi, mittenti e destinatari. Il suo uso è facoltativo.</p>
+  <p>Dalla versione 11 del protocollo puoi detenere e trasferire crediti senza creare una Identity usando gli <dfn>indirizzi di Platform</dfn>. Un indirizzo si scrive nel formato bech32m (con protezione integrata contro gli errori di battitura) con il prefisso <code>dash</code> sulla rete principale o <code>tdash</code> sulle reti di test. Platform ha anche un pool schermato basato su <dfn>Orchard</dfn>, una tecnologia sviluppata per la criptovaluta Zcash. Il pool nasconde importi, mittenti e destinatari, e il suo uso è facoltativo. Il <a href="#more-features">passo 6 della parte 8</a> mostra come usarlo.</p>
   <div class="specimens">
     <p class="specimens-title">Come si presenta</p>
     <div class="specimen">
@@ -668,7 +678,7 @@
   </aside>
 
   <h3>DashPay: pagare persone, non indirizzi</h3>
-  <p><dfn>DashPay</dfn> è un contratto dati su Platform che crea canali di pagamento bidirezionali tra Identity. Invece di un indirizzo, trovi una persona per nome, e il wallet ricava da solo gli indirizzi di pagamento. Il contratto contiene tre tipi di documento: <code>profile</code> (un nome visualizzato fino a 25 caratteri, un messaggio fino a 140 e un avatar), <code>contactRequest</code> (una richiesta di contatto con una chiave cifrata) e <code>contactInfo</code> (le tue note private e cifrate su un contatto).</p>
+  <p><dfn>DashPay</dfn> è un contratto dati su Platform che crea canali di pagamento bidirezionali tra Identity. Trovi una persona per nome, e il wallet ricava da solo gli indirizzi di pagamento. Il contratto ha tre tipi di documento. Un <code>profile</code> contiene un nome visualizzato fino a 25 caratteri, un messaggio fino a 140 e un avatar. Un <code>contactRequest</code> è una richiesta di contatto con una chiave cifrata. Un <code>contactInfo</code> contiene le tue note private e cifrate su un contatto. Anche l’app wallet di Dash Core Group ora si chiama DashPay (prima Dash Wallet).</p>
   <ol>
     <li>Bob crea una Identity e un nome.</li>
     <li>Bob trova Carol per nome e le invia una richiesta di contatto con una <dfn>chiave pubblica estesa</dfn> cifrata: una chiave da cui il wallet di Carol può ricavare nuovi indirizzi per pagare Bob.</li>
@@ -724,7 +734,8 @@
   <div class="table-wrap"><table class="wallets">
     <thead><tr><th>Wallet</th><th>Ideale per</th><th>Oltre ai pagamenti</th><th>Dove trovarlo</th></tr></thead>
     <tbody>
-      <tr><th>Dash Wallet<br><small>iOS, Android · Dash Core Group</small></th><td>Pagamenti quotidiani dal telefono, pagamenti con codice QR</td><td>CoinJoin, nomi utente</td><td><a href="https://www.dash.org/wallets/">dash.org/wallets</a></td></tr>
+      <tr><th>DashPay (prima Dash Wallet)<br><small>iOS, Android · Dash Core Group</small></th><td>Pagamenti quotidiani dal telefono, pagamenti con codice QR</td><td>Nomi utente e contatti, carte regalo (DashSpend), scambi, saldo Shielded, CoinJoin</td><td><a href="https://www.dash.org/wallets/">dash.org/wallets</a></td></tr>
+      <tr><th>DashPay Desktop<br><small>Windows, macOS, Linux · Dash Core Group</small></th><td>Il wallet DashPay sul computer. La versione 1.0 è uscita a dicembre 2026 e non ha avuto un audit di sicurezza esterno, quindi usa importi piccoli</td><td>Nomi utente e contatti, scambi, saldo Shielded, indirizzi di Platform, voto di governance. Le carte regalo sono sperimentali e disattivate per impostazione predefinita</td><td><a href="https://github.com/dashpay/dashpay-desktop/releases/latest">Versioni su GitHub</a></td></tr>
       <tr><th>Dash Core<br><small>Windows, macOS, Linux · Dash Core Group</small></th><td>Un nodo completo che verifica da solo l’intera rete. Per utenti esperti e proprietari di masternode</td><td>CoinJoin, voto del budget, gestione dei masternode</td><td><a href="https://www.dash.org/wallets/">dash.org/wallets</a></td></tr>
       <tr><th>Dash Electrum<br><small>Windows, macOS, Linux · pshenmic</small></th><td>Un wallet desktop leggero che non scarica l’intera blockchain</td><td>CoinJoin</td><td><a href="https://dash-electrum.org/">dash-electrum.org</a></td></tr>
       <tr><th>Dash Desktop Wallet<br><small>Windows, macOS, Linux · pshenmic</small></th><td>Pagamenti e Platform in un’unica app desktop</td><td>Identity, nomi utente, DashPay, indirizzi di Platform, trasferimenti schermati</td><td><a href="https://dash-desktop.org/">dash-desktop.org</a></td></tr>
@@ -736,7 +747,7 @@
   <p class="disclosure"><strong>Dichiarazione di interessi.</strong> <a href="https://github.com/LexxXell">LexxXell</a> (revisione, consulenza e sito web di questa guida) ha contribuito allo sviluppo di Dash Extension e Dash Desktop Wallet e, in Dash Electrum, ha corretto bug, sviluppato nuove funzioni e aggiornato il supporto del protocollo.</p>
   <aside class="callout good">
     <p class="callout-title">Da dove dovrebbe iniziare un principiante</p>
-    <p>Per pagare dal telefono, Dash Wallet. Per provare Platform al computer (Identity, nomi utente, DashPay), Dash Desktop Wallet o Dash Extension. Per importi elevati, un wallet hardware.</p>
+    <p>Per pagare dal telefono, usa DashPay. Per provare Platform al computer (Identity, nomi utente, contatti), usa DashPay Desktop, Dash Desktop Wallet o Dash Extension. Per importi elevati, usa un wallet hardware.</p>
   </aside>
   <p>Scarica i wallet solo tramite i link dei siti ufficiali: app false e siti che imitano quelli veri sono una truffa diffusa. L’elenco completo e aggiornato dei wallet si trova su <a href="https://www.dash.org/wallets/">dash.org/wallets</a>.</p>
 
@@ -749,7 +760,7 @@
   </ul>
 
   <h3>Passo 3. Acquista DASH</h3>
-  <p>Un wallet non è un negozio. Custodisce chiavi, non vende monete. Puoi acquistare DASH su un exchange o tramite un servizio e poi trasferirli al tuo indirizzo. Molti wallet mobili integrano servizi di acquisto di terze parti (l’app Dash Wallet ha citato Coinbase, Uphold e Topper; la disponibilità dipende dalla tua regione e può cambiare). Anche in quel caso, a vendere le monete è il servizio, non il wallet. Se il tuo wallet o la tua estensione non ha questa funzione, è normale: acquista su un exchange e invia le monete all’indirizzo del tuo wallet. È la logica generale di Dash: la rete e il wallet sono infrastruttura, e lo scambio con il denaro tradizionale passa sempre da un intermediario.</p>
+  <p>I DASH si acquistano su un exchange o tramite un servizio e poi si trasferiscono all’indirizzo del proprio wallet. Il wallet custodisce chiavi e non vende monete. Molti wallet mobili integrano servizi di acquisto di altre aziende. L’app DashPay, per esempio, ha elencato Coinbase, Uphold e Topper. La disponibilità dipende dalla tua regione e può cambiare. Se il tuo wallet o la tua estensione non ha questa funzione, acquista su un exchange e invia le monete all’indirizzo del tuo wallet.</p>
   <ol>
     <li>Scegli un servizio, registrati e completa la verifica dell’identità (<dfn>KYC</dfn>, know your customer) se richiesta: è un obbligo di legge dell’exchange, non un requisito di Dash o del wallet.</li>
     <li>Acquista DASH con la tua valuta abituale o con un’altra criptovaluta.</li>
@@ -772,12 +783,20 @@
 
   <h3>Passo 5. Prova Platform</h3>
   <ol>
-    <li>Installa Dash Evo Tool, Dash Desktop Wallet o Dash Extension e passa a Testnet.</li>
+    <li>Installa DashPay Desktop, Dash Evo Tool, Dash Desktop Wallet o Dash Extension e passa a Testnet.</li>
     <li>Ottieni monete di test da un <dfn>faucet</dfn>, un sito che distribuisce gratis monete della rete di test. La guida ne ha uno suo: il <a href="https://dashabc.page/it/faucet/">DashABC Community Faucet</a>. Altri faucet sono indicati nella documentazione.</li>
     <li>Crea una Identity e registra un nome.</li>
-    <li>Prova DashPay: crea un profilo e invia una richiesta di contatto. Dash Desktop Wallet ha già DashPay; in Dash Evo Tool ti servirà la versione preliminare 1.0.</li>
+    <li>Prova DashPay. Crea un profilo e invia una richiesta di contatto. DashPay Desktop e Dash Desktop Wallet hanno già questa funzione. In Dash Evo Tool ti servirà la versione preliminare 1.0.</li>
     <li>In Dash Evo Tool, crea un token semplice con le impostazioni più restrittive. Se sei curioso, apri il suo contratto e guarda come sono scritte le regole.</li>
   </ol>
+
+  <h3 id="more-features" data-toc="Passo 6. Carte regalo, scambi, Shielded">Passo 6. Carte regalo, scambi e un saldo privato</h3>
+  <ul>
+    <li><strong>Carte regalo (DashSpend).</strong> L’app DashPay vende carte regalo di negozi in cambio di Dash, alcune con uno sconto. Scegli un negozio, inserisci l’importo, paga e mostra il codice a barre alla cassa. I negozi disponibili dipendono dal tuo paese.</li>
+    <li><strong>Scambi.</strong> DashPay può scambiare Dash con altre criptovalute senza un account su un exchange. Controlla la quotazione, la commissione e l’intero indirizzo di ricezione prima di confermare. Uno scambio non si può annullare.</li>
+    <li><strong>Saldo Shielded.</strong> È il pool schermato della parte 6. Sposta Dash in Shielded nell’app, poi inviali a un indirizzo schermato. Quel pagamento non mostra l’importo né il destinatario sulla blockchain.</li>
+    <li><strong>Entrare e uscire da Shielded è pubblico.</strong> Chiunque può vedere quei due trasferimenti e i loro importi. Se versi 5 DASH e ritiri subito gli stessi 5 DASH, è facile collegare i due trasferimenti.</li>
+  </ul>
 
   <h3>Lista di controllo per la sicurezza</h3>
   <div class="table-wrap"><table>
@@ -841,7 +860,8 @@
     <dl class="glossary-entry"><dt>DAPI</dt><dd>API decentralizzata per accedere a Core e Platform.</dd></dl>
     <dl class="glossary-entry"><dt>dApp</dt><dd>Un’applicazione decentralizzata che archivia i suoi dati sulla rete.</dd></dl>
     <dl class="glossary-entry"><dt>Dashmate</dt><dd>Uno strumento basato su Docker che installa e configura Dash Core e i servizi di Platform sul server di un evonode.</dd></dl>
-    <dl class="glossary-entry"><dt>DashPay</dt><dd>Un contratto e una funzione del wallet per pagare le persone per nome, senza scambiarsi indirizzi.</dd></dl>
+    <dl class="glossary-entry"><dt>DashPay</dt><dd>Un contratto e una funzione del wallet per pagare le persone per nome, senza scambiarsi indirizzi. È anche il nome dell’app wallet di Dash Core Group, prima Dash Wallet.</dd></dl>
+    <dl class="glossary-entry"><dt>DashSpend</dt><dd>La funzione di DashPay per acquistare carte regalo di negozi con Dash.</dd></dl>
     <dl class="glossary-entry"><dt>Data contract<span>contratto dati</span></dt><dd>Lo schema dei dati di un’applicazione su Platform.</dd></dl>
     <dl class="glossary-entry"><dt>Derivation path<span>percorso di derivazione</span></dt><dd>La posizione di una chiave nell’albero di chiavi derivate da una frase di recupero.</dd></dl>
     <dl class="glossary-entry"><dt>DKG</dt><dd>Generazione distribuita delle chiavi: il processo con cui si crea la chiave comune di un quorum.</dd></dl>
@@ -893,7 +913,7 @@
     <dl class="glossary-entry"><dt>Quorum</dt><dd>Un gruppo di partecipanti che firma una decisione quando abbastanza di loro sono d’accordo.</dd></dl>
     <div class="glossary-letter">S</div>
     <dl class="glossary-entry"><dt>Seed phrase<span>frase di recupero</span></dt><dd>12 o 24 parole che permettono di ripristinare un wallet.</dd></dl>
-    <dl class="glossary-entry"><dt>Shielded pool<span>pool schermato</span></dt><dd>Un pool privato di crediti su Platform, basato su Orchard.</dd></dl>
+    <dl class="glossary-entry"><dt>Shielded pool<span>pool schermato</span></dt><dd>Un pool privato di crediti su Platform, basato su Orchard. DashPay mostra la tua parte come saldo Shielded.</dd></dl>
     <dl class="glossary-entry"><dt>State transition<span>transizione di stato</span></dt><dd>Un’operazione firmata che modifica lo stato di Platform.</dd></dl>
     <dl class="glossary-entry"><dt>Superblock<span>superblocco</span></dt><dd>Un blocco in cui viene pagato il budget delle proposte approvate.</dd></dl>
     <div class="glossary-letter">T</div>
