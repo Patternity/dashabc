@@ -151,7 +151,7 @@
     <div class="specimen">
       <div class="specimen-head"><span class="specimen-name">Clé privée</span><span class="badge never">ne jamais partager</span></div>
       <code class="specimen-value"><span class="hl">X</span>GRi<span class="mask">••••••••••••••••••••••••••••••••••••••••••••••••</span></code>
-      <div class="specimen-note">52 caractères&nbsp;; elle commence par X comme une adresse, mais elle est une fois et demie plus longue. Les portefeuilles ne l’affichent généralement jamais.</div>
+      <div class="specimen-note">52 caractères&nbsp;; elle commence par X comme une adresse, mais sa longueur est une fois et demie celle d’une adresse. Les portefeuilles ne l’affichent généralement pas.</div>
     </div>
     <div class="specimen">
       <div class="specimen-head"><span class="specimen-name">Clé publique</span><span class="badge ok">peut être partagée</span></div>
@@ -171,7 +171,7 @@
 
   <aside class="callout faq">
     <p class="callout-title">que se passe-t-il si je supprime l’application du portefeuille&nbsp;?</p>
-    <p>Si la phrase de récupération est sauvegardée, rien n’est perdu&nbsp;: l’argent et votre <dfn>Identity</dfn> (votre compte sur Dash Platform, voir partie 6) vivent dans la blockchain, et l’application n’est qu’un outil pour y accéder. Sans la phrase de récupération, l’accès est perdu.</p>
+    <p>Si la phrase de récupération est sauvegardée (avec la passphrase, si vous en avez défini une), rien n’est perdu. L’argent et votre <dfn>Identity</dfn> (votre compte sur Dash Platform, voir partie 6) se trouvent dans la blockchain, et l’application n’est qu’un outil pour y accéder. Sans la phrase de récupération, l’accès est perdu.</p>
   </aside>
 
   <aside class="callout danger">
@@ -182,7 +182,7 @@
   <details class="deep">
     <summary>Dérivation&nbsp;: comment une phrase produit de nombreuses clés <small>Pour les curieux</small></summary>
     <div class="deep-body">
-      <p>La <dfn>dérivation</dfn> consiste à produire de nombreuses clés différentes à partir d’une seule phrase de récupération. Imaginez la phrase comme la racine d’un arbre, chaque clé étant sur sa propre branche. Un <dfn>chemin de dérivation</dfn>, semblable au chemin d’un fichier dans les dossiers d’un ordinateur, désigne une clé précise. La même phrase et le même chemin donnent toujours la même clé, c’est pourquoi la phrase seule suffit à tout restaurer.</p>
+      <p>La <dfn>dérivation</dfn> consiste à produire de nombreuses clés différentes à partir d’une seule phrase de récupération. Imaginez la phrase comme la racine d’un arbre, chaque clé étant sur sa propre branche. Un <dfn>chemin de dérivation</dfn>, semblable au chemin d’un fichier dans les dossiers d’un ordinateur, désigne une clé précise. La même phrase et le même chemin donnent toujours la même clé. La phrase, avec la passphrase si vous en avez défini une, suffit donc à tout restaurer. Les clés privées que vous avez importées séparément ne sont pas concernées.</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Chemin de dérivation</th><th>Usage</th></tr></thead>
         <tbody>
@@ -238,7 +238,7 @@
 
   <aside class="callout faq">
     <p class="callout-title">et si j’envoie de l’argent à la mauvaise adresse&nbsp;?</p>
-    <p>Une transaction ne peut pas être annulée&nbsp;: il n’existe pas de service client dans la blockchain qui pourrait rendre l’argent. Vérifiez l’adresse avant d’envoyer, et la première fois, envoyez un petit montant. Une adresse Dash commence par <code>X</code> ou <code>7</code>&nbsp;: si elle commence autrement, assurez-vous qu’il s’agit bien d’une adresse Dash et non de celle d’une autre cryptomonnaie.</p>
+    <p>Une transaction ne peut pas être annulée, et il n’existe pas de service client dans la blockchain qui pourrait rendre l’argent. Vérifiez l’adresse entière avant d’envoyer, et la première fois, envoyez un petit montant. Une adresse Dash commence par <code>X</code> ou <code>7</code>. Si elle commence autrement, assurez-vous qu’il s’agit bien d’une adresse Dash et non de celle d’une autre cryptomonnaie.</p>
   </aside>
 </section>
 
@@ -289,7 +289,7 @@
   </aside>
 
   <h3>ChainLocks</h3>
-  <p>Un <dfn>ChainLock</dfn> protège toute la chaîne de blocs. Un quorum de masternodes signe le premier bloc qu’il voit à la hauteur actuelle, et les nœuds cessent d’accepter des blocs concurrents. Cela rend impossible une <dfn>attaque des 51&nbsp;%</dfn>&nbsp;: une attaque dans laquelle des mineurs disposant d’une grande puissance de calcul tentent de réécrire l’historique récent. Il faut la signature d’au moins 240 des 400 membres du quorum.</p>
+  <p>Un <dfn>ChainLock</dfn> protège toute la chaîne de blocs. Un quorum de masternodes signe le premier bloc qu’il voit à la hauteur actuelle, et les nœuds cessent d’accepter des blocs concurrents. Cela protège contre une <dfn>attaque des 51&nbsp;%</dfn>, dans laquelle des mineurs disposant d’une grande puissance de calcul tentent de réécrire l’historique récent. Il faut la signature d’au moins 240 des 400 membres du quorum.</p>
   <div class="table-wrap"><table>
     <thead><tr><th></th><th>InstantSend</th><th>ChainLock</th></tr></thead>
     <tbody>
@@ -370,7 +370,7 @@
   <p>Dash utilise l’algorithme <dfn>X11</dfn>, une chaîne de onze fonctions de hachage. Aujourd’hui, on le mine avec des appareils <dfn>ASIC</dfn>&nbsp;: des machines spécialisées qui ne savent faire qu’une tâche, mais la font des centaines de fois plus vite et plus efficacement qu’un ordinateur ordinaire. Un ASIC X11 ne peut pas servir pour Bitcoin, et inversement. Miner du Dash avec des processeurs ou des cartes graphiques n’est plus rentable depuis longtemps.</p>
 
   <h3>La récompense du mineur</h3>
-  <p>En décembre 2026, la récompense complète d’un bloc est d’environ 2,05 DASH. Le mineur reçoit environ 0,41 DASH (20&nbsp;%), les masternodes environ 1,23 DASH (60&nbsp;%) et la trésorerie environ 0,41 DASH (20&nbsp;%)&nbsp;; voir la <a href="#fig-reward">fig. 3</a>. Le mineur reçoit en plus 25&nbsp;% des frais des transactions du bloc. La récompense diminue d’environ 7,14&nbsp;% chaque année.</p>
+  <p>En décembre 2026, la récompense complète d’un bloc est d’environ 2,05 DASH. Le mineur reçoit environ 0,41 DASH (20&nbsp;%), les masternodes environ 1,23 DASH (60&nbsp;%) et la trésorerie environ 0,41 DASH (20&nbsp;%), comme le montre la <a href="#fig-reward">fig. 3</a>. Le mineur reçoit en plus 25&nbsp;% des frais des transactions du bloc. La récompense diminue d’environ 7,14&nbsp;% tous les 210&nbsp;240 blocs, soit un peu plus d’un an.</p>
 
   <h3>En solo ou en pool</h3>
   <p>Un seul ASIC représente une fraction infime du hashrate du réseau&nbsp;: trouver un bloc seul serait une question de chance et pourrait prendre des années. C’est pourquoi les mineurs rejoignent des <dfn>pools</dfn>&nbsp;: ils cherchent des blocs ensemble et se partagent la récompense au prorata de leur contribution. La contribution se mesure en <dfn>shares</dfn>&nbsp;: de petites portions de travail que le mineur envoie au pool comme preuve de son effort. Les pools prennent une commission, généralement d’une fraction de pour cent à quelques pour cent.</p>
@@ -405,7 +405,7 @@
   <ol>
     <li>Installez un portefeuille Dash, notez la phrase de récupération et créez une adresse pour les paiements.</li>
     <li>Achetez un ASIC X11 (par exemple un modèle de la classe Bitmain Antminer D9&nbsp;: environ 1,77&nbsp;TH/s pour environ 2850&nbsp;W).</li>
-    <li>Branchez le mineur sur le secteur et reliez-le au routeur par un câble réseau. Assurez-vous que l’installation électrique supporte la charge.</li>
+    <li>Faites d’abord vérifier l’installation par un électricien. Un mineur de cette classe consomme environ 2850&nbsp;W en continu (environ 12&nbsp;A sous 230&nbsp;V), et une vieille installation ou une rallonge peut ne pas le supporter. Branchez-le ensuite sur le secteur et reliez-le au routeur par un câble réseau.</li>
     <li>Trouvez l’adresse IP du mineur sur votre réseau domestique (avec le logiciel gratuit Angry IP Scanner ou dans la liste des appareils du routeur) et ouvrez-la dans un navigateur.</li>
     <li>Changez le mot de passe par défaut, puis saisissez l’adresse du serveur du pool (Stratum URL), le nom du worker et le mot de passe.</li>
     <li>Dans les réglages du pool, indiquez votre adresse Dash et le seuil de paiement.</li>
@@ -517,7 +517,7 @@
     <li>L’ensemble change régulièrement (rotation), afin qu’aucun groupe ne contrôle le réseau longtemps.</li>
     <li>Tous les validateurs ont le même poids de vote (100 dans Tenderdash).</li>
     <li>Un bloc est accepté avec l’accord de plus des deux tiers des voix, et le résultat est une signature à seuil commune unique.</li>
-    <li>Tenderdash continue de fonctionner même si jusqu’à un tiers des validateurs tombent en panne ou agissent de façon malhonnête.</li>
+    <li>Tenderdash continue de fonctionner tant que moins d’un tiers des validateurs tombent en panne ou agissent de façon malhonnête.</li>
   </ul>
 
   <aside class="callout">
@@ -526,7 +526,7 @@
   </aside>
 
   <h3 data-toc="Frais de Platform">Les frais de Platform et pourquoi les evonodes en reçoivent 100&nbsp;%</h3>
-  <p>Pour chaque action sur Platform (créer une Identity, stocker un document, transférer un token), l’utilisateur paie des frais en crédits, les unités de paiement de Platform (1&nbsp;DASH = 100 milliards de crédits&nbsp;; voir partie 6). Ces frais comprennent des frais de traitement et des frais de stockage. Sur Core, les frais de transaction sont partagés&nbsp;: 25&nbsp;% pour le mineur et 75&nbsp;% pour les masternodes. Sur Platform, ce sont les evonodes qui font le travail&nbsp;: ils vérifient les opérations, stockent les données et confirment les blocs. C’est pourquoi la totalité des frais de Platform (100&nbsp;%) leur revient en paiement de ce travail. Le réseau finance le développement avec des parts distinctes de la récompense de bloc de Core.</p>
+  <p>L’utilisateur paie des frais pour chaque action sur Platform, par exemple créer une Identity, stocker un document ou transférer un token. Ces frais se paient en crédits, les unités de paiement de Platform (1&nbsp;DASH = 100 milliards de crédits&nbsp;; voir partie 6). Ils comprennent des frais de traitement et des frais de stockage. Sur Core, 25&nbsp;% des frais de transaction vont au mineur et 75&nbsp;% aux masternodes. Sur Platform, les evonodes vérifient les opérations, stockent les données et confirment les blocs. La totalité des frais de traitement et de stockage (100&nbsp;%) leur revient donc. Une application peut aussi fixer ses propres frais, qui vont à son propriétaire et à ses modérateurs (voir partie 6). Le réseau finance le développement avec des parts distinctes de la récompense de bloc de Core.</p>
   <p>Les paiements se font par <dfn>époque</dfn>&nbsp;: une époque dure 9,125 jours (environ 40 par an). À la fin d’une époque, les frais à verser sont répartis entre les evonodes au prorata du nombre de blocs qu’ils ont proposés. Les frais de stockage permanent des données ne sont pas versés d’un coup, mais progressivement, sur 50 ans. Si un utilisateur supprime ses données plus tôt, une partie des frais lui est remboursée. La récompense arrive sous forme de crédits sur l’Identity du nœud (son ID est égal au <dfn>proTxHash</dfn>, l’identifiant de la transaction d’enregistrement du nœud) et peut ensuite être retirée en DASH.</p>
   <p>En outre, une partie de la récompense de bloc de Core (37,5&nbsp;% de la part des masternodes) va dans le pool de Platform. Les revenus d’un evonode dépendent de l’utilisation de Platform&nbsp;: plus les utilisateurs paient de frais, plus le pool est important.</p>
 </section>
@@ -668,12 +668,12 @@
   </aside>
 
   <h3>DashPay&nbsp;: payer des personnes, pas des adresses</h3>
-  <p><dfn>DashPay</dfn> est un contrat de données sur Platform qui crée des canaux de paiement bidirectionnels entre Identities. Au lieu d’une adresse, vous trouvez une personne par son nom, et le portefeuille dérive lui-même les adresses de paiement. Le contrat comprend trois types de documents&nbsp;: <code>profile</code> (un nom affiché jusqu’à 25 caractères, un message jusqu’à 140 et un avatar), <code>contactRequest</code> (une demande de contact avec une clé chiffrée) et <code>contactInfo</code> (vos notes privées et chiffrées sur un contact).</p>
+  <p><dfn>DashPay</dfn> est un contrat de données sur Platform qui crée des canaux de paiement bidirectionnels entre Identities. Au lieu d’une adresse, vous trouvez une personne par son nom, et le portefeuille dérive lui-même les adresses de paiement. Le contrat comprend trois types de documents&nbsp;: <code>profile</code> (un nom affiché de 25 caractères au plus, un message de 140 au plus et un avatar), <code>contactRequest</code> (une demande de contact avec une clé chiffrée) et <code>contactInfo</code> (vos notes privées et chiffrées sur un contact).</p>
   <ol>
     <li>Bob crée une Identity et un nom.</li>
     <li>Bob trouve Carol par son nom et lui envoie une demande de contact avec une <dfn>clé publique étendue</dfn> chiffrée&nbsp;: une clé à partir de laquelle le portefeuille de Carol peut dériver de nouvelles adresses pour payer Bob.</li>
     <li>Carol accepte en envoyant à Bob sa propre demande avec une clé.</li>
-    <li>Ils sont maintenant contacts et se paient sans échanger d’adresses. Les tiers ne voient pas qui paie qui, mais une demande de contact ordinaire est publique&nbsp;: tout le monde peut voir qui l’a envoyée à qui. Platform 5.1 a introduit des demandes privées qui masquent aussi cela.</li>
+    <li>Ils sont maintenant contacts et se paient sans échanger d’adresses. Le paiement n’affiche aucun nom d’utilisateur. La transaction et son montant restent publics, tout comme une demande de contact ordinaire. Tout le monde peut voir qui a envoyé la demande et à qui. Platform 5.1 a introduit des demandes de contact privées qui masquent cela.</li>
   </ol>
   <div class="specimens">
     <p class="specimens-title">À quoi cela ressemble</p>
@@ -698,7 +698,7 @@
       <tr><th>Priorité de paiement</th><td>Selon oui moins non, tant que le budget le permet</td></tr>
     </tbody>
   </table></div>
-  <p>Un <dfn>superbloc</dfn> est un bloc qui verse le budget aux propositions approuvées environ une fois par mois. Le parcours d’une proposition&nbsp;: discussion avec la communauté, préparation avec la commande Dash Core <code>gobject prepare</code> et paiement de 1 DASH, attente de 6 confirmations, soumission avec <code>gobject submit</code>, vote, puis paiement dans le superbloc. Le même mécanisme sert aux votes sur les noms DPNS contestés&nbsp;: chaque nœud vote avec sa clé de vote et peut modifier son vote au maximum quatre fois.</p>
+  <p>Un <dfn>superbloc</dfn> est un bloc qui verse le budget aux propositions approuvées environ une fois par mois. L’auteur discute d’abord de son idée avec la communauté, puis prépare la proposition avec la commande Dash Core <code>gobject prepare</code> et paie 1 DASH. Après 6 confirmations, il la soumet avec <code>gobject submit</code>. Les masternodes votent, et le superbloc paie les propositions approuvées. Les votes sur les noms DPNS contestés sont séparés. Ils se déroulent sur Platform et n’utilisent pas ces commandes Dash Core. Chaque nœud vote avec sa clé de vote et peut modifier son vote au maximum quatre fois.</p>
 
   <h3 data-toc="Dash Evo Tool">Dash Evo Tool&nbsp;: s’exercer sur le réseau de test</h3>
   <p><dfn>Dash Evo Tool</dfn> est une application de bureau pour travailler avec Platform. Elle prend en charge Mainnet (le réseau principal avec de l’argent réel), Testnet (le réseau de test), Devnet (les réseaux de développeurs) et un réseau local. Elle permet de créer une Identity, de recharger des crédits, d’enregistrer un nom, de voter sur un nom contesté, de travailler avec des tokens, d’utiliser DashPay (profil, contacts, paiements), de parcourir contrats et documents et, pour les propriétaires d’evonodes, de retirer des crédits.</p>
@@ -755,7 +755,7 @@
     <li>Achetez des DASH avec votre monnaie habituelle ou une autre cryptomonnaie.</li>
     <li>Dans votre portefeuille, ouvrez «&nbsp;Recevoir&nbsp;» et copiez l’adresse.</li>
     <li>Sur la plateforme, choisissez «&nbsp;Retirer des DASH&nbsp;», collez l’adresse et vérifiez le réseau (Dash) et le montant. Vous pouvez renvoyer des DASH vers la plateforme de la même façon&nbsp;: elle dispose d’une adresse de dépôt.</li>
-    <li>La première fois, envoyez un petit montant et vérifiez qu’il arrive. Grâce à InstantSend, cela prend quelques secondes.</li>
+    <li>La première fois, envoyez un petit montant et vérifiez qu’il arrive. La plateforme d’échange peut mettre un certain temps à traiter le retrait. Une fois les pièces envoyées, InstantSend verrouille le paiement en quelques secondes.</li>
   </ol>
   <aside class="callout faq">
     <p class="callout-title">pourquoi le cours du DASH monte-t-il et baisse-t-il&nbsp;?</p>
@@ -766,7 +766,7 @@
   <ol>
     <li>Le destinataire montre une adresse ou un QR code.</li>
     <li>Vous choisissez «&nbsp;Envoyer&nbsp;», scannez le code et saisissez le montant.</li>
-    <li>Vérifiez l’adresse (au moins ses premiers et ses derniers caractères), le montant et les frais, puis confirmez. La signature se fait dans le portefeuille.</li>
+    <li>Vérifiez l’adresse entière, le montant et les frais, puis confirmez. Les premiers et les derniers caractères ne suffisent pas, car des escrocs créent des adresses ressemblantes, identiques au début et à la fin. La signature se fait dans le portefeuille.</li>
     <li>Le destinataire voit le paiement presque immédiatement&nbsp;: c’est le verrou InstantSend.</li>
   </ol>
 
@@ -784,7 +784,7 @@
     <thead><tr><th>Quoi</th><th>Pourquoi</th></tr></thead>
     <tbody>
       <tr><th>Ne révélez jamais votre phrase de récupération ni vos clés privées</th><td>Elles donnent un accès total à l’argent</td></tr>
-      <tr><th>Vérifiez l’adresse avant d’envoyer</th><td>Un transfert ne peut pas être annulé</td></tr>
+      <tr><th>Vérifiez l’adresse entière avant d’envoyer</th><td>Un transfert ne peut pas être annulé, et les fausses adresses ressemblantes sont identiques au début et à la fin</td></tr>
       <tr><th>Téléchargez les applications uniquement depuis les pages officielles</th><td>La crypto attire beaucoup de contrefaçons</td></tr>
       <tr><th>Utilisez un portefeuille matériel pour les grosses sommes</th><td>Les clés ne quittent jamais l’appareil</td></tr>
       <tr><th>Ignorez le «&nbsp;support&nbsp;» en message privé</th><td>Le vrai support ne demande jamais de phrase de récupération</td></tr>
@@ -800,7 +800,7 @@
       <tr><td>12 ou 24 mots anglais</td><td>Phrase de récupération</td><td class="no">Jamais</td></tr>
       <tr><td><code>X…</code> ou <code>7…</code>, 34 caractères</td><td>Adresse Dash</td><td class="yes">Oui</td></tr>
       <tr><td><code>y…</code>, 34 caractères</td><td>Adresse du réseau de test</td><td class="yes">Oui</td></tr>
-      <tr><td><code>X…</code>, 52 caractères</td><td>Clé privée (commence aussi par X, mais elle est plus longue qu’une adresse)</td><td class="no">Jamais</td></tr>
+      <tr><td><code>X…</code>, 52 caractères, ou <code>7…</code>, 51 caractères</td><td>Clé privée (commence comme une adresse, mais elle est plus longue). Sur Testnet, elle commence par <code>c</code> ou <code>9</code></td><td class="no">Jamais</td></tr>
       <tr><td><code>02…</code> ou <code>03…</code>, 66 caractères 0–9, a–f</td><td>Clé publique</td><td class="yes">Oui</td></tr>
       <tr><td><code>xpub…</code>, 111 caractères</td><td>Clé publique étendue</td><td>Avec prudence&nbsp;: révèle toutes les adresses</td></tr>
       <tr><td><code>xprv…</code>, 111 caractères</td><td>Clé privée étendue</td><td class="no">Jamais</td></tr>

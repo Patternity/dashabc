@@ -151,7 +151,7 @@
     <div class="specimen">
       <div class="specimen-head"><span class="specimen-name">Clave privada</span><span class="badge never">nunca compartir</span></div>
       <code class="specimen-value"><span class="hl">X</span>GRi<span class="mask">••••••••••••••••••••••••••••••••••••••••••••••••</span></code>
-      <div class="specimen-note">52 caracteres; empieza con X como una dirección, pero es una vez y media más larga. Las billeteras normalmente nunca la muestran.</div>
+      <div class="specimen-note">52 caracteres; empieza con X como una dirección, pero mide una vez y media lo que una dirección. Las billeteras normalmente no la muestran.</div>
     </div>
     <div class="specimen">
       <div class="specimen-head"><span class="specimen-name">Clave pública</span><span class="badge ok">se puede compartir</span></div>
@@ -171,7 +171,7 @@
 
   <aside class="callout faq">
     <p class="callout-title">¿qué pasa si borro la app de la billetera?</p>
-    <p>Si la frase semilla está guardada, no se pierde nada: el dinero y tu <dfn>Identity</dfn> (tu cuenta en Dash Platform, ver parte 6) viven en la blockchain, y la app es solo una herramienta para acceder a ellos. Sin la frase semilla, el acceso se pierde.</p>
+    <p>Si la frase semilla está guardada (junto con la passphrase, si configuraste una), no se pierde nada. El dinero y tu <dfn>Identity</dfn> (tu cuenta en Dash Platform, ver parte 6) están en la blockchain, y la app es solo una herramienta para acceder a ellos. Sin la frase semilla, el acceso se pierde.</p>
   </aside>
 
   <aside class="callout danger">
@@ -182,7 +182,7 @@
   <details class="deep">
     <summary>Derivación: cómo una frase produce muchas claves <small>Para curiosos</small></summary>
     <div class="deep-body">
-      <p>La <dfn>derivación</dfn> consiste en obtener muchas claves distintas a partir de una sola frase semilla. Imagina la frase semilla como la raíz de un árbol, con cada clave en su propia rama. Una <dfn>ruta de derivación</dfn>, parecida a la ruta de un archivo en las carpetas de una computadora, apunta a una clave concreta. La misma frase y la misma ruta siempre producen la misma clave, por eso basta con la frase para recuperar todo.</p>
+      <p>La <dfn>derivación</dfn> consiste en obtener muchas claves distintas a partir de una sola frase semilla. Imagina la frase semilla como la raíz de un árbol, con cada clave en su propia rama. Una <dfn>ruta de derivación</dfn>, parecida a la ruta de un archivo en las carpetas de una computadora, apunta a una clave concreta. La misma frase y la misma ruta siempre producen la misma clave. Por eso, para recuperar todo basta con la frase y, si configuraste una, la passphrase. Las claves privadas que importaste por separado no se recuperan así.</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Ruta de derivación</th><th>Para qué sirve</th></tr></thead>
         <tbody>
@@ -238,7 +238,7 @@
 
   <aside class="callout faq">
     <p class="callout-title">¿y si envío dinero a la dirección equivocada?</p>
-    <p>Una transacción no se puede revertir: en la blockchain no hay un servicio de soporte que pueda devolver el dinero. Revisa la dirección antes de enviar y la primera vez manda un monto pequeño. Una dirección Dash empieza con <code>X</code> o <code>7</code>: si empieza con otra cosa, asegúrate de que sea una dirección de Dash y no de otra criptomoneda.</p>
+    <p>Una transacción no se puede revertir, y en la blockchain no hay un servicio de soporte que pueda devolver el dinero. Revisa la dirección completa antes de enviar y la primera vez manda un monto pequeño. Una dirección Dash empieza con <code>X</code> o <code>7</code>. Si empieza con otra cosa, asegúrate de que sea una dirección de Dash y no de otra criptomoneda.</p>
   </aside>
 </section>
 
@@ -289,7 +289,7 @@
   </aside>
 
   <h3>ChainLocks</h3>
-  <p>Un <dfn>ChainLock</dfn> protege toda la cadena de bloques. Un quórum de masternodes firma el primer bloque que ve a la altura actual, y los nodos dejan de aceptar bloques competidores. Esto hace imposible un <dfn>ataque del 51&nbsp;%</dfn>: un ataque en el que mineros con mucha potencia de cálculo intentan reescribir la historia reciente. Se necesita la firma de al menos 240 de los 400 miembros del quórum.</p>
+  <p>Un <dfn>ChainLock</dfn> protege toda la cadena de bloques. Un quórum de masternodes firma el primer bloque que ve a la altura actual, y los nodos dejan de aceptar bloques competidores. Esto protege contra un <dfn>ataque del 51&nbsp;%</dfn>, en el que mineros con mucha potencia de cálculo intentan reescribir la historia reciente. Se necesita la firma de al menos 240 de los 400 miembros del quórum.</p>
   <div class="table-wrap"><table>
     <thead><tr><th></th><th>InstantSend</th><th>ChainLock</th></tr></thead>
     <tbody>
@@ -370,7 +370,7 @@
   <p>Dash usa el algoritmo <dfn>X11</dfn>, una cadena de once funciones hash. Hoy se mina con dispositivos <dfn>ASIC</dfn>: máquinas especializadas que solo pueden hacer una tarea, pero la hacen cientos de veces más rápido y con más eficiencia que una computadora común. Un ASIC de X11 no sirve para Bitcoin, ni viceversa. Minar Dash con procesadores o tarjetas gráficas dejó de ser rentable hace tiempo.</p>
 
   <h3>La recompensa del minero</h3>
-  <p>En diciembre de 2026 la recompensa completa del bloque es de unos 2,05 DASH. El minero recibe unos 0,41 DASH (20&nbsp;%), los masternodes unos 1,23 DASH (60&nbsp;%) y la tesorería unos 0,41 DASH (20&nbsp;%); ver la <a href="#fig-reward">fig. 3</a>. Además, el minero recibe el 25&nbsp;% de las comisiones de las transacciones del bloque. La recompensa disminuye alrededor de un 7,14&nbsp;% cada año.</p>
+  <p>En diciembre de 2026 la recompensa completa del bloque es de unos 2,05 DASH. El minero recibe unos 0,41 DASH (20&nbsp;%), los masternodes unos 1,23 DASH (60&nbsp;%) y la tesorería unos 0,41 DASH (20&nbsp;%), como muestra la <a href="#fig-reward">fig. 3</a>. Además, el minero recibe el 25&nbsp;% de las comisiones de las transacciones del bloque. La recompensa disminuye alrededor de un 7,14&nbsp;% cada 210&nbsp;240 bloques, algo más de un año.</p>
 
   <h3>En solitario o en pool</h3>
   <p>Un solo ASIC es una fracción mínima del hashrate de la red, así que encontrar un bloque solo sería cuestión de suerte y podría tardar años. Por eso los mineros se unen a <dfn>pools</dfn>: buscan bloques juntos y reparten la recompensa en proporción a su aporte. El aporte se mide en <dfn>shares</dfn>: pequeñas porciones de trabajo que el minero envía al pool como prueba de su esfuerzo. Los pools cobran una comisión, normalmente desde una fracción de un porcentaje hasta unos pocos por ciento.</p>
@@ -405,7 +405,7 @@
   <ol>
     <li>Instala una billetera Dash, anota la frase semilla y crea una dirección para los pagos.</li>
     <li>Compra un ASIC de X11 (por ejemplo, un modelo de la clase Bitmain Antminer D9: unos 1,77&nbsp;TH/s con unos 2850&nbsp;W).</li>
-    <li>Enchufa el minero a la corriente y conéctalo al router con un cable de red. Asegúrate de que la instalación eléctrica soporte la carga.</li>
+    <li>Pide primero a un electricista que revise la instalación. Un minero de esta clase consume unos 2850&nbsp;W sin pausa, más de lo que puede dar un enchufe normal de 120&nbsp;V. Después conéctalo a la corriente y al router con un cable de red.</li>
     <li>Busca la dirección IP del minero en tu red doméstica (con el programa gratuito Angry IP Scanner o en la lista de dispositivos del router) y ábrela en un navegador.</li>
     <li>Cambia la contraseña por defecto y luego introduce la dirección del servidor del pool (Stratum URL), el nombre del worker y la contraseña.</li>
     <li>En la configuración del pool, introduce tu dirección Dash y el umbral de pago.</li>
@@ -517,7 +517,7 @@
     <li>El conjunto cambia con regularidad (rotación), para que ningún grupo controle la red por mucho tiempo.</li>
     <li>Todos los validadores tienen el mismo peso de voto (100 en Tenderdash).</li>
     <li>Un bloque se acepta con el acuerdo de más de dos tercios de los votos, y el resultado es una única firma de umbral común.</li>
-    <li>Tenderdash sigue funcionando aunque hasta un tercio de los validadores falle o actúe de forma deshonesta.</li>
+    <li>Tenderdash sigue funcionando mientras falle o actúe de forma deshonesta menos de un tercio de los validadores.</li>
   </ul>
 
   <aside class="callout">
@@ -526,7 +526,7 @@
   </aside>
 
   <h3 data-toc="Comisiones de Platform">Las comisiones de Platform y por qué los evonodes reciben el 100&nbsp;%</h3>
-  <p>Por cada acción en Platform (crear una Identity, guardar un documento, transferir un token), el usuario paga una comisión en créditos, las unidades de pago de Platform (1&nbsp;DASH = 100 mil millones de créditos; ver parte 6). La comisión consiste en una comisión de procesamiento y una de almacenamiento. En Core, las comisiones de las transacciones se reparten: el 25&nbsp;% va al minero y el 75&nbsp;% a los masternodes. En Platform el trabajo lo hacen los evonodes: verifican operaciones, guardan datos y confirman bloques. Por eso toda la comisión de Platform (el 100&nbsp;%) va a ellos como pago por ese trabajo. La red financia el desarrollo con partes separadas de la recompensa de bloque de Core.</p>
+  <p>El usuario paga una comisión por cada acción en Platform, como crear una Identity, guardar un documento o transferir un token. La comisión se paga en créditos, las unidades de pago de Platform (1&nbsp;DASH = 100 mil millones de créditos; ver parte 6). Consiste en una comisión de procesamiento y una de almacenamiento. En Core, el 25&nbsp;% de las comisiones de las transacciones va al minero y el 75&nbsp;% a los masternodes. En Platform, los evonodes verifican operaciones, guardan datos y confirman bloques, así que toda la comisión de procesamiento y almacenamiento (el 100&nbsp;%) va a ellos. Una aplicación también puede fijar su propia comisión, que va al dueño y a los moderadores de la aplicación (ver parte 6). La red financia el desarrollo con partes separadas de la recompensa de bloque de Core.</p>
   <p>Los pagos se hacen por <dfn>época</dfn>: una época dura 9,125 días (unas 40 al año). Al final de una época, las comisiones que corresponde pagar se reparten entre los evonodes en proporción al número de bloques que propusieron. La comisión por almacenamiento permanente de datos no se paga de una vez, sino gradualmente, a lo largo de 50 años. Si un usuario borra los datos antes, se le devuelve parte de la comisión. La recompensa llega como créditos a la Identity del nodo (su ID es igual al <dfn>proTxHash</dfn>, el identificador de la transacción de registro del nodo) y luego puede retirarse a DASH.</p>
   <p>Además, parte de la recompensa de bloque de Core (el 37,5&nbsp;% de la parte de los masternodes) va al pool de Platform. Los ingresos de un evonode dependen del uso de Platform: cuantas más comisiones pagan los usuarios, más grande es el pool.</p>
 </section>
@@ -673,7 +673,7 @@
     <li>Bob crea una Identity y un nombre.</li>
     <li>Bob encuentra a Carol por su nombre y le envía una solicitud de contacto con una <dfn>clave pública extendida</dfn> cifrada: una clave a partir de la cual la billetera de Carol puede obtener nuevas direcciones para pagarle a Bob.</li>
     <li>Carol acepta enviándole a Bob su propia solicitud con una clave.</li>
-    <li>Ahora son contactos y se pagan sin intercambiar direcciones. Los demás no pueden ver quién le paga a quién, pero una solicitud de contacto normal es pública: cualquiera puede ver quién la envió a quién. Platform 5.1 introdujo solicitudes privadas que también ocultan esto.</li>
+    <li>Ahora son contactos y se pagan sin intercambiar direcciones. El pago no muestra ningún nombre de usuario. La transacción y su monto siguen siendo públicos, igual que una solicitud de contacto normal. Cualquiera puede ver quién envió la solicitud y a quién. Platform 5.1 introdujo solicitudes de contacto privadas que ocultan esto.</li>
   </ol>
   <div class="specimens">
     <p class="specimens-title">Cómo se ve</p>
@@ -698,7 +698,7 @@
       <tr><th>Prioridad de pago</th><td>Por sí menos no, mientras alcance el presupuesto</td></tr>
     </tbody>
   </table></div>
-  <p>Un <dfn>superbloque</dfn> es un bloque que paga el presupuesto a las propuestas aprobadas aproximadamente una vez al mes. El camino de una propuesta: discusión con la comunidad, preparación con el comando de Dash Core <code>gobject prepare</code> y pago de 1 DASH, espera de 6 confirmaciones, presentación con <code>gobject submit</code>, votación y pago en el superbloque. El mismo mecanismo se usa para las votaciones sobre nombres DPNS disputados: cada nodo vota con su clave de votación y puede cambiar su voto como máximo cuatro veces.</p>
+  <p>Un <dfn>superbloque</dfn> es un bloque que paga el presupuesto a las propuestas aprobadas aproximadamente una vez al mes. El autor primero comenta la idea con la comunidad, después prepara la propuesta con el comando de Dash Core <code>gobject prepare</code> y paga 1 DASH. Tras 6 confirmaciones la presenta con <code>gobject submit</code>. Los masternodes votan, y el superbloque paga las propuestas aprobadas. Las votaciones sobre nombres DPNS disputados son independientes. Se hacen en Platform y no usan estos comandos de Dash Core. Cada nodo vota con su clave de votación y puede cambiar su voto como máximo cuatro veces.</p>
 
   <h3 data-toc="Dash Evo Tool">Dash Evo Tool: práctica en la red de pruebas</h3>
   <p><dfn>Dash Evo Tool</dfn> es una aplicación de escritorio para trabajar con Platform. Admite Mainnet (la red principal con dinero real), Testnet (la red de pruebas), Devnet (redes de desarrolladores) y una red local. Con ella puedes crear una Identity, recargar créditos, registrar un nombre, votar un nombre disputado, trabajar con tokens, usar DashPay (perfil, contactos, pagos), explorar contratos y documentos y, si tienes un evonode, retirar créditos.</p>
@@ -755,7 +755,7 @@
     <li>Compra DASH con tu moneda habitual o con otra criptomoneda.</li>
     <li>En tu billetera, abre “Recibir” y copia la dirección.</li>
     <li>En el exchange, elige “Retirar DASH”, pega la dirección y revisa la red (Dash) y el monto. Puedes enviar DASH de vuelta al exchange de la misma manera: tiene una dirección de depósito.</li>
-    <li>La primera vez, envía un monto pequeño y comprueba que llegue. Gracias a InstantSend, tarda segundos.</li>
+    <li>La primera vez, envía un monto pequeño y comprueba que llegue. El exchange puede tardar un rato en procesar el retiro. Cuando envía las monedas, InstantSend asegura el pago en segundos.</li>
   </ol>
   <aside class="callout faq">
     <p class="callout-title">¿por qué el precio de DASH sube y baja?</p>
@@ -766,7 +766,7 @@
   <ol>
     <li>El destinatario muestra una dirección o un código QR.</li>
     <li>Eliges “Enviar”, escaneas el código e introduces el monto.</li>
-    <li>Revisa la dirección (al menos sus primeros y últimos caracteres), el monto y la comisión, y confirma. La firma se hace dentro de la billetera.</li>
+    <li>Revisa la dirección completa, el monto y la comisión, y confirma. Los primeros y últimos caracteres no bastan, porque los estafadores crean direcciones parecidas que coinciden al principio y al final. La firma se hace dentro de la billetera.</li>
     <li>El destinatario ve el pago casi de inmediato: es el bloqueo InstantSend.</li>
   </ol>
 
@@ -784,7 +784,7 @@
     <thead><tr><th>Qué</th><th>Por qué</th></tr></thead>
     <tbody>
       <tr><th>Nunca reveles tu frase semilla ni tus claves privadas</th><td>Dan acceso total al dinero</td></tr>
-      <tr><th>Revisa la dirección antes de enviar</th><td>Una transferencia no se puede revertir</td></tr>
+      <tr><th>Revisa la dirección completa antes de enviar</th><td>Una transferencia no se puede revertir, y las direcciones falsas parecidas coinciden al principio y al final</td></tr>
       <tr><th>Descarga apps solo desde páginas oficiales</th><td>Las cripto atraen muchas falsificaciones</td></tr>
       <tr><th>Usa una billetera de hardware para montos grandes</th><td>Las claves nunca salen del dispositivo</td></tr>
       <tr><th>Ignora al “soporte” en mensajes privados</th><td>El soporte real nunca pide una frase semilla</td></tr>
@@ -800,7 +800,7 @@
       <tr><td>12 o 24 palabras en inglés</td><td>Frase semilla</td><td class="no">Nunca</td></tr>
       <tr><td><code>X…</code> o <code>7…</code>, 34 caracteres</td><td>Dirección Dash</td><td class="yes">Sí</td></tr>
       <tr><td><code>y…</code>, 34 caracteres</td><td>Dirección de la red de pruebas</td><td class="yes">Sí</td></tr>
-      <tr><td><code>X…</code>, 52 caracteres</td><td>Clave privada (también empieza con X, pero es más larga que una dirección)</td><td class="no">Nunca</td></tr>
+      <tr><td><code>X…</code>, 52 caracteres, o <code>7…</code>, 51 caracteres</td><td>Clave privada (empieza como una dirección, pero es más larga). En Testnet empieza con <code>c</code> o <code>9</code></td><td class="no">Nunca</td></tr>
       <tr><td><code>02…</code> o <code>03…</code>, 66 caracteres 0–9, a–f</td><td>Clave pública</td><td class="yes">Sí</td></tr>
       <tr><td><code>xpub…</code>, 111 caracteres</td><td>Clave pública extendida</td><td>Con cuidado: revela todas las direcciones</td></tr>
       <tr><td><code>xprv…</code>, 111 caracteres</td><td>Clave privada extendida</td><td class="no">Nunca</td></tr>

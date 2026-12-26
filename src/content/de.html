@@ -171,7 +171,7 @@
 
   <aside class="callout faq">
     <p class="callout-title">Was passiert, wenn ich die Wallet-App lösche?</p>
-    <p>Wenn die Seed-Phrase gesichert ist, geht nichts verloren: Das Geld und Ihre <dfn>Identity</dfn> (Ihr Konto auf Dash Platform, siehe Teil 6) liegen in der Blockchain, und die App ist nur ein Werkzeug für den Zugriff. Ohne die Seed-Phrase ist der Zugriff verloren.</p>
+    <p>Wenn die Seed-Phrase gesichert ist (zusammen mit der Passphrase, falls Sie eine festgelegt haben), geht nichts verloren. Das Geld und Ihre <dfn>Identity</dfn> (Ihr Konto auf Dash Platform, siehe Teil 6) liegen in der Blockchain, und die App ist nur ein Werkzeug für den Zugriff. Ohne die Seed-Phrase ist der Zugriff verloren.</p>
   </aside>
 
   <aside class="callout danger">
@@ -182,7 +182,7 @@
   <details class="deep">
     <summary>Ableitung: Wie aus einer Phrase viele Schlüssel werden <small>Für Neugierige</small></summary>
     <div class="deep-body">
-      <p><dfn>Ableitung</dfn> (Derivation) bedeutet, aus einer Seed-Phrase viele verschiedene Schlüssel zu erzeugen. Stellen Sie sich die Seed-Phrase als Wurzel eines Baums vor, jeder Schlüssel sitzt auf einem eigenen Zweig. Ein <dfn>Ableitungspfad</dfn>, ähnlich einem Dateipfad in Computerordnern, zeigt auf einen bestimmten Schlüssel. Dieselbe Phrase und derselbe Pfad ergeben immer denselben Schlüssel, daher genügt die Phrase allein zur Wiederherstellung.</p>
+      <p><dfn>Ableitung</dfn> (Derivation) bedeutet, aus einer Seed-Phrase viele verschiedene Schlüssel zu erzeugen. Stellen Sie sich die Seed-Phrase als Wurzel eines Baums vor, jeder Schlüssel sitzt auf einem eigenen Zweig. Ein <dfn>Ableitungspfad</dfn>, ähnlich einem Dateipfad in Computerordnern, zeigt auf einen bestimmten Schlüssel. Dieselbe Phrase und derselbe Pfad ergeben immer denselben Schlüssel. Zur Wiederherstellung genügen daher die Phrase und, falls festgelegt, die Passphrase. Private Schlüssel, die Sie separat importiert haben, gehören nicht dazu.</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Ableitungspfad</th><th>Zweck</th></tr></thead>
         <tbody>
@@ -238,7 +238,7 @@
 
   <aside class="callout faq">
     <p class="callout-title">Was, wenn ich Geld an die falsche Adresse schicke?</p>
-    <p>Eine Transaktion lässt sich nicht rückgängig machen: In der Blockchain gibt es keinen Kundendienst, der das Geld zurückholen könnte. Prüfen Sie die Adresse vor dem Senden und schicken Sie beim ersten Mal einen kleinen Betrag. Eine Dash-Adresse beginnt mit <code>X</code> oder <code>7</code>: Beginnt sie anders, vergewissern Sie sich, dass es eine Dash-Adresse ist und keine einer anderen Kryptowährung.</p>
+    <p>Eine Transaktion lässt sich nicht rückgängig machen, und in der Blockchain gibt es keinen Kundendienst, der das Geld zurückholen könnte. Prüfen Sie vor dem Senden die ganze Adresse und schicken Sie beim ersten Mal einen kleinen Betrag. Eine Dash-Adresse beginnt mit <code>X</code> oder <code>7</code>. Beginnt sie anders, vergewissern Sie sich, dass es eine Dash-Adresse ist und keine einer anderen Kryptowährung.</p>
   </aside>
 </section>
 
@@ -289,7 +289,7 @@
   </aside>
 
   <h3>ChainLocks</h3>
-  <p>Ein <dfn>ChainLock</dfn> schützt die gesamte Blockkette. Ein Quorum aus Masternodes signiert den ersten Block, den es auf der aktuellen Höhe sieht, und die Nodes akzeptieren keine konkurrierenden Blöcke mehr. Das macht einen <dfn>51-%-Angriff</dfn> unmöglich: einen Angriff, bei dem Miner mit viel Rechenleistung versuchen, die jüngste Historie umzuschreiben. Nötig ist die Signatur von mindestens 240 der 400 Mitglieder des Quorums.</p>
+  <p>Ein <dfn>ChainLock</dfn> schützt die gesamte Blockkette. Ein Quorum aus Masternodes signiert den ersten Block, den es auf der aktuellen Höhe sieht, und die Nodes akzeptieren keine konkurrierenden Blöcke mehr. Das schützt vor einem <dfn>51-%-Angriff</dfn>, bei dem Miner mit viel Rechenleistung versuchen, die jüngste Historie umzuschreiben. Nötig ist die Signatur von mindestens 240 der 400 Mitglieder des Quorums.</p>
   <div class="table-wrap"><table>
     <thead><tr><th></th><th>InstantSend</th><th>ChainLock</th></tr></thead>
     <tbody>
@@ -370,7 +370,7 @@
   <p>Dash verwendet den Algorithmus <dfn>X11</dfn>, eine Kette aus elf Hashfunktionen. Heute wird mit <dfn>ASIC</dfn>-Geräten gemint: Spezialmaschinen, die nur eine Aufgabe erledigen können, diese aber hundertfach schneller und effizienter als ein gewöhnlicher Computer. Ein X11-ASIC lässt sich nicht für Bitcoin verwenden und umgekehrt. Dash mit Prozessoren oder Grafikkarten zu minen lohnt sich schon lange nicht mehr.</p>
 
   <h3>Die Belohnung des Miners</h3>
-  <p>Im Dezember 2026 beträgt die volle Blockbelohnung etwa 2,05 DASH. Der Miner erhält etwa 0,41 DASH (20&nbsp;%), die Masternodes etwa 1,23 DASH (60&nbsp;%) und die Treasury etwa 0,41 DASH (20&nbsp;%); siehe <a href="#fig-reward">Abb. 3</a>. Zusätzlich erhält der Miner 25&nbsp;% der Transaktionsgebühren im Block. Die Belohnung sinkt jedes Jahr um etwa 7,14&nbsp;%.</p>
+  <p>Im Dezember 2026 beträgt die volle Blockbelohnung etwa 2,05 DASH. Der Miner erhält etwa 0,41 DASH (20&nbsp;%), die Masternodes etwa 1,23 DASH (60&nbsp;%) und die Treasury etwa 0,41 DASH (20&nbsp;%), wie <a href="#fig-reward">Abb. 3</a> zeigt. Zusätzlich erhält der Miner 25&nbsp;% der Transaktionsgebühren im Block. Die Belohnung sinkt alle 210.240 Blöcke um etwa 7,14&nbsp;%, also etwas seltener als einmal im Jahr.</p>
 
   <h3>Allein oder im Pool</h3>
   <p>Ein einzelner ASIC ist ein winziger Bruchteil der Netzwerk-Hashrate, daher wäre es Glückssache, allein einen Block zu finden, und könnte Jahre dauern. Deshalb schließen sich Miner zu <dfn>Pools</dfn> zusammen: Sie suchen gemeinsam nach Blöcken und teilen die Belohnung nach ihrem Beitrag. Der Beitrag wird in <dfn>Shares</dfn> gemessen: kleinen Arbeitspaketen, die ein Miner als Nachweis seines Einsatzes an den Pool schickt. Pools verlangen eine Gebühr, meist zwischen einem Bruchteil eines Prozents und wenigen Prozent.</p>
@@ -405,7 +405,7 @@
   <ol>
     <li>Installieren Sie eine Dash-Wallet, notieren Sie die Seed-Phrase und erstellen Sie eine Auszahlungsadresse.</li>
     <li>Kaufen Sie einen X11-ASIC (zum Beispiel ein Modell der Klasse Bitmain Antminer D9: etwa 1,77&nbsp;TH/s bei rund 2850&nbsp;W).</li>
-    <li>Schließen Sie den Miner an den Strom und per Netzwerkkabel an den Router an. Achten Sie darauf, dass die Elektrik die Last verträgt.</li>
+    <li>Lassen Sie zuerst einen Elektriker den Stromkreis prüfen. Ein Miner dieser Klasse zieht dauerhaft rund 2850&nbsp;W (etwa 12&nbsp;A bei 230&nbsp;V), und alte Leitungen oder ein Verlängerungskabel halten das möglicherweise nicht aus. Schließen Sie ihn dann an den Strom und per Netzwerkkabel an den Router an.</li>
     <li>Finden Sie die IP-Adresse des Miners in Ihrem Heimnetz (mit dem kostenlosen Angry IP Scanner oder in der Geräteliste des Routers) und öffnen Sie sie im Browser.</li>
     <li>Ändern Sie das Standardpasswort und tragen Sie dann die Serveradresse des Pools (Stratum URL), den Worker-Namen und das Passwort ein.</li>
     <li>Geben Sie in den Pool-Einstellungen Ihre Dash-Adresse und die Auszahlungsschwelle an.</li>
@@ -423,7 +423,7 @@
   </div>
 
   <h3>Was ein Masternode ist</h3>
-  <p>Ein <dfn>Masternode</dfn> ist ein leistungsstarker Server mit fester Internetadresse (einer öffentlichen IP-Adresse), auf dem eine vollständige Kopie der Dash-Blockchain und zusätzliche Software laufen. Um einen Masternode zu betreiben, muss der Betreiber ein Collateral von 1000 DASH hinterlegen. Seit dem Upgrade Dash Core 24, das im Hauptnetz bereits aktiv ist, können 2 bis 8 Beteiligte das Collateral eines normalen Masternodes gemeinsam aufbringen. Für Evonodes ist das noch nicht möglich. Das Collateral wird an niemanden geschickt: Die Coins bleiben auf der Adresse des Betreibers. Sie können jederzeit ausgegeben werden, aber dann verliert der Node seinen Status und erhält keine Belohnungen mehr.</p>
+  <p>Ein <dfn>Masternode</dfn> ist ein leistungsstarker Server mit fester Internetadresse (einer öffentlichen IP-Adresse), auf dem eine vollständige Kopie der Dash-Blockchain und zusätzliche Software laufen. Um einen Masternode zu betreiben, muss der Eigentümer ein Collateral von 1000 DASH hinterlegen. Seit dem Upgrade Dash Core 24, das im Hauptnetz bereits aktiv ist, können 2 bis 8 Beteiligte das Collateral eines normalen Masternodes gemeinsam aufbringen. Für Evonodes ist das noch nicht möglich. Das Collateral wird an niemanden geschickt: Die Coins bleiben auf der Adresse des Eigentümers. Sie können jederzeit ausgegeben werden, aber dann verliert der Node seinen Status und erhält keine Belohnungen mehr.</p>
   <p>Masternodes stellen InstantSend, ChainLocks und CoinJoin bereit und stimmen über Treasury-Proposals ab. Im Gegenzug zahlt ihnen das Netzwerk einen Teil jeder Blockbelohnung. Dieses Prinzip heißt <dfn>Proof of Service (PoSe)</dfn>, Dienstnachweis.</p>
 
   <h3>Quoren (LLMQ)</h3>
@@ -517,7 +517,7 @@
     <li>Das Set wechselt regelmäßig (Rotation), damit keine Gruppe das Netzwerk lange kontrolliert.</li>
     <li>Alle Validatoren haben dasselbe Stimmgewicht (100 in Tenderdash).</li>
     <li>Ein Block wird mit Zustimmung von mehr als zwei Dritteln der Stimmen angenommen, und das Ergebnis ist eine einzige gemeinsame Schwellenwertsignatur.</li>
-    <li>Tenderdash funktioniert weiter, selbst wenn bis zu ein Drittel der Validatoren ausfällt oder unehrlich handelt.</li>
+    <li>Tenderdash funktioniert weiter, solange weniger als ein Drittel der Validatoren ausfällt oder unehrlich handelt.</li>
   </ul>
 
   <aside class="callout">
@@ -526,7 +526,7 @@
   </aside>
 
   <h3 data-toc="Platform-Gebühren">Platform-Gebühren und warum Evonodes 100&nbsp;% erhalten</h3>
-  <p>Für jede Aktion auf Platform (eine Identity erstellen, ein Dokument speichern, einen Token übertragen) zahlt der Nutzer eine Gebühr in Credits, den Zahlungseinheiten von Platform (1&nbsp;DASH = 100 Milliarden Credits; siehe Teil 6). Die Gebühr besteht aus einer Verarbeitungs- und einer Speichergebühr. Auf Core werden Transaktionsgebühren aufgeteilt: 25&nbsp;% gehen an den Miner und 75&nbsp;% an die Masternodes. Auf Platform erledigen die Evonodes die Arbeit: Sie prüfen Operationen, speichern Daten und bestätigen Blöcke. Daher geht die gesamte Platform-Gebühr (100&nbsp;%) als Bezahlung für diese Arbeit an sie. Die Entwicklung finanziert das Netzwerk aus separaten Anteilen der Core-Blockbelohnung.</p>
+  <p>Der Nutzer zahlt für jede Aktion auf Platform eine Gebühr, etwa wenn er eine Identity erstellt, ein Dokument speichert oder einen Token überträgt. Die Gebühr wird in Credits bezahlt, den Zahlungseinheiten von Platform (1&nbsp;DASH = 100 Milliarden Credits; siehe Teil 6). Sie besteht aus einer Verarbeitungs- und einer Speichergebühr. Auf Core gehen 25&nbsp;% der Transaktionsgebühren an den Miner und 75&nbsp;% an die Masternodes. Auf Platform prüfen die Evonodes Operationen, speichern Daten und bestätigen Blöcke. Daher geht die gesamte Verarbeitungs- und Speichergebühr (100&nbsp;%) an sie. Eine App kann zusätzlich eine eigene Gebühr festlegen, die an den Eigentümer und die Moderatoren der App geht (siehe Teil 6). Die Entwicklung finanziert das Netzwerk aus separaten Anteilen der Core-Blockbelohnung.</p>
   <p>Ausgezahlt wird pro <dfn>Epoche</dfn>: Eine Epoche dauert 9,125 Tage (etwa 40 pro Jahr). Am Ende einer Epoche werden die fälligen Gebühren unter den Evonodes im Verhältnis zur Zahl der von ihnen vorgeschlagenen Blöcke verteilt. Die Gebühr für dauerhafte Datenspeicherung wird nicht auf einmal ausgezahlt, sondern schrittweise über 50 Jahre. Löscht ein Nutzer Daten früher, wird ein Teil der Gebühr erstattet. Die Belohnung kommt als Credits auf der Identity des Nodes an (ihre ID entspricht dem <dfn>proTxHash</dfn>, der Kennung der Registrierungstransaktion des Nodes) und kann dann in DASH ausgezahlt werden.</p>
   <p>Zusätzlich fließt ein Teil der Core-Blockbelohnung (37,5&nbsp;% des Masternode-Anteils) in den Platform-Pool. Das Einkommen eines Evonodes hängt von der Nutzung von Platform ab: Je mehr Gebühren die Nutzer zahlen, desto größer der Pool.</p>
 </section>
@@ -673,7 +673,7 @@
     <li>Bob erstellt eine Identity und einen Namen.</li>
     <li>Bob findet Carol über ihren Namen und sendet eine Kontaktanfrage mit einem verschlüsselten <dfn>erweiterten öffentlichen Schlüssel</dfn>: einem Schlüssel, aus dem Carols Wallet neue Adressen für Zahlungen an Bob ableiten kann.</li>
     <li>Carol nimmt an, indem sie Bob ihre eigene Anfrage mit einem Schlüssel schickt.</li>
-    <li>Jetzt sind beide Kontakte und zahlen einander, ohne Adressen auszutauschen. Außenstehende sehen nicht, wer wen bezahlt, aber eine normale Kontaktanfrage ist öffentlich: Jeder sieht, wer sie an wen geschickt hat. Platform 5.1 hat private Anfragen eingeführt, die auch das verbergen.</li>
+    <li>Jetzt sind beide Kontakte und zahlen einander, ohne Adressen auszutauschen. Die Zahlung zeigt keinen der beiden Benutzernamen. Die Transaktion und ihr Betrag bleiben öffentlich, ebenso eine normale Kontaktanfrage. Jeder kann sehen, wer die Anfrage an wen geschickt hat. Platform 5.1 hat private Kontaktanfragen eingeführt, die das verbergen.</li>
   </ol>
   <div class="specimens">
     <p class="specimens-title">So sieht es aus</p>
@@ -698,7 +698,7 @@
       <tr><th>Auszahlungsreihenfolge</th><td>Nach Ja minus Nein, solange das Budget reicht</td></tr>
     </tbody>
   </table></div>
-  <p>Ein <dfn>Superblock</dfn> ist ein Block, der etwa einmal im Monat das Budget an genehmigte Proposals auszahlt. Der Weg eines Proposals: Diskussion mit der Community, Vorbereitung mit dem Dash-Core-Befehl <code>gobject prepare</code> und Zahlung von 1 DASH, Warten auf 6 Bestätigungen, Einreichen mit <code>gobject submit</code>, Abstimmung und Auszahlung im Superblock. Derselbe Mechanismus wird für Abstimmungen über umstrittene DPNS-Namen genutzt: Jeder Node stimmt mit seinem Abstimmungsschlüssel ab und kann seine Stimme höchstens viermal ändern.</p>
+  <p>Ein <dfn>Superblock</dfn> ist ein Block, der etwa einmal im Monat das Budget an genehmigte Proposals auszahlt. Wer ein Proposal einreichen will, bespricht die Idee zuerst mit der Community, bereitet das Proposal dann mit dem Dash-Core-Befehl <code>gobject prepare</code> vor und zahlt 1 DASH. Nach 6 Bestätigungen wird es mit <code>gobject submit</code> eingereicht. Die Masternodes stimmen ab, und der Superblock bezahlt die genehmigten Proposals. Abstimmungen über umstrittene DPNS-Namen sind davon getrennt. Sie laufen auf Platform und nutzen diese Dash-Core-Befehle nicht. Jeder Node stimmt mit seinem Abstimmungsschlüssel ab und kann seine Stimme höchstens viermal ändern.</p>
 
   <h3 data-toc="Dash Evo Tool">Dash Evo Tool: Üben im Testnetz</h3>
   <p><dfn>Dash Evo Tool</dfn> ist eine Desktop-Anwendung für die Arbeit mit Platform. Sie unterstützt Mainnet (das Hauptnetz mit echtem Geld), Testnet (das Testnetz), Devnet (Entwicklernetze) und ein lokales Netz. Damit können Sie eine Identity erstellen, Credits aufladen, einen Namen registrieren, über einen umstrittenen Namen abstimmen, mit Token arbeiten, DashPay nutzen (Profil, Kontakte, Zahlungen), Verträge und Dokumente ansehen und als Evonode-Betreiber Credits auszahlen.</p>
@@ -755,7 +755,7 @@
     <li>Kaufen Sie DASH mit Ihrer üblichen Währung oder einer anderen Kryptowährung.</li>
     <li>Öffnen Sie in Ihrer Wallet „Empfangen“ und kopieren Sie die Adresse.</li>
     <li>Wählen Sie an der Börse „DASH auszahlen“, fügen Sie die Adresse ein und prüfen Sie das Netzwerk (Dash) und den Betrag. Genauso können Sie DASH zurück an die Börse senden: Sie hat eine Einzahlungsadresse.</li>
-    <li>Senden Sie beim ersten Mal einen kleinen Betrag und prüfen Sie, dass er ankommt. Dank InstantSend dauert das Sekunden.</li>
+    <li>Senden Sie beim ersten Mal einen kleinen Betrag und stellen Sie sicher, dass er ankommt. Die Börse braucht für die Auszahlung unter Umständen etwas Zeit. Sobald sie die Coins sendet, sichert InstantSend die Zahlung in Sekunden.</li>
   </ol>
   <aside class="callout faq">
     <p class="callout-title">Warum steigt und fällt der Kurs von DASH?</p>
@@ -766,7 +766,7 @@
   <ol>
     <li>Der Empfänger zeigt eine Adresse oder einen QR-Code.</li>
     <li>Sie wählen „Senden“, scannen den Code und geben den Betrag ein.</li>
-    <li>Prüfen Sie die Adresse (mindestens die ersten und letzten Zeichen), den Betrag und die Gebühr und bestätigen Sie. Signiert wird innerhalb der Wallet.</li>
+    <li>Prüfen Sie die ganze Adresse, den Betrag und die Gebühr und bestätigen Sie. Die ersten und letzten Zeichen reichen nicht, denn Betrüger erzeugen ähnliche Adressen, die am Anfang und am Ende übereinstimmen. Signiert wird innerhalb der Wallet.</li>
     <li>Der Empfänger sieht die Zahlung fast sofort: Das ist die InstantSend-Sperre.</li>
   </ol>
 
@@ -784,7 +784,7 @@
     <thead><tr><th>Was</th><th>Warum</th></tr></thead>
     <tbody>
       <tr><th>Geben Sie Seed-Phrase und private Schlüssel nie preis</th><td>Sie geben vollen Zugriff auf das Geld</td></tr>
-      <tr><th>Prüfen Sie die Adresse vor dem Senden</th><td>Eine Überweisung lässt sich nicht rückgängig machen</td></tr>
+      <tr><th>Prüfen Sie vor dem Senden die ganze Adresse</th><td>Eine Überweisung lässt sich nicht rückgängig machen, und ähnliche falsche Adressen stimmen am Anfang und am Ende überein</td></tr>
       <tr><th>Laden Sie Apps nur von offiziellen Seiten</th><td>Krypto zieht viele Fälschungen an</td></tr>
       <tr><th>Nutzen Sie für große Beträge eine Hardware-Wallet</th><td>Die Schlüssel verlassen das Gerät nie</td></tr>
       <tr><th>Ignorieren Sie „Support“ in Direktnachrichten</th><td>Echter Support fragt nie nach einer Seed-Phrase</td></tr>
@@ -800,7 +800,7 @@
       <tr><td>12 oder 24 englische Wörter</td><td>Seed-Phrase</td><td class="no">Niemals</td></tr>
       <tr><td><code>X…</code> oder <code>7…</code>, 34 Zeichen</td><td>Dash-Adresse</td><td class="yes">Ja</td></tr>
       <tr><td><code>y…</code>, 34 Zeichen</td><td>Testnetz-Adresse</td><td class="yes">Ja</td></tr>
-      <tr><td><code>X…</code>, 52 Zeichen</td><td>Privater Schlüssel (beginnt auch mit X, ist aber länger als eine Adresse)</td><td class="no">Niemals</td></tr>
+      <tr><td><code>X…</code>, 52 Zeichen, oder <code>7…</code>, 51 Zeichen</td><td>Privater Schlüssel (beginnt wie eine Adresse, ist aber länger). Im Testnet beginnt er mit <code>c</code> oder <code>9</code></td><td class="no">Niemals</td></tr>
       <tr><td><code>02…</code> oder <code>03…</code>, 66 Zeichen 0–9, a–f</td><td>Öffentlicher Schlüssel</td><td class="yes">Ja</td></tr>
       <tr><td><code>xpub…</code>, 111 Zeichen</td><td>Erweiterter öffentlicher Schlüssel</td><td>Mit Vorsicht: verrät alle Adressen</td></tr>
       <tr><td><code>xprv…</code>, 111 Zeichen</td><td>Erweiterter privater Schlüssel</td><td class="no">Niemals</td></tr>
@@ -841,7 +841,7 @@
     <dl class="glossary-entry"><dt>DAPI</dt><dd>Dezentrale API für den Zugriff auf Core und Platform.</dd></dl>
     <dl class="glossary-entry"><dt>dApp</dt><dd>Eine dezentrale Anwendung, die ihre Daten im Netzwerk speichert.</dd></dl>
     <dl class="glossary-entry"><dt>Dashmate</dt><dd>Ein Docker-basiertes Werkzeug, das Dash Core und die Platform-Dienste auf einem Evonode-Server installiert und einrichtet.</dd></dl>
-    <dl class="glossary-entry"><dt>DashPay</dt><dd>Ein Vertrag und eine Wallet-Funktion, um Menschen per Name zu bezahlen, ohne Adressen auszutauschen.</dd></dl>
+    <dl class="glossary-entry"><dt>DashPay</dt><dd>Ein Vertrag und eine Wallet-Funktion, um Menschen über ihren Namen zu bezahlen, ohne Adressen auszutauschen.</dd></dl>
     <dl class="glossary-entry"><dt>Data contract<span>Datenvertrag</span></dt><dd>Das Datenschema einer Anwendung auf Platform.</dd></dl>
     <dl class="glossary-entry"><dt>Derivation path<span>Ableitungspfad</span></dt><dd>Die Position eines Schlüssels im Baum der aus einer Seed-Phrase abgeleiteten Schlüssel.</dd></dl>
     <dl class="glossary-entry"><dt>DKG</dt><dd>Verteilte Schlüsselerzeugung: der Vorgang, bei dem der gemeinsame Schlüssel eines Quorums entsteht.</dd></dl>
