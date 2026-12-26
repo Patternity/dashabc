@@ -97,7 +97,12 @@ python3 -m http.server 8000 --directory dist   # open http://127.0.0.1:8000/
 The build copies MicroMascot from `node_modules` into
 `dist/assets/vendor/micromascot-<version>/`, because the site has no bundler, and
 adds content hashes to the stylesheet and script URLs so browsers never pair
-new pages with cached old styles. It also writes `sitemap.xml` and `robots.txt`. Serve `dist/` over HTTP: browsers do not run
+new pages with cached old styles. It also writes `sitemap.xml` and `robots.txt`.
+
+Every page carries a Content Security Policy. Browsers block a script, image or API from a new
+outside address until `contentPolicy` in `scripts/build.mjs` allows it.
+
+Serve `dist/` over HTTP: browsers do not run
 the micro-Dash module from `file://` pages.
 
 ## Micro-Dashes and the cover grid

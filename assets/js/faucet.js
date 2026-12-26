@@ -62,8 +62,9 @@ function renderStatus() {
   const address = s.contributionAddress || "";
   $("[data-faucet-contribution]").textContent = address;
   $("[data-faucet-qr]").innerHTML = address ? renderSVG(`dash:${address}`, { border: 1 }) : "";
+  // Inserted as markup, so the value from the API must be a number
   $("[data-faucet-matching]").innerHTML = fill(strings.matching_text_html, {
-    multiplier: String(s.matching.multiplier),
+    multiplier: String(Number(s.matching.multiplier)),
     remaining: dash(s.matching.remaining).replace(" tDASH", ""),
   });
 

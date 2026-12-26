@@ -161,6 +161,27 @@ if (faucetConfig.api_url && !localPreview && !/^https:\/\/[\w.-]+(\/[\w./-]*)?$/
 const faucetEnabled = Boolean(faucetConfig.api_url && faucetConfig.turnstile_site_key);
 if (!reference.strings.faucet) throw new Error(`src/i18n/${reference.code}.json: faucet strings are required`);
 
+// Content Security Policy, in a meta tag because GitHub Pages cannot send the header. The guide
+// loads code only from the site itself and GoatCounter, the faucet page only from the site itself
+// and Turnstile. Inline styles are allowed because the language block and the figures use them.
+function contentPolicy(isFaucetPage) {
+  const counter = !isFaucetPage && goatcounter && new URL(goatcounter).origin;
+  const turnstile = isFaucetPage && faucetEnabled && "https://challenges.cloudflare.com";
+  const faucetApi = isFaucetPage && faucetEnabled && new URL(faucetConfig.api_url).origin;
+  const directives = {
+    "default-src": ["'self'"],
+    "script-src": ["'self'", counter && "https://gc.zgo.at", turnstile],
+    "style-src": ["'self'", "'unsafe-inline'"],
+    "img-src": ["'self'", counter],
+    "connect-src": ["'self'", counter, faucetApi],
+    "frame-src": [turnstile || "'none'"],
+    "object-src": ["'none'"],
+    "base-uri": ["'none'"],
+    "form-action": ["'self'"],
+  };
+  return Object.entries(directives).map(([name, sources]) => `${name} ${sources.filter(Boolean).join(" ")}`).join("; ");
+}
+
 // Languages without their own faucet strings fall back to the default language, key by key.
 function withFallback(base, own) {
   if (own == null) return base;
@@ -298,6 +319,7 @@ for (const lang of languages) {
   ].join("\n");
 
   const vars = {
+    csp: contentPolicy(false),
     lang: lang.code,
     dir: t.dir,
     t,
@@ -336,6 +358,7 @@ for (const lang of languages) {
   const faucetDir = path.join(outDir, "faucet");
   const faucetPage = render(faucetLayout, {
     ...vars,
+    csp: contentPolicy(true),
     f,
     base: base + "../",
     page_url: `${config.site_url}${lang.path}faucet/`,
