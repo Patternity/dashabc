@@ -126,14 +126,18 @@ function loadTurnstile() {
   document.head.append(script);
 }
 
+// Shows a claim and tells whether its outcome is final
+function showClaim(claim) {
+  if (claim.status === "failed") showResult(errorText({ code: claim.error }), "error");
+  else showResult(strings[`status_${claim.status}`], claim.status === "unknown" ? "info" : "good", claim.explorerUrl);
+  return ["confirmed", "failed", "unknown"].includes(claim.status);
+}
+
 async function follow(id) {
   for (let i = 0; i < 20; i++) {
     await new Promise((resolve) => setTimeout(resolve, 6000));
     const { ok, body } = await request(`/api/claim/${id}`);
-    if (!ok) return;
-    if (body.status === "confirmed") return showResult(strings.status_confirmed, "good", body.explorerUrl);
-    if (body.status === "failed") return showResult(errorText({ code: body.error }), "error");
-    if (body.status === "sent") showResult(strings.status_sent, "good", body.explorerUrl);
+    if (!ok || showClaim(body)) return;
   }
 }
 
@@ -154,8 +158,7 @@ async function claim(event) {
     });
     if (!ok) {
       showResult(errorText(body.error), "error");
-    } else {
-      showResult(body.status === "pending" ? strings.status_pending : strings.status_sent, "good", body.explorerUrl);
+    } else if (!showClaim(body)) {
       follow(body.id);
     }
     // A finished request gets a new key; a network failure keeps it, so a retry cannot pay twice
@@ -185,5 +188,5 @@ if (!api || !siteKey) {
   $("[data-faucet-copy]").addEventListener("click", copyAddress);
   loadTurnstile();
   loadStatus();
-  setInterval(loadStatus, 60_000);
+  setInterval(() => { if (!document.hidden) loadStatus(); }, 60_000);
 }

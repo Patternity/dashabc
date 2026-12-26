@@ -1215,6 +1215,7 @@ table.wallets { table-layout: fixed; }
 .faucet-availability[data-state="paused"],
 .faucet-availability[data-state="degraded"],
 .faucet-availability[data-state="low_balance"],
+.faucet-availability[data-state="hourly_limit"],
 .faucet-availability[data-state="budget_exhausted"] { background: var(--warn-bg); color: #8a5c00; }
 .faucet-qr { width: 180px; max-width: 100%; margin-block: .75rem; }
 .faucet-qr svg { display: block; width: 100%; height: auto; }

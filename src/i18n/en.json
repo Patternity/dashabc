@@ -65,6 +65,7 @@
     "status_sent": "Sent. The coins usually arrive within seconds.",
     "status_confirmed": "Confirmed.",
     "status_pending": "Sent to the network, waiting for it to be confirmed…",
+    "status_unknown": "The explorer does not show this payout. Check your wallet before you try again.",
     "view_tx": "View the transaction",
     "captcha_needed": "Complete the check above first.",
     "contribute_title": "Return or donate test coins",
@@ -92,6 +93,7 @@
       "degraded": "Paused after network errors, recovering automatically",
       "not_configured": "Not configured yet",
       "low_balance": "Waiting for a refill",
+      "hourly_limit": "Hourly limit reached, more coins at the top of the hour",
       "budget_exhausted": "Today's budget is used up"
     },
     "errors": {
@@ -100,7 +102,7 @@
       "own_address": "This address belongs to the faucet.",
       "address_cooldown": "This address has received coins recently. Try again after {time}.",
       "rate_limited": "Too many requests from your network today. Try again tomorrow.",
-      "hourly_limit": "The hourly limit is reached. Try again in an hour.",
+      "hourly_limit": "The hourly limit is reached. Try again at the top of the hour.",
       "daily_limit": "The daily limit is reached. Try again after {time}.",
       "budget_exhausted": "Today's budget is used up. Try again after {time}.",
       "captcha_failed": "The bot check failed. Please try again.",
