@@ -3,8 +3,11 @@ name: Deploy to Dash Platform
 # demand. GitHub Pages (dashabc.page) keeps its own workflow and does not depend on this one.
 #
 # The Platform copy keeps the PDFs off Platform: it stores their size and SHA-256, and visitors'
-# browsers fetch them from dashabc.page and check them. The deploy therefore runs after the Pages
-# deploy of the same commit has finished, so dashabc.page already serves those exact PDFs.
+# browsers fetch them from dashabc.page and check them. The size and hash are read from dashabc.page
+# during this deploy, and every Pages build writes new PDFs. The deploy therefore waits until the
+# Pages run of the same commit has published its PDFs, and stops if a newer commit has a run.
+# A Pages build that starts during the deploy or later replaces the PDFs again. This copy then
+# needs a new deploy.
 #
 # Secrets in the "dash-platform" environment: DASH_IDENTITY_ID and DASH_DEPLOY_KEY, a key from
 # setup-identity or "dash-platform-deploy key create": limited to Dash Sites, with its own budget
@@ -20,13 +23,14 @@ on:
         default: true
 permissions:
   contents: read
+  actions: read # to see the state of the Pages run
 concurrency:
   group: dash-platform
   cancel-in-progress: false
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     environment: dash-platform
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -41,6 +45,29 @@ jobs:
         run: DASH_PLATFORM=1 node scripts/build.mjs --html-only
       - name: Check that no secret reached the site
         run: node scripts/check-secrets.mjs dist
+      - name: Wait until dashabc.page has published this commit
+        if: github.event_name == 'release' || !inputs.dry-run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 40); do
+            runs=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch master --limit 20 \
+              --json event,headSha,status,conclusion --jq 'map(select(.event != "pull_request"))') || runs='[]'
+            newest=$(jq -r '.[0].headSha // ""' <<<"$runs")
+            state=$(jq -r --arg sha "$GITHUB_SHA" 'map(select(.headSha == $sha))[0] // empty | "\(.status) \(.conclusion)"' <<<"$runs")
+            if [ -n "$state" ] && [ "$newest" != "$GITHUB_SHA" ]; then
+              echo "::error::A newer commit, $newest, is on its way to dashabc.page or already there. Deploy that one instead."
+              exit 1
+            fi
+            case "$state" in
+              "completed success") exit 0 ;;
+              completed*) echo "::error::The Pages run of $GITHUB_SHA ended without publishing: ${state#completed }"; exit 1 ;;
+            esac
+            echo "Pages run: ${state:-not found yet}"
+            sleep 30
+          done
+          echo "::error::No finished Pages run of $GITHUB_SHA after 20 minutes. Publish it to dashabc.page first."
+          exit 1
       - name: Deploy to Dash Platform
         uses: Patternity/dash-platform-deploy@c77f39334733f0549b54dc05122d9dce50d0da8c # v0.1.1
         with:
