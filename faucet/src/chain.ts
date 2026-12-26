@@ -8,6 +8,8 @@ import type { Utxo } from './dash'
 
 const TXID = /^[0-9a-f]{64}$/
 const TIMEOUT_MS = 8_000
+/** Withdrawals from Dash Platform and block rewards never have a sender address */
+const SENDERLESS = new Set(['ASSET_UNLOCK', 'COINBASE'])
 
 export type ChainErrorKind = 'unavailable' | 'rejected' | 'ambiguous'
 
@@ -33,6 +35,8 @@ export interface AddressTx {
   confirmations: number
   chainLocked: boolean
   inputAddresses: string[]
+  /** False while the explorer has not listed the sender of every input */
+  sendersListed: boolean
   outputs: TxOutputInfo[]
 }
 
@@ -127,6 +131,7 @@ export class PublicChainSource implements ChainSource {
   async addressTransactions (address: string): Promise<AddressTx[]> {
     const page = await this.json<{ resultSet: Array<{
       hash: string
+      type?: string
       confirmations?: number | null
       blockHeight: number | null
       chainLocked: boolean
@@ -138,11 +143,13 @@ export class PublicChainSource implements ChainSource {
 
     return page.resultSet.map(tx => {
       if (!TXID.test(tx.hash)) throw new ChainError('Dashscan returned an invalid transaction', 'unavailable')
+      const senders = (tx.vIn ?? []).map(input => input.address).filter((a): a is string => a != null && a !== '')
       return {
         txid: tx.hash,
         confirmations: Number(tx.confirmations ?? (tx.blockHeight != null ? 1 : 0)),
         chainLocked: tx.chainLocked === true,
-        inputAddresses: (tx.vIn ?? []).map(input => input.address).filter((a): a is string => a != null),
+        inputAddresses: senders,
+        sendersListed: SENDERLESS.has(tx.type ?? '') || (senders.length > 0 && senders.length === tx.vIn?.length),
         outputs: (tx.vOut ?? []).map((output, index) => ({
           index: output.number ?? index,
           address: output.address ?? output.addresses?.[0] ?? null,

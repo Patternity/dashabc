@@ -161,6 +161,27 @@ if (faucetConfig.api_url && !localPreview && !/^https:\/\/[\w.-]+(\/[\w./-]*)?$/
 const faucetEnabled = Boolean(faucetConfig.api_url && faucetConfig.turnstile_site_key);
 if (!reference.strings.faucet) throw new Error(`src/i18n/${reference.code}.json: faucet strings are required`);
 
+// Content Security Policy, in a meta tag because GitHub Pages cannot send the header. The guide
+// loads code only from the site itself and GoatCounter, the faucet page only from the site itself
+// and Turnstile. Inline styles are allowed because the language block and the figures use them.
+function contentPolicy(isFaucetPage) {
+  const counter = !isFaucetPage && goatcounter && new URL(goatcounter).origin;
+  const turnstile = isFaucetPage && faucetEnabled && "https://challenges.cloudflare.com";
+  const faucetApi = isFaucetPage && faucetEnabled && new URL(faucetConfig.api_url).origin;
+  const directives = {
+    "default-src": ["'self'"],
+    "script-src": ["'self'", counter && "https://gc.zgo.at", turnstile],
+    "style-src": ["'self'", "'unsafe-inline'"],
+    "img-src": ["'self'", counter],
+    "connect-src": ["'self'", counter, faucetApi],
+    "frame-src": [turnstile || "'none'"],
+    "object-src": ["'none'"],
+    "base-uri": ["'none'"],
+    "form-action": ["'self'"],
+  };
+  return Object.entries(directives).map(([name, sources]) => `${name} ${sources.filter(Boolean).join(" ")}`).join("; ");
+}
+
 // Languages without their own faucet strings fall back to the default language, key by key.
 function withFallback(base, own) {
   if (own == null) return base;
@@ -204,6 +225,22 @@ if (structureMismatch) process.exit(1);
 // (src/translations.json, maintained with `npm run translations`).
 const translationState = await readJson("src/translations.json");
 const referenceHashes = sectionHashes(reference.content);
+
+// sitemap.xml lists every page with its translations. Only dashabc.page needs it: the Platform copy
+// names dashabc.page as the canonical address.
+if (process.env.DASH_PLATFORM !== "1") {
+  const entries = ["", ...(faucetEnabled ? ["faucet/"] : [])].flatMap((page) => {
+    const alternates = [...languages, { code: "x-default", path: reference.path }]
+      .map((l) => `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${config.site_url}${l.path}${page}"/>\n`)
+      .join("");
+    return languages.map((l) => `  <url>\n    <loc>${config.site_url}${l.path}${page}</loc>\n${alternates}  </url>\n`);
+  });
+  await writeFile(out("sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
+    `${entries.join("")}</urlset>\n`);
+  await writeFile(out("robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${config.site_url}sitemap.xml\n`);
+  console.log(`index  ${shown(out("sitemap.xml"))}`);
+}
 
 for (const lang of languages) {
   const depth = lang.path.split("/").filter(Boolean).length;
@@ -282,6 +319,7 @@ for (const lang of languages) {
   ].join("\n");
 
   const vars = {
+    csp: contentPolicy(false),
     lang: lang.code,
     dir: t.dir,
     t,
@@ -320,6 +358,7 @@ for (const lang of languages) {
   const faucetDir = path.join(outDir, "faucet");
   const faucetPage = render(faucetLayout, {
     ...vars,
+    csp: contentPolicy(true),
     f,
     base: base + "../",
     page_url: `${config.site_url}${lang.path}faucet/`,

@@ -1,5 +1,6 @@
 // Mock tests of the faucet logic: fake chain, real SQLite (sql.js). No network.
 import { describe, expect, it } from 'vitest'
+import { ChainError } from '../src/chain'
 import { FaucetError } from '../src/faucet'
 import { harness, someAddress, someMainnetAddress, txid, type Harness } from './helpers'
 
@@ -97,9 +98,21 @@ describe('claims', () => {
     await claim(h)
     await claim(h)
     expect(await code(claim(h))).toBe('hourly_limit')
+    // Today's budget is used up as well, and that is the longer wait
+    expect(h.faucet.status().availability).toBe('budget_exhausted')
     h.clock.now += 3_600_000
     expect(await code(claim(h))).toBe('budget_exhausted')
     expect(h.faucet.status().availability).toBe('budget_exhausted')
+  })
+
+  it('reports the hourly limit apart from a used up day', async () => {
+    const h = harness({ HOURLY_LIMIT_DASH: '1' })
+    fund(h, 10 * DASH)
+    await claim(h)
+    await claim(h)
+    expect(h.faucet.status().availability).toBe('hourly_limit')
+    h.clock.now += 3_600_000
+    expect(h.faucet.status().availability).toBe('available')
   })
 
   it('pauses on an empty wallet and returns the reserved budget', async () => {
@@ -188,6 +201,105 @@ describe('broadcast outcomes', () => {
     expect(h.ledger.reservedOutpoints().size).toBe(1)
   })
 
+  it('keeps a sent payout pending when a later broadcast is refused', async () => {
+    const h = harness()
+    fund(h, 10 * DASH)
+    const address = someAddress()
+    const view = await claim(h, address)
+    // Mined already, but the explorer lags: it answers 404, and the node reports the coins as spent
+    h.chain.known.delete(view.txid!)
+    h.chain.broadcastBehaviour = ['rejected']
+    h.clock.now += 5 * 60_000
+    await h.faucet.poll()
+    expect(h.faucet.claimStatus(view.id).status).toBe('sent')
+    expect(h.ledger.reservedOutpoints().size).toBe(1)
+    expect(h.ledger.todayUsage(h.clock.now).total).toBe(h.config.payout)
+    expect(await code(claim(h, address))).toBe('address_cooldown')
+  })
+
+  it('keeps the payout pending when only its second broadcast is refused', async () => {
+    const h = harness()
+    fund(h, 10 * DASH)
+    const address = someAddress()
+    // The first broadcast arrives but its reply is lost, so the second one finds the coins spent
+    const status = h.chain.status.bind(h.chain)
+    h.chain.status = async () => null
+    h.chain.broadcastBehaviour = ['lost_reply', 'rejected']
+    const view = await claim(h, address)
+    h.chain.status = status
+    expect(view.status).toBe('pending')
+    expect(h.ledger.reservedOutpoints().size).toBe(1)
+    expect(await code(claim(h, address))).toBe('address_cooldown')
+  })
+
+  it('does not take a refusal after a restart for the first one', async () => {
+    const h = harness()
+    fund(h, 10 * DASH)
+    const address = someAddress()
+    const broadcast = h.chain.broadcast.bind(h.chain)
+    // The network accepts the payout, but the Worker stops before it can note that
+    h.chain.broadcast = async raw => { await broadcast(raw); throw new Error('evicted') }
+    await expect(claim(h, address)).rejects.toThrow('evicted')
+    h.chain.broadcast = broadcast
+    h.chain.known.clear()
+    h.chain.broadcastBehaviour = ['rejected']
+    await h.restart().poll()
+    expect(h.ledger.pending(10)).toHaveLength(1)
+    expect(await code(claim(h, address))).toBe('address_cooldown')
+  })
+
+  it('never pays an address twice when the explorer lost the payout and still lists its coins', async () => {
+    const h = harness()
+    fund(h, 10 * DASH)
+    const address = someAddress()
+    const stale = h.chain.utxoSet
+    h.chain.broadcastBehaviour = ['lost_reply', 'ambiguous']
+    const status = h.chain.status.bind(h.chain)
+    h.chain.status = async () => null
+    const view = await claim(h, address)
+    expect(view.status).toBe('pending')
+    h.chain.utxoSet = stale
+    h.clock.now += 61 * 60_000
+    await h.faucet.poll()
+    h.chain.status = status
+
+    expect(h.faucet.claimStatus(view.id)).toMatchObject({ status: 'unknown', txid: view.txid })
+    expect(h.faucet.status().successfulClaims).toBe(0)
+    expect(h.ledger.todayUsage(h.clock.now).total).toBe(h.config.payout)
+    expect(await code(claim(h, address))).toBe('address_cooldown')
+  })
+
+  it('frees the coins of an unknown payout, and the address can claim again after its cooldown', async () => {
+    const h = harness()
+    fund(h, 10 * DASH)
+    const address = someAddress()
+    h.chain.broadcastBehaviour = ['ambiguous', 'ambiguous']
+    const view = await claim(h, address)
+    h.clock.now += 61 * 60_000
+    await h.faucet.poll()
+    expect(h.faucet.claimStatus(view.id).status).toBe('unknown')
+    expect(h.ledger.pending(10)).toHaveLength(0)
+    expect(h.ledger.reservedOutpoints().size).toBe(1)
+    h.clock.now += 31 * 60_000
+    await h.faucet.poll()
+    expect(h.ledger.reservedOutpoints().size).toBe(0)
+    expect((await claim(h)).status).toBe('sent')
+    h.clock.now += 23 * 3_600_000
+    expect((await claim(h, address)).status).toBe('sent')
+  })
+
+  it('keeps paying when only the contribution source is down', async () => {
+    const h = harness()
+    fund(h, 10 * DASH)
+    h.chain.addressTransactions = async () => { throw new ChainError('Dashscan is down', 'unavailable') }
+    for (let i = 0; i < 4; i++) {
+      h.clock.now += 5 * 60_000
+      await h.faucet.poll()
+    }
+    expect(h.faucet.status().availability).toBe('available')
+    expect((await claim(h)).status).toBe('sent')
+  })
+
   it('opens the circuit breaker after repeated data source failures', async () => {
     const h = harness()
     fund(h, 10 * DASH)
@@ -214,7 +326,7 @@ describe('broadcast outcomes', () => {
 
 describe('community contributions', () => {
   const donation = (h: Harness, n: number, amount: number, from: string[], chainLocked = true): void => {
-    h.chain.history.push({ txid: txid(n), confirmations: 1, chainLocked, inputAddresses: from, outputs: [{ index: 1, address: h.key.address, amount }] })
+    h.chain.history.push({ txid: txid(n), confirmations: 1, chainLocked, inputAddresses: from, sendersListed: true, outputs: [{ index: 1, address: h.key.address, amount }] })
     h.chain.outputsByTx.set(txid(n), [{ index: 1, address: h.key.address, amount }])
   }
 
@@ -253,6 +365,30 @@ describe('community contributions', () => {
     h.chain.outputsByTx.set(txid(5), [{ index: 1, address: h.key.address, amount: 0.1 * DASH }])
     await h.faucet.poll()
     expect(h.faucet.status().communityContributions).toBe(0)
+  })
+
+  it('waits until the senders of a transaction are listed', async () => {
+    const h = harness({ RESERVE_ADDRESSES: '' })
+    const id = txid(7000)
+    const outputs = [{ index: 0, address: h.key.address, amount: 50 * DASH }]
+    h.chain.outputsByTx.set(id, outputs)
+    h.chain.history = [{ txid: id, confirmations: 10, chainLocked: true, inputAddresses: [], sendersListed: false, outputs }]
+    await h.faucet.poll()
+    expect(h.faucet.status()).toMatchObject({ communityContributions: 0, matchingContributions: 0 })
+    h.chain.history = [{ txid: id, confirmations: 11, chainLocked: true, inputAddresses: [someAddress()], sendersListed: true, outputs }]
+    await h.faucet.poll()
+    expect(h.faucet.status()).toMatchObject({ communityContributions: 50 * DASH })
+  })
+
+  it('caps matching per transaction, not per output', async () => {
+    const h = harness()
+    const id = txid(7001)
+    const outputs = [0, 1, 2].map(index => ({ index, address: h.key.address, amount: 2 * DASH }))
+    h.chain.outputsByTx.set(id, outputs)
+    h.chain.history = [{ txid: id, confirmations: 10, chainLocked: true, inputAddresses: [someAddress()], sendersListed: true, outputs }]
+    await h.faucet.poll()
+    // 8 + 8 + 4 instead of 24
+    expect(h.faucet.status()).toMatchObject({ communityContributions: 6 * DASH, matchingContributions: 20 * DASH })
   })
 
   it('limits matching to its own budget', async () => {

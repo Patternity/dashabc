@@ -5,8 +5,8 @@
   "font_preload": "golos-text-latin.woff2",
   "meta": {
     "title": "DashABC: A Complete Beginner’s Guide to Dash",
-    "description": "DashABC explains Dash in plain language: blockchain basics, wallets, InstantSend, masternodes, evonodes, Dash Platform, DashPay and first steps. Edition of December 23, 2026.",
-    "og_description": "Dash explained in plain language: from “what is a blockchain” to your first payment, DashPay and Dash Platform."
+    "description": "DashABC explains Dash in plain language. It covers blockchain basics, wallets, InstantSend, masternodes, evonodes, Dash Platform, DashPay and first steps. Edition of December 23, 2026.",
+    "og_description": "Dash explained in plain language, from “what is a blockchain” to your first payment, DashPay and Dash Platform."
   },
   "ui": {
     "brand": "DashABC",
@@ -21,7 +21,7 @@
   "cover": {
     "kicker": "dashabc.page / Theory and practice",
     "title": "DashABC: A Complete Beginner’s Guide",
-    "lead": "Theory and practice of the Dash ecosystem in plain language: from “what is a blockchain” to your first payment, DashPay and Dash Platform.",
+    "lead": "Theory and practice of the Dash ecosystem in plain language, from “what is a blockchain” to your first payment, DashPay and Dash Platform.",
     "layer2": "Accounts, names, application data, tokens",
     "layer1": "Payments, InstantSend, ChainLocks, treasury",
     "bridge": "DASH ⇅ credits",
@@ -42,7 +42,7 @@
     "sources_html": "<strong>Sources:</strong> Dash documentation (Core, Platform, Governance, Mining, Evo Tool), dashpay repositories, pool statistics and profitability calculators as of December 2026. Figures (fees, rewards, collateral, prices) change with network versions.",
     "disclaimer_html": "This guide is for educational purposes and is not financial advice. Edition of December 23, 2026.",
     "license_html": "Text and illustrations: <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, VittoriaRaww and LexxXell (Patternity). You may copy, translate and adapt the guide, including for commercial use, as long as you credit the authors and link to the license. Site code: <a href=\"https://github.com/Patternity/dashabc/blob/master/LICENSE\">MIT</a>.",
-    "brand_html": "Independent educational guide, not an official Dash publication. The Dash logo comes from the <a href=\"https://www.dash.org/brand-guidelines\">official Dash brand assets</a> and is used under the <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a> license; the small micro-Dash characters on the page are adapted from it. Dash is a trademark of its respective owner.",
+    "brand_html": "Independent educational guide, not an official Dash publication. The Dash logo comes from the <a href=\"https://www.dash.org/brand-guidelines\">official Dash brand assets</a> and is used under the <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a> license. The small micro-Dash characters on the page are adapted from it. Dash is a trademark of its respective owner.",
     "source_code": "Source on GitHub"
   },
   "credits": {
@@ -54,7 +54,7 @@
     "title": "DashABC Community Faucet",
     "meta_description": "Free testnet DASH for the practical steps of DashABC. Testnet coins have no monetary value.",
     "kicker": "Testnet",
-    "lead": "Free testnet DASH for the practical steps of the guide: creating an Identity, registering a name, trying DashPay and tokens.",
+    "lead": "Free testnet DASH for the practical steps of the guide, such as creating an Identity, registering a name, and trying DashPay and tokens.",
     "no_value": "Testnet DASH (tDASH) has no monetary value. It exists only on the test network and cannot be sold or exchanged for real DASH.",
     "back": "Back to the guide",
     "claim_title": "Get test coins",
@@ -65,11 +65,12 @@
     "status_sent": "Sent. The coins usually arrive within seconds.",
     "status_confirmed": "Confirmed.",
     "status_pending": "Sent to the network, waiting for it to be confirmed…",
+    "status_unknown": "The explorer does not show this payout. Check your wallet before you try again.",
     "view_tx": "View the transaction",
     "captcha_needed": "Complete the check above first.",
     "contribute_title": "Return or donate test coins",
-    "contribute_text": "Done with your experiments? Send unused tDASH back to this address so others can learn too. Only testnet coins, never real DASH.",
-    "matching_text_html": "Patternity matches contributions: every 1 tDASH you send adds up to <strong>{multiplier}</strong> tDASH to the budget while the matching reserve lasts ({remaining} tDASH left). Coins that came from this faucet are counted but not matched.",
+    "contribute_text": "Finished experimenting? Send unused tDASH to this address so that others can learn too. Send only testnet coins, never real DASH.",
+    "matching_text_html": "Patternity matches contributions. Every 1 tDASH you send adds up to <strong>{multiplier}</strong> tDASH to the budget while the matching reserve lasts ({remaining} tDASH left). Coins sent back from an address that this faucet has paid are counted but not matched.",
     "copy": "Copy address",
     "copied": "Copied",
     "stats_title": "Faucet statistics",
@@ -92,6 +93,7 @@
       "degraded": "Paused after network errors, recovering automatically",
       "not_configured": "Not configured yet",
       "low_balance": "Waiting for a refill",
+      "hourly_limit": "Hourly limit reached, more coins at the top of the hour",
       "budget_exhausted": "Today's budget is used up"
     },
     "errors": {
@@ -100,12 +102,12 @@
       "own_address": "This address belongs to the faucet.",
       "address_cooldown": "This address has received coins recently. Try again after {time}.",
       "rate_limited": "Too many requests from your network today. Try again tomorrow.",
-      "hourly_limit": "The hourly limit is reached. Try again in an hour.",
+      "hourly_limit": "The hourly limit is reached. Try again at the top of the hour.",
       "daily_limit": "The daily limit is reached. Try again after {time}.",
       "budget_exhausted": "Today's budget is used up. Try again after {time}.",
       "captcha_failed": "The bot check failed. Please try again.",
       "paused": "The faucet is paused.",
-      "degraded": "The testnet services are not responding. The faucet will recover automatically; try again later.",
+      "degraded": "The testnet services are not responding. The faucet recovers on its own, so try again later.",
       "not_configured": "The faucet is not configured yet.",
       "insufficient_balance": "The faucet wallet is waiting for a refill.",
       "broadcast_rejected": "The network rejected the payout. Try again later.",

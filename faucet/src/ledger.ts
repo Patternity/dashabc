@@ -8,7 +8,7 @@ export interface SqlCursor { toArray: () => Array<Record<string, unknown>> }
 export interface Sql { exec: (query: string, ...bindings: unknown[]) => SqlCursor }
 export type Transaction = <T>(fn: () => T) => T
 
-export type ClaimStatus = 'reserved' | 'signed' | 'broadcast' | 'confirmed' | 'failed'
+export type ClaimStatus = 'reserved' | 'signed' | 'broadcast' | 'confirmed' | 'failed' | 'unknown'
 
 export interface Claim {
   id: string
@@ -59,7 +59,7 @@ const SCHEMA = [
 ]
 
 const DAY_MS = 86_400_000
-/** How long the coins of a confirmed payout stay reserved, so a lagging explorer cannot offer them again */
+/** How long the coins of a settled payout stay reserved, so a lagging explorer cannot offer them again */
 export const SPENT_SETTLED_MS = 30 * 60_000
 
 export const dayKey = (now: number): string => new Date(now).toISOString().slice(0, 10)
@@ -210,7 +210,7 @@ export class Ledger {
   release (id: string, error: string, now: number): void {
     this.transaction(() => {
       const claim = this.claim(id)
-      if (claim == null || claim.status === 'failed' || claim.status === 'confirmed') return
+      if (claim == null || claim.status === 'failed' || claim.status === 'confirmed' || claim.status === 'unknown') return
 
       this.addUsage(`d:${claim.day}`, -claim.freePart, -claim.amount)
       this.addUsage(`h:${claim.hour}`, 0, -claim.amount)
@@ -243,6 +243,16 @@ export class Ledger {
     this.sql.exec("UPDATE claims SET status = 'broadcast', error = NULL, updated_at = ? WHERE id = ? AND status = 'signed'", now, id)
   }
 
+  /**
+   * Ends a claim whose payout the explorer never showed. It may still have been
+   * paid, so the budget stays spent and the address keeps its cooldown. prune()
+   * frees the coins later. If they are spent, the network refuses the next
+   * payout that uses them.
+   */
+  markUnknown (id: string, now: number): void {
+    this.sql.exec("UPDATE claims SET status = 'unknown', updated_at = ? WHERE id = ? AND status IN ('signed', 'broadcast')", now, id)
+  }
+
   markConfirmed (id: string, now: number): void {
     this.transaction(() => {
       const claim = this.claim(id)
@@ -271,9 +281,9 @@ export class Ledger {
 
   /**
    * Counts a confirmed testnet contribution exactly once per outpoint. Matching
-   * comes from a separate, limited Patternity budget; it is skipped for coins
-   * sent from an address that received a payout, so returning faucet coins
-   * cannot activate the multiplier in a loop.
+   * comes from a separate, limited Patternity budget. Coins sent straight back
+   * from an address with an earlier claim are not matched. Coins that took a
+   * detour still are, up to that budget.
    */
   recordContribution (input: { txid: string, vout: number, amount: number, fromAddresses: string[], now: number }): { recorded: boolean, matched: number } {
     return this.transaction(() => {
@@ -282,7 +292,9 @@ export class Ledger {
       const recycled = this.hasClaimed(input.fromAddresses)
       let matched = 0
       if (!recycled && input.amount >= this.config.minMatchedContribution) {
-        const wanted = Math.min(input.amount * (this.config.matchingMultiplier - 1), this.config.matchingCapPerTx)
+        // The cap is per transaction, however many outputs it has
+        const given = Number(this.sql.exec('SELECT COALESCE(SUM(matched), 0) AS m FROM contributions WHERE txid = ?', input.txid).toArray()[0]?.m ?? 0)
+        const wanted = Math.min(input.amount * (this.config.matchingMultiplier - 1), Math.max(0, this.config.matchingCapPerTx - given))
         matched = Math.max(0, Math.min(wanted, this.config.matchingBudget - this.num('matching_used')))
       }
 
@@ -317,12 +329,12 @@ export class Ledger {
 
   prune (now: number): void {
     this.sql.exec(`DELETE FROM reserved_inputs WHERE claim_id IN
-      (SELECT id FROM claims WHERE status = 'confirmed' AND updated_at < ?)`, now - SPENT_SETTLED_MS)
+      (SELECT id FROM claims WHERE status IN ('confirmed', 'unknown') AND updated_at < ?)`, now - SPENT_SETTLED_MS)
     this.sql.exec('DELETE FROM rate_events WHERE at < ?', now - 2 * DAY_MS)
     this.sql.exec('DELETE FROM usage WHERE period < ?', `d:${dayKey(now - 7 * DAY_MS)}`)
     this.sql.exec("DELETE FROM usage WHERE period LIKE 'h:%' AND period < ?", `h:${hourKey(now - DAY_MS)}`)
     // Raw transactions are only needed until the payout settles
-    this.sql.exec("UPDATE claims SET raw = NULL WHERE status IN ('confirmed', 'failed') AND updated_at < ?", now - DAY_MS)
+    this.sql.exec("UPDATE claims SET raw = NULL WHERE status IN ('confirmed', 'failed', 'unknown') AND updated_at < ?", now - DAY_MS)
   }
 
   /** Coins that left the hot wallet (payouts and fees) since `since` */
