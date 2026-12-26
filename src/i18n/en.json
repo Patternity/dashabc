@@ -70,7 +70,7 @@
     "captcha_needed": "Complete the check above first.",
     "contribute_title": "Return or donate test coins",
     "contribute_text": "Done with your experiments? Send unused tDASH back to this address so others can learn too. Only testnet coins, never real DASH.",
-    "matching_text_html": "Patternity matches contributions: every 1 tDASH you send adds up to <strong>{multiplier}</strong> tDASH to the budget while the matching reserve lasts ({remaining} tDASH left). Coins that came from this faucet are counted but not matched.",
+    "matching_text_html": "Patternity matches contributions: every 1 tDASH you send adds up to <strong>{multiplier}</strong> tDASH to the budget while the matching reserve lasts ({remaining} tDASH left). Coins sent back from an address that this faucet has paid are counted but not matched.",
     "copy": "Copy address",
     "copied": "Copied",
     "stats_title": "Faucet statistics",
