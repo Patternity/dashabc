@@ -205,6 +205,22 @@ if (structureMismatch) process.exit(1);
 const translationState = await readJson("src/translations.json");
 const referenceHashes = sectionHashes(reference.content);
 
+// sitemap.xml lists every page with its translations. Only dashabc.page needs it: the Platform copy
+// names dashabc.page as the canonical address.
+if (process.env.DASH_PLATFORM !== "1") {
+  const entries = ["", ...(faucetEnabled ? ["faucet/"] : [])].flatMap((page) => {
+    const alternates = [...languages, { code: "x-default", path: reference.path }]
+      .map((l) => `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${config.site_url}${l.path}${page}"/>\n`)
+      .join("");
+    return languages.map((l) => `  <url>\n    <loc>${config.site_url}${l.path}${page}</loc>\n${alternates}  </url>\n`);
+  });
+  await writeFile(out("sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
+    `${entries.join("")}</urlset>\n`);
+  await writeFile(out("robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${config.site_url}sitemap.xml\n`);
+  console.log(`index  ${shown(out("sitemap.xml"))}`);
+}
+
 for (const lang of languages) {
   const depth = lang.path.split("/").filter(Boolean).length;
   const base = "../".repeat(depth);
