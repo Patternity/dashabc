@@ -118,12 +118,23 @@ await copyFile(path.join(uqrDir, "LICENSE"), out("assets/vendor/uqr/LICENSE"));
 console.log(`vendor ${shown(out("assets/vendor/uqr"))}`);
 
 // Short content hashes appended to asset URLs, so browsers never pair new pages with cached old styles.
+// The dark theme is written twice in style.css: for the visitor's choice and for the system
+// setting without JavaScript. The two blocks must not drift apart.
+{
+  const css = await readFile(path.join(root, "assets/css/style.css"), "utf8");
+  const block = (selector) => css.split(selector)[1]?.split("}")[0].trim();
+  const chosen = block(':root[data-theme="dark"] {');
+  const system = block(":root:not([data-theme]) {");
+  if (!chosen || chosen !== system) throw new Error("assets/css/style.css: the two dark theme blocks differ");
+}
+
 const assetVersion = async (rel) => createHash("sha256").update(await readFile(path.join(root, rel))).digest("hex").slice(0, 10);
 const assetVersions = {
   css: await assetVersion("assets/css/style.css"),
   js: await assetVersion("assets/js/main.js"),
   microbots: await assetVersion("assets/js/microbots.js"),
   faucet: await assetVersion("assets/js/faucet.js"),
+  theme: await assetVersion("assets/js/theme.js"),
 };
 
 const config = await readJson("src/languages.json");

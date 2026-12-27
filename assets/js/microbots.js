@@ -20,14 +20,18 @@ const CONFIG = {
   strollExitChance: 0.5, // share of strolls that end with an exit instead of walking off
 };
 
-const COLORS = { "mdash-night": "#3aa9f0", "mdash-day": "#008de4" };
+// The cover mascot is always on dark navy; the content one follows the theme (--mdash-day)
+const NIGHT = "#3aa9f0";
+const mascotColor = (mascot) => mascot === "mdash-night"
+  ? NIGHT
+  : getComputedStyle(document.documentElement).getPropertyValue("--mdash-day").trim() || "#008de4";
 // One of these plays whenever a micro-Dash leaves early (pointer, layout change)
 // or ends a stroll on the spot.
 const EXITS = {
   retreat: retreat(),
-  dissolve: dissolve({ color: ({ mascot }) => COLORS[mascot] }),
-  dive: dive({ color: ({ mascot }) => COLORS[mascot] }),
-  pop: pop({ color: ({ mascot }) => COLORS[mascot] }),
+  dissolve: dissolve({ color: ({ mascot }) => mascotColor(mascot) }),
+  dive: dive({ color: ({ mascot }) => mascotColor(mascot) }),
+  pop: pop({ color: ({ mascot }) => mascotColor(mascot) }),
 };
 
 const params = new URLSearchParams(window.location.search);
@@ -43,6 +47,7 @@ const D_MARK = [
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 function microDash(color, size) {
+  // color is a CSS value: a fixed colour or var(--token)
   return {
     width: size,
     height: size,
@@ -64,12 +69,13 @@ function microDash(color, size) {
       };
       const body = el(svg, "g", { class: "mdash-body" });
       body.style.transformOrigin = "12px 20px";
-      const limbs = el(body, "g", { fill: "none", stroke: color, "stroke-width": "1.6", "stroke-linecap": "round", "stroke-linejoin": "round" });
+      const limbs = el(body, "g", { fill: "none", stroke: "currentColor", "stroke-width": "1.6", "stroke-linecap": "round", "stroke-linejoin": "round" });
       el(limbs, "path", { class: "mdash-leg-a", d: "M9.6 18v3.6h1.3" }).style.transformOrigin = "9.6px 18px";
       el(limbs, "path", { class: "mdash-leg-b", d: "M14.4 18v3.6h1.3" }).style.transformOrigin = "14.4px 18px";
       el(limbs, "path", { class: "mdash-arm", d: "M20.4 11l2.4 2.2" }).style.transformOrigin = "20.4px 11px";
       el(limbs, "path", { d: "M6.4 16.6l-2.2 2.1" });
-      const mark = el(body, "g", { transform: "translate(2.2 0.9) scale(0.0345)", fill: color });
+      const mark = el(body, "g", { transform: "translate(2.2 0.9) scale(0.0345)", fill: "currentColor" });
+      svg.style.color = color;
       for (const d of D_MARK) el(mark, "path", { d });
       return svg;
     },
@@ -142,8 +148,8 @@ function createEngine() {
     onError: params.get("microbots") === "preview" ? (error) => console.error("MicroMascot:", error) : undefined,
   });
   for (const [id, exit] of Object.entries(EXITS)) engine.registerExit(id, exit);
-  engine.registerMascot("mdash-night", microDash("#3aa9f0", CONFIG.heroSize));
-  engine.registerMascot("mdash-day", microDash("#008de4", CONFIG.contentSize));
+  engine.registerMascot("mdash-night", microDash(NIGHT, CONFIG.heroSize));
+  engine.registerMascot("mdash-day", microDash("var(--mdash-day)", CONFIG.contentSize));
 
   const cover = document.querySelector(".cover");
   const coverMain = cover?.querySelector(".cover-main");
