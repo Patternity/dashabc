@@ -1382,3 +1382,45 @@ table.wallets { table-layout: fixed; }
 @media print { .faucet-cta, .topbar-faucet { display: none !important; } }
 /* The grid's display rule would otherwise override the hidden attribute when the API is unreachable */
 .faucet [hidden] { display: none !important; }
+
+/* ---------- Preview: narrative opener with line-art scenes ---------- */
+.opener { margin: 4px 0 36px; }
+.opener-lead { font-size: 1.14em; line-height: 1.6; color: var(--ink); }
+.opener-go { font-weight: 600; color: var(--ink); }
+figure.scene { position: relative; margin: 26px 0 28px; padding: 10px 0; }
+figure.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--line-2) 1px, transparent 1.2px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 50%, transparent 92%);
+  mask-image: radial-gradient(ellipse at 50% 50%, #000 50%, transparent 92%);
+}
+figure.scene svg { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
+@media (max-width: 520px) { figure.scene { margin-inline: -14px; } }
+.scene .sc-brand .sc-limb { stroke: var(--brand); }
+.scene .sc-brand .sc-fill { fill: var(--brand); }
+.scene .sc-line { stroke: var(--ink-2); stroke-width: 2; stroke-linejoin: round; fill: none; }
+.scene .sc-paper { fill: var(--paper); }
+.scene .sc-ground { stroke: var(--ink-3); stroke-width: 2; stroke-linecap: round; }
+.scene .sc-route { stroke: var(--brand); stroke-width: 3; fill: none; stroke-linecap: round; }
+.scene .sc-route-old { stroke: var(--ink-3); stroke-width: 2.4; fill: none; stroke-dasharray: 2 9; stroke-linecap: round; }
+.scene .sc-motion { stroke: var(--brand); stroke-width: 2.4; stroke-linecap: round; opacity: .5; }
+.scene .sc-coin circle { fill: var(--brand-soft); stroke: var(--brand); stroke-width: 2.4; }
+.scene .sc-coin path { stroke: var(--brand); stroke-width: 2.4; stroke-linecap: round; }
+.scene .sc-block path { fill: var(--brand-soft); stroke: var(--brand); stroke-width: 2.4; stroke-linejoin: round; }
+.scene .sc-led { fill: var(--brand); stroke: none; }
+.scene .sc-check { stroke: var(--brand); }
+.scene .sc-spark { fill: var(--brand); opacity: .45; }
+.scene text { font-family: inherit; }
+.scene .sc-label { font-size: 22px; font-weight: 650; fill: var(--ink-2); }
+.scene .sc-accent { fill: var(--brand-ink); }
+.scene .sc-note { font-size: 17px; font-weight: 600; fill: var(--ink-3); }
+.scene .sc-tag { font-size: 15px; font-weight: 700; fill: var(--ink-2); }
+.scene .sc-caption { font-size: 18px; font-weight: 600; fill: var(--ink-2); }
+@media (max-width: 520px) {
+  .scene .sc-label { font-size: 26px; }
+  .scene .sc-caption { font-size: 22px; }
+  .scene .sc-note { font-size: 20px; }
+}
