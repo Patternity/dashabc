@@ -119,12 +119,38 @@
   var cover = document.querySelector(".cover");
   if (cover && window.matchMedia) {
     var motion = window.matchMedia("(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)");
-    var g = { frame: 0, prev: 0, x: 0, y: 0, tx: 0, ty: 0, gx: 0, gy: 0, dx: 0, dy: 0, driftX: 0, driftY: 0, followX: 0, followY: 0, drifting: false, pointer: null };
+    var g = { frame: 0, prev: 0, x: 0, y: 0, tx: 0, ty: 0, gx: 0, gy: 0, dx: 0, dy: 0, driftX: 0, driftY: 0, followX: 0, followY: 0, drifting: false, inside: 0, pointer: null };
+    var FOLLOW_MS = 60;
+    // Slower at first, so the grid does not jump to a mouse that has just come in.
+    var ENTER_MS = 200;
+    var ENTER_FADE_MS = 160;
+    // The fastest glide after the mouse has left, in pixels a millisecond.
+    var MAX_GLIDE = 0.04;
+    // The grid repeats every 128px.
+    var CELL = 128;
+    var wrap = function (value) { return ((value % CELL) + CELL) % CELL; };
+    var limit = function (value) { return Math.min(Math.max(value, -MAX_GLIDE), MAX_GLIDE); };
+    var layer = null;
+    var lines = null;
+
+    // The moving grid is a layer of its own: a transform repaints nothing, a background position
+    // repaints the whole cover on every frame. The style sheet draws the still grid without it.
+    var raise = function () {
+      if (layer) return;
+      layer = document.createElement("span");
+      layer.className = "grid-layer";
+      layer.setAttribute("aria-hidden", "true");
+      lines = document.createElement("i");
+      layer.appendChild(lines);
+      cover.insertBefore(layer, cover.firstChild);
+      cover.setAttribute("data-grid-layer", "");
+    };
 
     var animate = function (time) {
       g.frame = 0;
       var elapsed = g.prev ? Math.min(time - g.prev, 50) : 16;
-      var followTime = 180;
+      g.inside += elapsed;
+      var followTime = FOLLOW_MS + ENTER_MS * Math.exp(-g.inside / ENTER_FADE_MS);
       var driftTime = 480;
       var easing = 1 - Math.exp(-elapsed / followTime);
       var driftEasing = 1 - Math.exp(-elapsed / driftTime);
@@ -146,8 +172,7 @@
       g.followY = (g.ty - g.y) / followTime;
       cover.style.setProperty("--hero-x", g.x + "px");
       cover.style.setProperty("--hero-y", g.y + "px");
-      cover.style.setProperty("--grid-x", (g.gx + g.x) + "px");
-      cover.style.setProperty("--grid-y", (g.gy + g.y) + "px");
+      if (lines) lines.style.transform = "translate3d(" + wrap(g.gx + g.x) + "px, " + wrap(g.gy + g.y) + "px, 0)";
       var active = moving || g.drifting || Math.hypot(g.driftX, g.driftY) > 0.0001;
       g.prev = active ? time : 0;
       if (active) g.frame = requestAnimationFrame(animate);
@@ -155,11 +180,14 @@
 
     cover.addEventListener("pointermove", function (e) {
       if (!motion.matches || e.pointerType !== "mouse") return;
+      raise();
       if (g.pointer) {
         var mx = e.clientX - g.pointer.x;
         var my = e.clientY - g.pointer.y;
         var dist = Math.hypot(mx, my);
         if (dist >= 2) { g.dx = mx / dist; g.dy = my / dist; }
+      } else {
+        g.inside = 0;
       }
       g.pointer = { x: e.clientX, y: e.clientY };
       g.drifting = false;
@@ -172,8 +200,8 @@
     cover.addEventListener("pointerleave", function () {
       if (!motion.matches) return;
       g.pointer = null;
-      g.driftX += g.followX;
-      g.driftY += g.followY;
+      g.driftX = limit(g.driftX + g.followX);
+      g.driftY = limit(g.driftY + g.followY);
       g.followX = g.followY = 0;
       g.drifting = g.dx !== 0 || g.dy !== 0;
       g.tx = g.x;
@@ -186,7 +214,10 @@
       g.frame = g.prev = g.x = g.y = g.tx = g.ty = g.gx = g.gy = g.dx = g.dy = g.driftX = g.driftY = g.followX = g.followY = 0;
       g.drifting = false;
       g.pointer = null;
-      ["--grid-x", "--grid-y", "--hero-x", "--hero-y"].forEach(function (p) { cover.style.removeProperty(p); });
+      if (layer) cover.removeChild(layer);
+      layer = lines = null;
+      cover.removeAttribute("data-grid-layer");
+      ["--hero-x", "--hero-y"].forEach(function (p) { cover.style.removeProperty(p); });
     };
     if (motion.addEventListener) motion.addEventListener("change", resetGrid);
   }

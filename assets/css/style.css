@@ -240,24 +240,28 @@ dfn {
     linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
 }
 /* Engineering grid: follows the mouse and drifts on after it leaves (assets/js/main.js) */
-.cover::before {
+.cover::before, .grid-layer {
   content: "";
   position: absolute;
   inset: 0;
+  mask-image: radial-gradient(ellipse at 74% 42%, #000 14%, rgba(0, 0, 0, .7) 45%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse at 74% 42%, #000 14%, rgba(0, 0, 0, .7) 45%, transparent 90%);
+  pointer-events: none;
+}
+.cover::before, .grid-layer i {
   background-image:
     linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px),
     linear-gradient(rgba(124, 200, 246, .1) 1px, transparent 1px),
     linear-gradient(90deg, rgba(124, 200, 246, .1) 1px, transparent 1px);
   background-size: 32px 32px, 32px 32px, 128px 128px, 128px 128px;
-  background-position: var(--grid-x, 0px) var(--grid-y, 0px);
-  mask-image: radial-gradient(ellipse at 74% 42%, #000 14%, rgba(0, 0, 0, .7) 45%, transparent 90%);
-  -webkit-mask-image: radial-gradient(ellipse at 74% 42%, #000 14%, rgba(0, 0, 0, .7) 45%, transparent 90%);
-  pointer-events: none;
 }
+/* The moving grid: one cell larger than the block, it moves within a cell and starts over. */
+.grid-layer { overflow: hidden }
+.grid-layer i { position: absolute; inset: -128px 0 0 -128px; will-change: transform }
+.cover[data-grid-layer]::before { content: none }
 .cover-layers { transform: translate(calc(var(--hero-x, 0px) * -.23), calc(var(--hero-y, 0px) * -.23)); }
 @media (prefers-reduced-motion: reduce) {
-  .cover::before { background-position: 0 0; }
   .cover-layers { transform: none; }
 }
 .cover-inner {
