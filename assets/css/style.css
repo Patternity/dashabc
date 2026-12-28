@@ -1403,6 +1403,8 @@ table.wallets { table-layout: fixed; }
 ol.steps > li { margin-bottom: .8em; }
 ol.steps > li > p { margin: 0; }
 ol.steps > li > p:first-child { color: var(--ink); }
+ol.steps > li > ul { margin: 6px 0 0; }
+ol.steps > li > ul > li { margin-bottom: .25em; }
 .opener-lead { font-size: 1.14em; line-height: 1.6; color: var(--ink); }
 figure.scene { position: relative; margin: 26px 0 28px; padding: 10px 0; }
 figure.scene::before {
