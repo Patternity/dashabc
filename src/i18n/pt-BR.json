@@ -123,5 +123,14 @@
     "cta_title": "Precisa de moedas de teste?",
     "cta_text": "O DashABC Community Faucet dá DASH de teste grátis para estes passos.",
     "cta_link": "Abrir o faucet"
+  },
+  "project_age": {
+    "almost": "quase {n} {unit}",
+    "exact": "{n} {unit}",
+    "unit": {
+      "one": "ano",
+      "many": "anos",
+      "other": "anos"
+    }
   }
 }

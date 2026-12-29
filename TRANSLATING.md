@@ -50,6 +50,10 @@ Shared files, edited only for changes that apply to every language:
   Anchors such as `#part-6` and the reader's position when switching
   language depend on this.
 - Translate the `data-toc` attributes: they are the labels in the sidebar.
+- Keep `<span data-age-since="YYYY-MM-DD">…</span>` around the age of the
+  project and translate only the text inside it. The build replaces that text
+  with the current age from `project_age` in the interface strings, and the
+  page updates it again when it is opened, so the sentence never goes stale.
 - Text inside `<dfn>` marks a term at its first appearance. Keep the
   explanation next to it in the same sentence.
 - Keep numbers, versions and dates identical to the English text. Format them
@@ -70,6 +74,10 @@ Shared files, edited only for changes that apply to every language:
 - Keys ending in `_html` hold markup and are inserted as is. Use them only for
   links and emphasis.
 - `labels.faq` is the prefix of every "Frequently asked" box.
+- `project_age` words an age: `almost` is used in the last three months
+  before an anniversary, `exact` otherwise. `{n}` is the number and `{unit}`
+  the word for years, chosen from `unit` by the plural rules of the language
+  (`one`, `few`, `many`, `other`; `other` is required).
 - `print.*` are the running headers and footers of the PDF. `print.page` is
   placed before the page number.
 - `font_preload` names the font file preloaded for the language
