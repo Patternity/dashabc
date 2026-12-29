@@ -16,6 +16,7 @@
 <link rel="icon" href="{{base}}assets/brand/dash-d-rounded-square.svg" type="image/svg+xml">
 {{font_preload}}
 <link rel="stylesheet" href="{{base}}assets/css/style.css?v={{asset_version.css}}">
+<script src="{{base}}assets/js/theme.js?v={{asset_version.theme}}"></script>
 <style>
 {{lang_css}}
 </style>
@@ -24,8 +25,12 @@
 <header class="topbar">
   <a class="topbar-brand" href="{{guide_href}}"><img class="mark" src="{{base}}assets/brand/blue-d.svg" alt="Dash" width="28" height="28"><span class="full">{{t.ui.brand}}</span></a>
   <span class="topbar-spacer"></span>
-  {{lang_switcher}}
+  <button class="btn btn-ghost theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="{{t.ui.dark_theme}}" title="{{t.ui.dark_theme}}" hidden>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+  </button>
   <a class="btn btn-ghost" href="{{guide_href}}">{{f.back}}</a>
+  {{lang_switcher}}
 </header>
 
 <main class="faucet" id="main">

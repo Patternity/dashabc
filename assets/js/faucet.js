@@ -110,16 +110,25 @@ async function loadStatus() {
   }
 }
 
+// The widget follows the page theme; switching the theme draws it again with a fresh check
+function renderTurnstile() {
+  if (widgetId != null) window.turnstile.remove(widgetId);
+  token = "";
+  widgetId = window.turnstile.render($("[data-faucet-turnstile]"), {
+    sitekey: siteKey,
+    action: "claim",
+    language: lang,
+    theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light",
+    callback: (value) => { token = value; },
+    "expired-callback": () => { token = ""; },
+    "error-callback": () => { token = ""; },
+  });
+}
+
 function loadTurnstile() {
   window.onFaucetTurnstile = () => {
-    widgetId = window.turnstile.render($("[data-faucet-turnstile]"), {
-      sitekey: siteKey,
-      action: "claim",
-      language: lang,
-      callback: (value) => { token = value; },
-      "expired-callback": () => { token = ""; },
-      "error-callback": () => { token = ""; },
-    });
+    renderTurnstile();
+    document.addEventListener("dashabc:theme", renderTurnstile);
   };
   const script = document.createElement("script");
   script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onFaucetTurnstile";
