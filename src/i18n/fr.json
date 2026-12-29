@@ -123,5 +123,14 @@
     "cta_title": "Besoin de pièces de test ?",
     "cta_text": "Le DashABC Community Faucet donne gratuitement des DASH de test pour ces étapes.",
     "cta_link": "Ouvrir le faucet"
+  },
+  "project_age": {
+    "almost": "presque {n} {unit}",
+    "exact": "{n} {unit}",
+    "unit": {
+      "one": "an",
+      "many": "ans",
+      "other": "ans"
+    }
   }
 }

@@ -123,5 +123,13 @@
     "cta_title": "Brauchen Sie Test-Coins?",
     "cta_text": "Der DashABC Community Faucet gibt für diese Schritte kostenlose Test-DASH aus.",
     "cta_link": "Faucet öffnen"
+  },
+  "project_age": {
+    "almost": "fast {n} {unit} alt",
+    "exact": "{n} {unit} alt",
+    "unit": {
+      "one": "Jahr",
+      "other": "Jahre"
+    }
   }
 }

@@ -119,5 +119,13 @@
     "cta_title": "Need test coins?",
     "cta_text": "The DashABC Community Faucet gives free testnet DASH for these steps.",
     "cta_link": "Open the faucet"
+  },
+  "project_age": {
+    "almost": "almost {n} {unit} old",
+    "exact": "{n} {unit} old",
+    "unit": {
+      "one": "year",
+      "other": "years"
+    }
   }
 }

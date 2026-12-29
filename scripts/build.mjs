@@ -9,6 +9,7 @@
 //   node scripts/build.mjs --html-only   pages only
 //   CHROME=chromium OUT_DIR=site node scripts/build.mjs
 
+import { projectAge } from "../assets/js/project-age.js";
 import { readFile, writeFile, mkdir, readdir, copyFile, access, cp, rm, stat } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -31,6 +32,23 @@ const escapeHtml = (value) =>
   String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 // Interface strings are escaped, except keys ending in "_html", which hold trusted markup.
+// <span data-age-since="YYYY-MM-DD">…</span> in a content file says how old something is, in words
+// from project_age in the language's strings (assets/js/project-age.js updates it again in the browser).
+function fillAges(content, lang) {
+  const spans = /<span data-age-since="(\d{4}-\d{2}-\d{2})">[^<]*<\/span>/g;
+  if ((content.match(/data-age-since=/g) || []).length !== (content.match(spans) || []).length) {
+    throw new Error(`src/content/${lang.code}.html: write ages as <span data-age-since="YYYY-MM-DD">text</span>`);
+  }
+  return content.replace(spans, (_, since) => {
+    const s = lang.strings.project_age;
+    if (!s?.almost || !s?.exact || !s?.unit?.other) {
+      throw new Error(`src/i18n/${lang.code}.json: project_age.almost, project_age.exact and project_age.unit.other are required`);
+    }
+    const text = projectAge(since, new Date(), lang.code, s);
+    return `<span data-age-since="${since}" data-age-strings="${escapeHtml(JSON.stringify(s))}">${escapeHtml(text)}</span>`;
+  });
+}
+
 function prepareStrings(node) {
   if (typeof node === "string") return node;
   const out = {};
@@ -135,6 +153,7 @@ const assetVersions = {
   microbots: await assetVersion("assets/js/microbots.js"),
   faucet: await assetVersion("assets/js/faucet.js"),
   theme: await assetVersion("assets/js/theme.js"),
+  age: await assetVersion("assets/js/project-age.js"),
 };
 
 const config = await readJson("src/languages.json");
@@ -272,7 +291,7 @@ for (const lang of languages) {
     if (!value) throw new Error(`src/i18n/${lang.code}.json: translation.${key} is required`);
     return value;
   };
-  let content = lang.content.trim();
+  let content = fillAges(lang.content.trim(), lang);
   let translationNotice = "";
   if (lang.code !== reference.code) {
     if (lang.draft) {
